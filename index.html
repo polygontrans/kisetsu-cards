@@ -185,7 +185,7 @@
       <button type="button" data-age="elementary" aria-pressed="false">小学生</button>
     </div>
   </div>
-  <p class="age-note" id="ageNote">ひらがな中心・クイズは2択・おぼえる絵は3枚・ペアは4組</p>
+  <p class="age-note" id="ageNote">ひらがな中心・クイズは4択・おぼえる絵は3枚・ペアは4組</p>
 
   <div class="row seasons" id="seasons" role="group" aria-label="季節を選ぶ"></div>
 
@@ -315,8 +315,8 @@ var lang = "ja";
 var speed = 1000;
 /* 年齢モード: ロックはせず、文字表記・選択肢数・覚える枚数・ペア数・初期速度だけが変わる */
 var AGE_MODES = {
-  young:      {quizChoices:2, memoryCount:3, memoryDistractors:3, pairCount:4, defaultSpeed:1000, memoryMs:1100},
-  elementary: {quizChoices:4, memoryCount:6, memoryDistractors:2, pairCount:8, defaultSpeed:500,  memoryMs:800}
+  young:      {quizChoices:4, memoryCount:3, memoryDistractors:3, pairCount:4, defaultSpeed:1000, memoryMs:1100},
+  elementary: {quizChoices:6, memoryCount:6, memoryDistractors:2, pairCount:8, defaultSpeed:500,  memoryMs:800}
 };
 var ageMode = "young";
 var ageSpeeds = {young: AGE_MODES.young.defaultSpeed, elementary: AGE_MODES.elementary.defaultSpeed};
@@ -575,8 +575,8 @@ function updateAgeLabels(){
   });
   $("ageLabel").textContent = t("ねんれい", "年齢");
   $("ageNote").textContent = t(
-    "ひらがな中心・クイズは2択・おぼえる絵は3枚・ペアは4組",
-    "漢字表記・クイズは4択・覚える絵は6枚・ペアは8組");
+    "ひらがな中心・クイズは4択・おぼえる絵は3枚・ペアは4組",
+    "漢字表記・クイズは6択・覚える絵は6枚・ペアは8組");
   renderSeasons();
   document.querySelector('[data-mode="quiz"]').textContent = t("どっちかな？", "どれかな？");
   document.querySelector('[data-mode="memory"]').textContent = t("おぼえてる？", "覚えてる？");
@@ -607,7 +607,11 @@ $("ageSeg").addEventListener("click", function(e){
 /* ---------- どっちかな？ ---------- */
 var quizAnswer = null, quizRight = 0, quizTotal = 0, quizLocked = false;
 function pickChoices(answer, total){
-  var others = shuffled(pool().filter(function(c){ return c.id !== answer.id; })).slice(0, total - 1);
+  /* 季節で絞ると絵が4枚しかないため、足りない分は他の季節から補って必ず total 枚にする */
+  var inPool = pool();
+  var others = shuffled(inPool.filter(function(c){ return c.id !== answer.id; }))
+    .concat(shuffled(CARDS.filter(function(c){ return c.id !== answer.id && inPool.indexOf(c) === -1; })))
+    .slice(0, total - 1);
   return shuffled([answer].concat(others));
 }
 function renderChoices(container, choices, onPick){
