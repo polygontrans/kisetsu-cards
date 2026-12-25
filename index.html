@@ -395,6 +395,13 @@
   .play-card .pc-sub{display:block; font-size:13.5px; font-weight:700; color:var(--sub); margin-top:4px;}
   .play-more{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px;}
   .play-context{text-align:center; color:var(--sub); font-weight:800; margin:12px 4px 0; line-height:1.6; font-size:14.5px;}
+  .all-menu-group{margin-bottom:26px;}
+  h2.sec{scroll-margin-top:14px;}
+  .all-menu-group h3{display:flex; align-items:center; gap:9px; margin:22px 2px 12px;
+    font-size:clamp(21px,5.6vw,27px); font-weight:800; line-height:1.3; scroll-margin-top:14px;}
+  .all-menu-group h3 .glyph{display:grid; place-items:center; width:42px; height:42px; flex:none;
+    border-radius:14px; color:#fff; font-size:19px; font-weight:800;}
+  .all-menu-group h3 small{font-size:13.5px; color:var(--sub); font-weight:700;}
   .queue-banner{display:flex; align-items:center; gap:8px; flex-wrap:wrap; border-radius:20px; position:sticky; top:8px; z-index:6;
     background:#1f6b4a; color:#fff; padding:10px 14px; margin-bottom:12px; font-size:15px; font-weight:800; line-height:1.45;}
   .queue-banner .q-txt{flex:1 1 160px;}
@@ -449,89 +456,69 @@
 <main>
   <!-- ホーム -->
   <section id="view-home" class="no-print">
+    <div class="age-switch">
+      <span class="age-label" id="ageLabel">ねんれい</span>
+      <div class="age-seg" id="ageSeg" role="group" aria-label="年齢モードを選ぶ">
+        <button type="button" data-age="young" aria-pressed="true">3〜6さい</button>
+        <button type="button" data-age="elementary" aria-pressed="false">小学生</button>
+      </div>
+    </div>
+    <p class="age-note" id="ageNote"></p>
+
     <div class="hero">
       <svg class="scene" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-        <circle cx="668" cy="62" r="40" fill="#f7c948"/>
-        <g fill="#ffffff" opacity=".9">
-          <ellipse cx="150" cy="58" rx="58" ry="20"/><ellipse cx="196" cy="46" rx="42" ry="17"/>
-          <ellipse cx="520" cy="42" rx="46" ry="15"/><ellipse cx="556" cy="33" rx="32" ry="12"/>
+        <circle cx="548" cy="84" r="44" fill="#f7c948"/>
+        <g fill="#ffffff">
+          <ellipse cx="168" cy="66" rx="62" ry="21"/><ellipse cx="216" cy="52" rx="44" ry="18"/>
+          <ellipse cx="452" cy="48" rx="48" ry="16"/><ellipse cx="488" cy="38" rx="33" ry="13"/>
+          <ellipse cx="712" cy="58" rx="52" ry="17"/><ellipse cx="748" cy="46" rx="34" ry="13"/>
         </g>
-        <g stroke="#3c6b55" stroke-width="4" fill="none" stroke-linecap="round">
-          <path d="M356 66 q10 -10 20 0 q10 -10 20 0"/><path d="M420 92 q8 -8 16 0 q8 -8 16 0"/>
+        <path d="M0 246 Q210 192 430 234 T800 218 V360 H0 Z" fill="#b5ddab"/>
+        <path d="M0 302 Q260 254 520 294 T800 284 V360 H0 Z" fill="#79b98a"/>
+        <g fill="#1f6b4a">
+          <path d="M428 148 L462 232 L394 232 Z"/>
+          <path d="M438 178 L464 240 L412 240 Z" opacity=".85"/>
+          <path d="M742 108 L792 248 L692 248 Z"/>
         </g>
-        <path d="M0 252 Q200 196 420 240 T800 226 V360 H0 Z" fill="#a8d5a2"/>
-        <path d="M0 300 Q260 252 520 292 T800 286 V360 H0 Z" fill="#6faf7e"/>
+        <rect x="422" y="230" width="12" height="26" rx="4" fill="#8a5a3b"/>
+        <rect x="736" y="246" width="13" height="28" rx="4" fill="#8a5a3b"/>
+        <g fill="#fbe08a">
+          <path d="M96 300 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4 Z"/>
+          <path d="M338 316 l3.4 9 9 3.4 -9 3.4 -3.4 9 -3.4 -9 -9 -3.4 9 -3.4 Z"/>
+          <path d="M486 300 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/>
+          <path d="M770 306 l3.4 9 9 3.4 -9 3.4 -3.4 9 -3.4 -9 -9 -3.4 9 -3.4 Z"/>
+        </g>
+        <!-- フラットでシンプルな絵本風キツネ（オリジナル） -->
         <g>
-          <rect x="392" y="196" width="13" height="58" rx="5" fill="#8a5a3b"/>
-          <circle cx="398" cy="168" r="46" fill="#2e7d5b"/><circle cx="366" cy="190" r="30" fill="#3d9970"/><circle cx="432" cy="190" r="30" fill="#256b4d"/>
-          <circle cx="382" cy="152" r="6" fill="#f28bb4"/><circle cx="416" cy="178" r="6" fill="#f7c948"/><circle cx="398" cy="196" r="5" fill="#f28bb4"/>
+          <!-- 白い先のふわふわしっぽ -->
+          <path d="M648 352 C716 356 752 316 742 262 C735 224 700 204 672 222 C646 239 640 312 648 352 Z" fill="#f07f2e"/>
+          <path d="M742 262 C735 224 700 204 672 222 C694 220 714 238 718 264 C722 290 710 314 688 328 C722 322 747 296 742 262 Z" fill="#fff3dd"/>
+          <!-- 体 -->
+          <path d="M600 252 C552 252 528 288 526 360 L674 360 C672 288 648 252 600 252 Z" fill="#f07f2e"/>
+          <path d="M600 292 C574 292 560 318 558 360 L642 360 C640 318 626 292 600 292 Z" fill="#fff3dd"/>
+          <!-- 三角で少し丸い耳・内側は濃い茶色 -->
+          <path d="M518 140 C516 102 524 66 540 54 C556 43 582 76 592 112 C566 100 538 112 518 140 Z" fill="#f07f2e"/>
+          <path d="M682 140 C684 102 676 66 660 54 C644 43 618 76 608 112 C634 100 662 112 682 140 Z" fill="#f07f2e"/>
+          <path d="M533 122 C533 96 538 74 546 68 C555 62 569 84 575 106 C559 98 544 105 533 122 Z" fill="#8a4a2b"/>
+          <path d="M667 122 C667 96 662 74 654 68 C645 62 631 84 625 106 C641 98 656 105 667 122 Z" fill="#8a4a2b"/>
+          <!-- 丸く横に広い頭 -->
+          <path d="M600 86 C658 86 692 120 690 170 C688 220 650 256 600 256 C550 256 512 220 510 170 C508 120 542 86 600 86 Z" fill="#f07f2e"/>
+          <!-- 顔の下半分いっぱいのクリーム色・ふっくらほっぺ -->
+          <path d="M511 182 C528 162 556 168 578 178 C592 184 608 184 622 178 C644 168 672 162 689 182 C687 224 650 256 600 256 C550 256 513 224 511 182 Z" fill="#fff3dd"/>
+          <!-- ピンクの丸いほっぺ -->
+          <ellipse cx="540" cy="208" rx="16" ry="10" fill="#f6a8a0"/>
+          <ellipse cx="660" cy="208" rx="16" ry="10" fill="#f6a8a0"/>
+          <!-- 小さな黒い点の目 -->
+          <circle cx="560" cy="158" r="7" fill="#3b241c"/>
+          <circle cx="640" cy="158" r="7" fill="#3b241c"/>
+          <!-- 小さな茶色の鼻と小さなにっこり口 -->
+          <ellipse cx="600" cy="198" rx="11" ry="8" fill="#5a3423"/>
+          <path d="M586 214 Q600 226 614 214" stroke="#5a3423" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <!-- 深緑のマフラー -->
+          <path d="M528 248 Q600 274 672 248 L676 278 Q600 306 524 278 Z" fill="#1f6b4a"/>
+          <path d="M634 272 q26 0 28 30 q1 20 -19 20 q-19 0 -19 -24 q0 -19 10 -26 Z" fill="#18573c"/>
+          <path d="M630 320 l-2 11 M643 322 l0 11 M655 320 l3 10" stroke="#18573c" stroke-width="5" stroke-linecap="round"/>
         </g>
-        <g>
-          <rect x="726" y="176" width="15" height="76" rx="6" fill="#8a5a3b"/>
-          <circle cx="733" cy="140" r="54" fill="#256b4d"/><circle cx="694" cy="166" r="34" fill="#2e7d5b"/><circle cx="770" cy="166" r="34" fill="#3d9970"/>
-          <circle cx="716" cy="122" r="6" fill="#f7c948"/><circle cx="750" cy="152" r="6" fill="#f28bb4"/>
-        </g>
-        <g>
-          <path d="M470 330 q-6 -26 16 -26 q22 0 16 26 Z" fill="#e05252"/>
-          <circle cx="480" cy="314" r="4" fill="#fff"/><circle cx="494" cy="320" r="3" fill="#fff"/>
-          <rect x="481" y="328" width="10" height="14" rx="4" fill="#fff3d6"/>
-        </g>
-        <g fill="#f28bb4"><circle cx="330" cy="322" r="6"/><circle cx="356" cy="336" r="5"/><circle cx="676" cy="330" r="6"/></g>
-        <g fill="#f7c948"><circle cx="343" cy="322" r="2.4"/><circle cx="676" cy="330" r="2.4"/></g>
-        <!-- まるい顔でこちらを見るキツネ（オリジナル） -->
-        <g>
-          <!-- 大きくふわふわのしっぽ -->
-          <path d="M638 340 C698 344 730 306 718 258 C708 218 668 202 642 228 C618 252 620 310 638 340 Z" fill="#ef8a3e"/>
-          <path d="M718 258 C708 218 668 202 642 228 C660 222 684 238 692 263 C699 286 691 310 671 326 C701 320 724 293 718 258 Z" fill="#fff4dc"/>
-          <!-- 丸みのある耳 -->
-          <path d="M524 154 C509 112 517 70 539 59 C561 48 581 84 581 128 C561 113 539 128 524 154 Z" fill="#f59a52"/>
-          <path d="M656 154 C671 112 663 70 641 59 C619 48 599 84 599 128 C619 113 641 128 656 154 Z" fill="#f59a52"/>
-          <path d="M535 134 C530 104 536 80 547 76 C558 72 568 95 567 120 C555 111 543 119 535 134 Z" fill="#f7b1c0"/>
-          <path d="M645 134 C650 104 644 80 633 76 C622 72 612 95 613 120 C625 111 637 119 645 134 Z" fill="#f7b1c0"/>
-          <!-- 小さくふっくらした体 -->
-          <ellipse cx="590" cy="308" rx="58" ry="46" fill="#f59a52"/>
-          <ellipse cx="590" cy="320" rx="34" ry="30" fill="#fff4dc"/>
-          <ellipse cx="540" cy="304" rx="15" ry="29" fill="#ef8a3e" transform="rotate(26 540 304)"/>
-          <ellipse cx="640" cy="304" rx="15" ry="29" fill="#ef8a3e" transform="rotate(-26 640 304)"/>
-          <ellipse cx="550" cy="349" rx="21" ry="9" fill="#8a5a3b"/>
-          <ellipse cx="630" cy="349" rx="21" ry="9" fill="#8a5a3b"/>
-          <!-- 丸くて大きな頭 -->
-          <path d="M590 102 C641 102 675 135 677 180 C694 187 694 210 676 220 C673 252 640 274 590 274 C540 274 507 252 504 220 C486 210 486 187 503 180 C505 135 539 102 590 102 Z" fill="#f59a52"/>
-          <path d="M566 108 q8 -18 24 -20 q-1 15 -10 24 q-8 0 -14 -4 Z" fill="#ef8a3e"/>
-          <path d="M590 104 q12 -14 26 -12 q-4 14 -15 19 q-7 -1 -11 -7 Z" fill="#ef8a3e"/>
-          <!-- 短く丸いマズルと白いほっぺ -->
-          <path d="M590 176 C627 176 655 198 655 226 C655 255 627 272 590 272 C553 272 525 255 525 226 C525 198 553 176 590 176 Z" fill="#fff4dc"/>
-          <ellipse cx="531" cy="229" rx="17" ry="10" fill="#f6a8b8" opacity=".82"/>
-          <ellipse cx="649" cy="229" rx="17" ry="10" fill="#f6a8b8" opacity=".82"/>
-          <!-- 大きなうるうる目 -->
-          <path d="M536 166 q14 -9 28 -2" stroke="#9a5a34" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <path d="M616 164 q14 -7 28 2" stroke="#9a5a34" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <ellipse cx="550" cy="191" rx="11" ry="15" fill="#3b241c"/>
-          <ellipse cx="630" cy="191" rx="11" ry="15" fill="#3b241c"/>
-          <circle cx="546" cy="185" r="4.2" fill="#ffffff"/><circle cx="626" cy="185" r="4.2" fill="#ffffff"/>
-          <circle cx="554" cy="197" r="2.1" fill="#ffffff"/><circle cx="634" cy="197" r="2.1" fill="#ffffff"/>
-          <path d="M539 181 q-7 -5 -12 -2" stroke="#3b241c" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <path d="M641 181 q7 -5 12 -2" stroke="#3b241c" stroke-width="4" fill="none" stroke-linecap="round"/>
-          <!-- 小さな鼻とにっこり口 -->
-          <ellipse cx="590" cy="224" rx="11" ry="8" fill="#4a2c20"/>
-          <ellipse cx="586" cy="221" rx="3.4" ry="2.2" fill="#ffffff" opacity=".75"/>
-          <path d="M590 232 q-3 11 -16 10" stroke="#4a2c20" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-          <path d="M590 232 q3 11 16 10" stroke="#4a2c20" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-          <!-- 葉っぱとどんぐりの髪飾り -->
-          <g transform="rotate(18 660 116)">
-            <path d="M660 116 q-24 -20 -38 -12 q6 20 28 20 q8 0 10 -8 Z" fill="#57b878"/>
-            <path d="M662 114 q4 -26 22 -30 q7 20 -10 32 q-8 4 -12 -2 Z" fill="#2e9e62"/>
-            <path d="M652 122 q16 2 24 14 q-14 10 -26 -2 q-4 -8 2 -12 Z" fill="#b57945"/>
-            <path d="M650 121 q13 -7 27 8 q-12 5 -27 -8 Z" fill="#7a4a2b"/>
-          </g>
-          <!-- 緑のマフラー -->
-          <path d="M524 260 Q590 286 656 260 L660 286 Q590 314 520 286 Z" fill="#2e8b6a"/>
-          <path d="M540 272 q50 20 100 0" stroke="#57b878" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <path d="M632 282 q24 2 26 30 q1 18 -18 18 q-17 0 -18 -22 q0 -18 10 -26 Z" fill="#237a52"/>
-          <path d="M625 304 q15 6 32 2" stroke="#57b878" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <path d="M630 329 l-2 10 M642 331 l0 10 M652 328 l3 9" stroke="#237a52" stroke-width="4" stroke-linecap="round"/>
-        </g>
-        <g fill="#f7c948"><path d="M300 120 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 Z"/><path d="M452 286 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/></g>
       </svg>
       <div class="hero-text">
         <h1>森の<br>ひらめき</h1>
@@ -560,15 +547,6 @@
         <small id="today5Sub">おまかせ再生</small>
       </button>
     </div>
-
-    <div class="age-switch">
-      <span class="age-label" id="ageLabel">ねんれい</span>
-      <div class="age-seg" id="ageSeg" role="group" aria-label="年齢モードを選ぶ">
-        <button type="button" data-age="young" aria-pressed="true">3〜6さい</button>
-        <button type="button" data-age="elementary" aria-pressed="false">小学生</button>
-      </div>
-    </div>
-    <p class="age-note" id="ageNote"></p>
 
     <div class="portal-grid" id="portalGrid">
       <button type="button" class="portal tone-mint" data-portal="kokugo">
@@ -618,6 +596,9 @@
       <button type="button" class="big-btn" id="searchBtn" style="min-height:50px;">さがす</button>
     </div>
     <div class="row filters" id="homeFilters" role="group" aria-label="絞り込み"></div>
+
+    <h2 class="sec" id="allMenusHeading"></h2>
+    <div id="allMenus"></div>
 
     <h2 class="sec" id="recordHeading">やったよ きろく</h2>
     <div class="stats" id="stats"></div>
@@ -1411,11 +1392,26 @@ function renderHome(){
   }).join("");
   $("subjectGrid").querySelectorAll("[data-subject]").forEach(function(b){
     b.addEventListener("click", function(){
-      lib.subject = b.dataset.subject; lib.query = ""; lib.fav = false; lib.unplayed = false;
-      $("librarySearch").value = ""; $("searchInput").value = "";
-      goLibrary();
+      scrollToId("home-subject-" + b.dataset.subject);
     });
   });
+
+  $("allMenusHeading").innerHTML = t("カードずかん ぜんぶ","カード図鑑 全部")
+    + ' <small>' + t("おさなくても ぜんぶ みえるよ・" + SETS.length + "セット",
+                      "押さなくても全部見える・" + SETS.length + "セット") + '</small>';
+  $("allMenus").innerHTML = SUBJECTS.map(function(sub){
+    var sets = SETS.filter(function(x){ return x.subject === sub.key; });
+    var cards = sets.reduce(function(n,x){ return n + x.cards.length; }, 0);
+    var title = sub.key === "kokugo" ? t("あ 文字・ことば","国語・ことば")
+      : sub.key === "math" ? t("さんすうの森","算数の森") : subjectName(sub.key);
+    return '<div class="all-menu-group">'
+      + '<h3 id="home-subject-' + sub.key + '"><span class="glyph" style="background:' + sub.color + '">'
+      + esc(sub.glyph) + '</span>' + esc(title)
+      + ' <small>' + sets.length + t("セット・","セット・") + cards + t("まい","枚") + '</small></h3>'
+      + '<div class="set-grid" data-all-grid="' + sub.key + '">'
+      + sets.map(function(x){ return setCardHTML(x); }).join("") + '</div></div>';
+  }).join("");
+  $("allMenus").querySelectorAll("[data-all-grid]").forEach(function(g){ wireSetGrid(g); });
 
   $("searchHeading").textContent = t("さがす","探す");
   $("searchBtn").textContent = t("さがす","探す");
@@ -1514,7 +1510,9 @@ function showHomeNotice(msg){
 }
 function scrollToId(id){
   var el = $(id);
-  if (el) el.scrollIntoView({behavior:"smooth", block:"start"});
+  if (!el) return;
+  var far = Math.abs(el.getBoundingClientRect().top) > 1200;
+  el.scrollIntoView({behavior: far ? "auto" : "smooth", block:"start"});
 }
 function openLibraryFor(subject){
   lib.subject = subject; lib.query = ""; lib.fav = false; lib.unplayed = false; lib.age = "all";
@@ -1532,9 +1530,9 @@ document.querySelectorAll("[data-portal]").forEach(function(b){
   b.addEventListener("click", function(){
     var k = b.dataset.portal;
     $("homeNotice").classList.add("hidden");
-    if (k === "kokugo") openLibraryFor("kokugo");
-    else if (k === "math") openLibraryFor("math");
-    else if (k === "zukan") openLibraryFor("all");
+    if (k === "kokugo") scrollToId("home-subject-kokugo");
+    else if (k === "math") scrollToId("home-subject-math");
+    else if (k === "zukan") scrollToId("allMenusHeading");
     else if (k === "prep") scrollToId("recordHeading");
     else if (k === "search") scrollToId("subjectHeading");
     else if (k === "record" || k === "history"){
