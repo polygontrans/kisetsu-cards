@@ -100,6 +100,10 @@
   .seg{display:flex; gap:4px; background:var(--bg); border-radius:12px; padding:3px; flex-wrap:wrap;}
   .seg button{min-height:40px; padding:6px 13px; border-radius:9px; font-weight:800; font-size:15px; color:var(--sub);}
   .seg button[aria-pressed="true"]{background:var(--panel); color:var(--ink); box-shadow:0 2px 8px rgba(0,0,0,.12);}
+  .setting.speed-setting{flex-direction:column; align-items:stretch;}
+  #speedSeg{display:grid; grid-template-columns:repeat(5,1fr);}
+  #speedSeg button{padding:6px 2px; white-space:nowrap;}
+  .speed-note{margin:0; color:var(--sub); font-size:13px; font-weight:700;}
   .small-btn{
     min-height:44px; padding:8px 16px; border-radius:999px; border:2px solid var(--line);
     background:var(--panel); font-weight:800; font-size:15px;
@@ -197,14 +201,16 @@
           <button type="button" data-lang="off" aria-pressed="false">なし</button>
         </div>
       </div>
-      <div class="setting">
-        <span class="label">めくる速さ</span>
-        <div class="seg" id="speedSeg" role="group" aria-label="めくる速さ">
-          <button type="button" data-speed="2600" aria-pressed="false">ゆっくり</button>
-          <button type="button" data-speed="1700" aria-pressed="true">ふつう</button>
-          <button type="button" data-speed="1000" aria-pressed="false">はやい</button>
-          <button type="button" data-speed="600" aria-pressed="false">とてもはやい</button>
+      <div class="setting speed-setting">
+        <span class="label">めくる速さ（1枚あたり）</span>
+        <div class="seg" id="speedSeg" role="group" aria-label="めくる速さ（1枚あたり）">
+          <button type="button" data-speed="300" aria-pressed="false" aria-label="1枚0.3秒">0.3秒</button>
+          <button type="button" data-speed="500" aria-pressed="false" aria-label="1枚0.5秒">0.5秒</button>
+          <button type="button" data-speed="700" aria-pressed="false" aria-label="1枚0.7秒">0.7秒</button>
+          <button type="button" data-speed="1000" aria-pressed="true" aria-label="1枚1秒">1秒</button>
+          <button type="button" data-speed="2000" aria-pressed="false" aria-label="1枚2秒（ゆっくり）">2秒</button>
         </div>
+        <p class="speed-note">はやいときは、読み上げの声も速くなります</p>
       </div>
       <div class="setting">
         <span class="label">順番</span>
@@ -284,7 +290,7 @@ var SEASONS = [
 var season = "all";
 var mode = "flash";
 var lang = "ja";
-var speed = 1700;
+var speed = 1000;
 var deck = [];
 var pos = 0;
 var playing = false;
@@ -307,6 +313,9 @@ function imgSrc(card){ return MEDIA[card.id].img; }
 
 /* ---------- 音声 ---------- */
 var player = $("player");
+function voiceRate(){
+  return playing ? Math.min(2.5, Math.max(1, 1000 / speed)) : 1;
+}
 function playOne(src, token){
   return new Promise(function(resolve){
     if (token !== audioToken){ resolve(); return; }
@@ -318,7 +327,11 @@ function playOne(src, token){
     }
     player.addEventListener("ended", finish);
     player.addEventListener("error", finish);
+    player.defaultPlaybackRate = voiceRate();
     player.src = src;
+    player.playbackRate = voiceRate();
+    if ("preservesPitch" in player) player.preservesPitch = true;
+    if ("webkitPreservesPitch" in player) player.webkitPreservesPitch = true;
     var p = player.play();
     if (p && p.catch) p.catch(finish);
     setTimeout(finish, 6000);
@@ -369,8 +382,10 @@ function showCard(announce){
   $("count").textContent = (pos + 1) + " / " + deck.length;
   var box = $("flashCard");
   box.classList.remove("pop");
-  void box.offsetWidth;
-  box.classList.add("pop");
+  if (!playing){
+    void box.offsetWidth;
+    box.classList.add("pop");
+  }
   var thumbs = $("thumbGrid").children;
   for (var i = 0; i < thumbs.length; i++){
     thumbs[i].classList.toggle("current", thumbs[i].dataset.id === card.id);
@@ -407,12 +422,12 @@ function step(dir, announce){
   pos = (pos + dir + deck.length) % deck.length;
   return showCard(announce);
 }
-function wait(ms, token){
+function waitInterval(shownAt, token){
   return new Promise(function(resolve){
-    var start = Date.now();
     (function check(){
-      if (token !== playToken || Date.now() - start >= ms) resolve();
-      else setTimeout(check, 60);
+      var remain = speed - (Date.now() - shownAt);
+      if (token !== playToken || remain <= 0) resolve();
+      else setTimeout(check, Math.min(20, remain));
     })();
   });
 }
@@ -424,10 +439,8 @@ function startPlay(){
   (function loop(){
     if (!playing || token !== playToken) return;
     var shownAt = Date.now();
-    showCard(true).then(function(){
-      var remain = Math.max(120, speed - (Date.now() - shownAt));
-      return wait(remain, token);
-    }).then(function(){
+    showCard(true);
+    waitInterval(shownAt, token).then(function(){
       if (!playing || token !== playToken) return;
       pos = (pos + 1) % deck.length;
       loop();
@@ -471,7 +484,11 @@ function segWire(id, attr, fn){
   });
 }
 segWire("langSeg", "lang", function(v){ lang = v; if (!playing) speak(deck[pos]); });
-segWire("speedSeg", "speed", function(v){ speed = parseInt(v, 10); });
+segWire("speedSeg", "speed", function(v){
+  speed = parseInt(v, 10);
+  player.defaultPlaybackRate = voiceRate();
+  player.playbackRate = voiceRate();
+});
 
 /* ---------- 季節・モード ---------- */
 var seasonsEl = $("seasons");
