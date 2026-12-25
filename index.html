@@ -76,12 +76,75 @@
   h2.sec{font-size:20px; margin:24px 4px 10px; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;}
   h2.sec small{font-size:13px; color:var(--sub); font-weight:700;}
   .panel{background:var(--panel); border:2px solid var(--line); border-radius:20px; padding:14px; box-shadow:var(--shadow);}
-  .today-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
-  @media (max-width:640px){ .today-grid{grid-template-columns:1fr;} }
-  .today-item{border:2px solid var(--line); border-radius:16px; padding:12px; text-align:left; background:var(--bg); width:100%;}
-  .today-item .k{font-size:12px; font-weight:800; color:var(--accent); letter-spacing:.06em;}
-  .today-item .ttl{font-size:19px; font-weight:800; margin:4px 0 2px; line-height:1.3;}
-  .today-item .meta{font-size:13px; font-weight:700; color:var(--sub);}
+  /* 今日のメニュー：開いてすぐ選べる、色違いの大きなボタン */
+  .today-menu{margin:2px 0 14px;}
+  .today-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 2px 10px;}
+  .today-head h2{margin:0; font-size:clamp(25px,6.4vw,34px); line-height:1.2; font-weight:800; letter-spacing:.02em;}
+  .today-head h2 .spark{color:#f2a93b;}
+  .today-date{flex:none; background:var(--panel); border:2px solid var(--line); color:var(--sub);
+    border-radius:999px; padding:5px 12px; font-size:13px; font-weight:800; white-space:nowrap;}
+  .today-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;}
+  .today-pop{position:relative; overflow:hidden; isolation:isolate; width:100%; min-height:198px;
+    border-radius:30px; padding:16px 12px 14px; display:flex; flex-direction:column; align-items:center;
+    text-align:center; line-height:1.3; transition:transform .16s ease, box-shadow .16s ease;
+    animation:todayBounce .55s cubic-bezier(.2,1.5,.4,1) backwards;}
+  .today-pop:nth-child(2){animation-delay:.08s;}
+  .today-pop:nth-child(3){animation-delay:.16s;}
+  .today-pop::before,.today-pop::after{content:""; position:absolute; border-radius:50%; z-index:0;}
+  .today-pop::before{width:82px; height:82px; right:-28px; top:-34px; background:rgba(255,255,255,.38);}
+  .today-pop::after{width:88px; height:88px; left:-34px; bottom:-42px; background:rgba(255,255,255,.28);}
+  .today-pop > span{position:relative; z-index:1;}
+  .today-pop:hover{transform:translateY(-3px) rotate(-.6deg);}
+  .today-pop:active{transform:translateY(5px) scale(.965);}
+  .today-pop.pop-pink{background:linear-gradient(160deg,#ff9ebb,#ffc7d8); color:#5b1830; box-shadow:0 8px 0 #d94f7c, 0 16px 24px rgba(217,79,124,.22);}
+  .today-pop.pop-pink:active{box-shadow:0 3px 0 #d94f7c, 0 8px 14px rgba(217,79,124,.2);}
+  .today-pop.pop-blue{background:linear-gradient(160deg,#63c9f5,#bdeaff); color:#123f5c; box-shadow:0 8px 0 #2d8fc2, 0 16px 24px rgba(45,143,194,.22);}
+  .today-pop.pop-blue:active{box-shadow:0 3px 0 #2d8fc2, 0 8px 14px rgba(45,143,194,.2);}
+  .today-pop.pop-yellow{background:linear-gradient(160deg,#ffd23f,#ffe89a); color:#5a4300; box-shadow:0 8px 0 #dfa300, 0 16px 24px rgba(223,163,0,.24);}
+  .today-pop.pop-yellow:active{box-shadow:0 3px 0 #dfa300, 0 8px 14px rgba(223,163,0,.2);}
+  .tm-num{position:absolute !important; top:10px; left:10px; z-index:2 !important; width:30px; height:30px;
+    display:grid; place-items:center; border-radius:50%; background:#fff; font-size:16px; font-weight:800;
+    box-shadow:0 3px 8px rgba(34,70,58,.18);}
+  .tm-icon{width:66px; height:66px; flex:none; display:grid; place-items:center; overflow:hidden;
+    border-radius:50%; background:rgba(255,255,255,.92); font-size:35px; font-weight:800; line-height:1;
+    box-shadow:inset 0 -5px 0 rgba(34,70,58,.08), 0 5px 12px rgba(34,70,58,.14);}
+  .tm-icon.long{font-size:25px;}
+  .tm-genre{margin-top:9px; padding:3px 11px; border-radius:999px; background:rgba(255,255,255,.72);
+    font-size:13px; font-weight:800; line-height:1.35; white-space:nowrap;}
+  .tm-title{flex:1; display:flex; align-items:center; justify-content:center; width:100%;
+    margin-top:5px; font-size:clamp(17px,4.6vw,23px); font-weight:800; line-height:1.3; overflow-wrap:anywhere;}
+  .tm-meta{margin-top:7px; padding:5px 12px; border-radius:999px; background:rgba(255,255,255,.82);
+    font-size:14px; font-weight:800; white-space:nowrap;}
+  @keyframes todayBounce{
+    0%{transform:translateY(16px) scale(.93); opacity:.65;}
+    60%{transform:translateY(-5px) scale(1.025); opacity:1;}
+    100%{transform:translateY(0) scale(1); opacity:1;}
+  }
+  @media (max-width:480px){
+    .today-menu{margin-bottom:12px;}
+    .today-head{margin-bottom:8px;}
+    .today-grid{gap:8px;}
+    .today-pop{min-height:176px; border-radius:25px; padding:13px 7px 11px;}
+    .today-pop.pop-pink{box-shadow:0 6px 0 #d94f7c, 0 12px 18px rgba(217,79,124,.2);}
+    .today-pop.pop-blue{box-shadow:0 6px 0 #2d8fc2, 0 12px 18px rgba(45,143,194,.2);}
+    .today-pop.pop-yellow{box-shadow:0 6px 0 #dfa300, 0 12px 18px rgba(223,163,0,.22);}
+    .tm-num{top:8px; left:8px; width:26px; height:26px; font-size:14px;}
+    .tm-icon{width:55px; height:55px; font-size:30px;}
+    .tm-icon.long{font-size:21px;}
+    .tm-genre{margin-top:7px; padding:2px 8px; font-size:12px;}
+    .tm-title{font-size:16.5px;}
+    .tm-meta{padding:4px 9px; font-size:13px;}
+  }
+  @media (max-width:350px){
+    .today-grid{gap:6px;}
+    .today-pop{min-height:166px; padding-inline:5px;}
+    .tm-icon{width:49px; height:49px; font-size:27px;}
+    .tm-title{font-size:15.5px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .today-pop{animation:none; transition:none;}
+    .today-pop:hover,.today-pop:active{transform:none;}
+  }
 
   .subjects{display:grid; grid-template-columns:repeat(3,1fr); gap:10px;}
   @media (max-width:640px){ .subjects{grid-template-columns:repeat(2,1fr);} }
@@ -268,7 +331,7 @@
   }
 
   /* ===== 森の入口（ヒーロー・タイル・あそびカード） ===== */
-  .hero{position:relative; border-radius:34px; overflow:hidden; min-height:228px;
+  .hero{position:relative; border-radius:34px; overflow:hidden; min-height:296px;
     background:linear-gradient(180deg,#cfe9e4 0%,#e6f2dc 62%,#b9dcb4 100%);
     box-shadow:var(--shadow); margin-bottom:14px;}
   .hero svg.scene{position:absolute; inset:0; width:100%; height:100%;}
@@ -276,13 +339,25 @@
   .hero-text h1{margin:0; font-size:clamp(34px,8.5vw,52px); line-height:1.18; font-weight:800; letter-spacing:.03em;}
   .hero-text .hero-sub{margin:12px 0 0; font-size:clamp(15px,4vw,19px); font-weight:800; line-height:1.5;}
   .hero-text .hero-meta{margin:4px 0 0; font-size:13px; font-weight:700; color:#3c6b55;}
-  @media (max-width:480px){ .hero{min-height:202px;} .hero-text{padding:20px 18px; max-width:62%;} }
-  .today5-btn{width:100%; min-height:78px; border-radius:28px; background:#1f6b4a; color:#fff;
-    font-size:clamp(21px,5.6vw,28px); font-weight:800; display:flex; align-items:center; justify-content:center;
-    gap:14px; flex-wrap:wrap; padding:14px 18px; box-shadow:0 8px 0 #174f36; margin-bottom:16px; line-height:1.3;}
-  .today5-btn:active{transform:translateY(3px); box-shadow:0 5px 0 #174f36;}
-  .today5-btn small{font-size:15px; font-weight:700; opacity:.92;}
-  .today5-btn .tri{font-size:.85em;}
+  @media (max-width:700px){ .hero{min-height:248px;} }
+  @media (max-width:480px){ .hero{min-height:196px; margin-bottom:12px;} .hero-text{padding:19px 18px; max-width:58%;} }
+  .today-actions{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px;}
+  .today-all-btn,.today5-btn{width:100%; min-height:60px; border-radius:22px; font-weight:800;
+    display:flex; align-items:center; justify-content:center; gap:7px; flex-wrap:wrap;
+    padding:10px 12px; line-height:1.3; text-align:center;}
+  .today-all-btn{background:#1f6b4a; color:#fff; font-size:19px; box-shadow:0 6px 0 #174f36;}
+  .today-all-btn:active{transform:translateY(3px); box-shadow:0 3px 0 #174f36;}
+  .today-all-btn small{font-size:12.5px; font-weight:700; opacity:.92;}
+  .today5-btn{background:var(--panel); color:var(--ink); border:2.5px solid #1f6b4a;
+    font-size:17px; box-shadow:0 5px 0 rgba(31,107,74,.22);}
+  .today5-btn:active{transform:translateY(3px); box-shadow:0 2px 0 rgba(31,107,74,.22);}
+  .today5-btn small{font-size:12.5px; font-weight:700; color:var(--sub);}
+  .today5-btn .tri{font-size:.85em; color:#1f6b4a;}
+  @media (max-width:480px){
+    .today-actions{gap:8px;}
+    .today-all-btn{font-size:17px;}
+    .today5-btn{font-size:15.5px;}
+  }
   .portal-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:8px;}
   @media (max-width:380px){ .portal-grid{gap:9px;} }
   .portal{border-radius:28px; padding:18px 14px; min-height:104px; text-align:center; width:100%;
@@ -403,30 +478,58 @@
         </g>
         <g fill="#f28bb4"><circle cx="330" cy="322" r="6"/><circle cx="356" cy="336" r="5"/><circle cx="676" cy="330" r="6"/></g>
         <g fill="#f7c948"><circle cx="343" cy="322" r="2.4"/><circle cx="676" cy="330" r="2.4"/></g>
-        <!-- すわって葉っぱを見上げるキツネ（オリジナル） -->
+        <!-- まるい顔でこちらを見るキツネ（オリジナル） -->
         <g>
-          <path d="M646 322 C700 322 726 292 716 258 C708 230 680 222 660 240 C640 258 640 292 646 322 Z" fill="#e07b39"/>
-          <path d="M716 258 C708 230 680 222 660 240 C672 236 690 244 696 262 C702 280 696 300 682 314 C704 306 722 286 716 258 Z" fill="#fff3d6"/>
-          <ellipse cx="600" cy="292" rx="58" ry="46" fill="#ef8f4c"/>
-          <ellipse cx="580" cy="300" rx="34" ry="34" fill="#fff3d6"/>
-          <rect x="556" y="306" width="17" height="34" rx="8" fill="#e07b39"/>
-          <rect x="596" y="306" width="17" height="34" rx="8" fill="#e07b39"/>
-          <ellipse cx="562" cy="342" rx="15" ry="7" fill="#8a5a3b"/><ellipse cx="604" cy="342" rx="15" ry="7" fill="#8a5a3b"/>
-          <path d="M548 196 L532 140 L584 168 Z" fill="#ef8f4c"/>
-          <path d="M552 182 L544 154 L570 168 Z" fill="#7a3b2e"/>
-          <path d="M622 190 L636 134 L586 166 Z" fill="#ef8f4c"/>
-          <path d="M618 178 L626 150 L600 166 Z" fill="#7a3b2e"/>
-          <circle cx="584" cy="206" r="52" fill="#ef8f4c"/>
-          <path d="M540 224 Q584 262 628 224 Q620 262 584 264 Q548 262 540 224 Z" fill="#fff3d6"/>
-          <path d="M538 212 L508 230 L540 244 Z" fill="#fff3d6"/>
-          <circle cx="514" cy="230" r="7" fill="#4a2c20"/>
-          <path d="M548 202 q9 -8 18 0" stroke="#4a2c20" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <circle cx="606" cy="200" r="6" fill="#4a2c20"/>
-          <circle cx="552" cy="228" r="10" fill="#f6a8b8" opacity=".8"/>
-          <path d="M540 252 Q584 272 628 252 L632 272 Q584 294 536 272 Z" fill="#2e8b6a"/>
-          <path d="M612 268 l10 34 l-20 4 l-6 -32 Z" fill="#237a52"/>
-          <path d="M492 150 q16 -18 34 -12 q-4 20 -22 26 q-14 -2 -12 -14 Z" fill="#57b878"/>
-          <path d="M496 158 q14 -8 28 -16" stroke="#2e7d5b" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- 大きくふわふわのしっぽ -->
+          <path d="M638 340 C698 344 730 306 718 258 C708 218 668 202 642 228 C618 252 620 310 638 340 Z" fill="#ef8a3e"/>
+          <path d="M718 258 C708 218 668 202 642 228 C660 222 684 238 692 263 C699 286 691 310 671 326 C701 320 724 293 718 258 Z" fill="#fff4dc"/>
+          <!-- 丸みのある耳 -->
+          <path d="M524 154 C509 112 517 70 539 59 C561 48 581 84 581 128 C561 113 539 128 524 154 Z" fill="#f59a52"/>
+          <path d="M656 154 C671 112 663 70 641 59 C619 48 599 84 599 128 C619 113 641 128 656 154 Z" fill="#f59a52"/>
+          <path d="M535 134 C530 104 536 80 547 76 C558 72 568 95 567 120 C555 111 543 119 535 134 Z" fill="#f7b1c0"/>
+          <path d="M645 134 C650 104 644 80 633 76 C622 72 612 95 613 120 C625 111 637 119 645 134 Z" fill="#f7b1c0"/>
+          <!-- 小さくふっくらした体 -->
+          <ellipse cx="590" cy="308" rx="58" ry="46" fill="#f59a52"/>
+          <ellipse cx="590" cy="320" rx="34" ry="30" fill="#fff4dc"/>
+          <ellipse cx="540" cy="304" rx="15" ry="29" fill="#ef8a3e" transform="rotate(26 540 304)"/>
+          <ellipse cx="640" cy="304" rx="15" ry="29" fill="#ef8a3e" transform="rotate(-26 640 304)"/>
+          <ellipse cx="550" cy="349" rx="21" ry="9" fill="#8a5a3b"/>
+          <ellipse cx="630" cy="349" rx="21" ry="9" fill="#8a5a3b"/>
+          <!-- 丸くて大きな頭 -->
+          <path d="M590 102 C641 102 675 135 677 180 C694 187 694 210 676 220 C673 252 640 274 590 274 C540 274 507 252 504 220 C486 210 486 187 503 180 C505 135 539 102 590 102 Z" fill="#f59a52"/>
+          <path d="M566 108 q8 -18 24 -20 q-1 15 -10 24 q-8 0 -14 -4 Z" fill="#ef8a3e"/>
+          <path d="M590 104 q12 -14 26 -12 q-4 14 -15 19 q-7 -1 -11 -7 Z" fill="#ef8a3e"/>
+          <!-- 短く丸いマズルと白いほっぺ -->
+          <path d="M590 176 C627 176 655 198 655 226 C655 255 627 272 590 272 C553 272 525 255 525 226 C525 198 553 176 590 176 Z" fill="#fff4dc"/>
+          <ellipse cx="531" cy="229" rx="17" ry="10" fill="#f6a8b8" opacity=".82"/>
+          <ellipse cx="649" cy="229" rx="17" ry="10" fill="#f6a8b8" opacity=".82"/>
+          <!-- 大きなうるうる目 -->
+          <path d="M536 166 q14 -9 28 -2" stroke="#9a5a34" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M616 164 q14 -7 28 2" stroke="#9a5a34" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="550" cy="191" rx="11" ry="15" fill="#3b241c"/>
+          <ellipse cx="630" cy="191" rx="11" ry="15" fill="#3b241c"/>
+          <circle cx="546" cy="185" r="4.2" fill="#ffffff"/><circle cx="626" cy="185" r="4.2" fill="#ffffff"/>
+          <circle cx="554" cy="197" r="2.1" fill="#ffffff"/><circle cx="634" cy="197" r="2.1" fill="#ffffff"/>
+          <path d="M539 181 q-7 -5 -12 -2" stroke="#3b241c" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M641 181 q7 -5 12 -2" stroke="#3b241c" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- 小さな鼻とにっこり口 -->
+          <ellipse cx="590" cy="224" rx="11" ry="8" fill="#4a2c20"/>
+          <ellipse cx="586" cy="221" rx="3.4" ry="2.2" fill="#ffffff" opacity=".75"/>
+          <path d="M590 232 q-3 11 -16 10" stroke="#4a2c20" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <path d="M590 232 q3 11 16 10" stroke="#4a2c20" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <!-- 葉っぱとどんぐりの髪飾り -->
+          <g transform="rotate(18 660 116)">
+            <path d="M660 116 q-24 -20 -38 -12 q6 20 28 20 q8 0 10 -8 Z" fill="#57b878"/>
+            <path d="M662 114 q4 -26 22 -30 q7 20 -10 32 q-8 4 -12 -2 Z" fill="#2e9e62"/>
+            <path d="M652 122 q16 2 24 14 q-14 10 -26 -2 q-4 -8 2 -12 Z" fill="#b57945"/>
+            <path d="M650 121 q13 -7 27 8 q-12 5 -27 -8 Z" fill="#7a4a2b"/>
+          </g>
+          <!-- 緑のマフラー -->
+          <path d="M524 260 Q590 286 656 260 L660 286 Q590 314 520 286 Z" fill="#2e8b6a"/>
+          <path d="M540 272 q50 20 100 0" stroke="#57b878" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M632 282 q24 2 26 30 q1 18 -18 18 q-17 0 -18 -22 q0 -18 10 -26 Z" fill="#237a52"/>
+          <path d="M625 304 q15 6 32 2" stroke="#57b878" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M630 329 l-2 10 M642 331 l0 10 M652 328 l3 9" stroke="#237a52" stroke-width="4" stroke-linecap="round"/>
         </g>
         <g fill="#f7c948"><path d="M300 120 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 Z"/><path d="M452 286 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/></g>
       </svg>
@@ -437,11 +540,26 @@
       </div>
     </div>
 
-    <button type="button" class="today5-btn" id="today5Btn">
-      <span class="tri" aria-hidden="true">▶</span>
-      <span id="today5Label">きょうの5まい</span>
-      <small id="today5Sub">おまかせ再生</small>
-    </button>
+    <section class="today-menu" aria-labelledby="todayHeading">
+      <div class="today-head">
+        <h2 id="todayHeading"><span class="spark" aria-hidden="true">✦</span> <span id="todayTitle">きょうのメニュー</span></h2>
+        <span class="today-date" id="todayDate"></span>
+      </div>
+      <div class="today-grid" id="todayGrid"></div>
+    </section>
+
+    <div class="today-actions">
+      <button type="button" class="today-all-btn" id="todayAllBtn">
+        <span aria-hidden="true">▶</span>
+        <span id="todayAllLabel">ぜんぶ あそぶ</span>
+        <small id="todayAllSub">3つ つづけて再生</small>
+      </button>
+      <button type="button" class="today5-btn" id="today5Btn">
+        <span class="tri" aria-hidden="true">▶</span>
+        <span id="today5Label">きょうの5まい</span>
+        <small id="today5Sub">おまかせ再生</small>
+      </button>
+    </div>
 
     <div class="age-switch">
       <span class="age-label" id="ageLabel">ねんれい</span>
@@ -487,9 +605,6 @@
     <div class="play-grid" id="playGrid"></div>
     <div class="play-more" id="playMore"></div>
     <p class="play-context" id="playContext"></p>
-
-    <h2 class="sec" id="todayHeading">きょうのメニュー</h2>
-    <div class="today-grid" id="todayGrid"></div>
 
     <h2 class="sec" id="monthHeading"></h2>
     <div class="set-grid" id="monthGrid"></div>
@@ -1182,18 +1297,28 @@ function seedRandom(seed){
   var x = seed;
   return function(){ x = (x * 1103515245 + 12345) % 2147483648; return x / 2147483648; };
 }
-function todayMenu(){
+function todayMenuSets(){
   var now = new Date();
-  var seed = now.getFullYear()*10000 + (now.getMonth()+1)*100 + now.getDate() + (ageMode==="elementary" ? 7 : 0);
-  var rnd = seedRandom(seed);
-  var pool = SETS.filter(recommended);
-  var a = pool[Math.floor(rnd()*pool.length)];
-  var b = pool[Math.floor(rnd()*pool.length)];
-  var guard = 0;
-  while (b.id === a.id && guard++ < 20) b = pool[Math.floor(rnd()*pool.length)];
-  var games = GAMES.slice(1);
-  var game = games[Math.floor(rnd()*games.length)];
-  return {a:a, b:b, game:game, gameSet: rnd() > 0.5 ? a : b};
+  var dateSeed = now.getFullYear()*10000 + (now.getMonth()+1)*100 + now.getDate();
+  var dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  var combos = [];
+  for (var i = 0; i < SUBJECTS.length; i++)
+    for (var j = i + 1; j < SUBJECTS.length; j++)
+      for (var k = j + 1; k < SUBJECTS.length; k++)
+        combos.push([SUBJECTS[i].key, SUBJECTS[j].key, SUBJECTS[k].key]);
+  /* 日付で決まる組み合わせ。その日は同じ3ジャンル、翌日は必ず別の組み合わせになる */
+  var comboIndex = ((dayNumber * 7 + (ageMode === "elementary" ? 3 : 0)) % combos.length + combos.length) % combos.length;
+  var combo = combos[comboIndex].slice();
+  var rotate = ((dayNumber % 3) + 3) % 3;
+  combo = combo.slice(rotate).concat(combo.slice(0, rotate));
+  return combo.map(function(subject, idx){
+    var pool = SETS.filter(function(s){ return s.subject === subject && recommended(s); });
+    if (!pool.length) pool = SETS.filter(function(s){ return s.subject === subject; });
+    var seed = dateSeed * 31 + idx * 1009 + (ageMode === "elementary" ? 7919 : 0);
+    for (var c = 0; c < subject.length; c++) seed += subject.charCodeAt(c) * (c + 3) * 131;
+    var rnd = seedRandom(seed);
+    return pool[Math.floor(rnd() * pool.length)];
+  }).filter(Boolean);
 }
 var PASTEL_TONES = ["tone-white","tone-sky","tone-cream","tone-mint","tone-pink","tone-lav"];
 function setCardHTML(set, matchNames){
@@ -1238,23 +1363,36 @@ function renderHome(){
     + '<div class="stat"><b>'+favs.length+'</b><span>'+t("おきにいり","お気に入り")+'</span></div>';
 
   renderPortalExtras();
-  var menu = todayMenu();
-  var gameLabel = ageMode === "elementary" ? menu.game.elem : menu.game.young;
-  $("todayHeading").innerHTML = t("きょうのメニュー","今日のメニュー")
-    + ' <small>'+(new Date().getMonth()+1)+t("がつ","月")+(new Date().getDate())+t("にち","日")+'</small>';
-  $("todayGrid").innerHTML =
-    '<button type="button" class="today-item" data-today-set="'+menu.a.id+'"><span class="k">カード 1</span>'
-    + '<div class="ttl">'+esc(setTitle(menu.a))+'</div><div class="meta">'+esc(subjectName(menu.a.subject))+'・'+menu.a.cards.length+t("まい","枚")+'</div></button>'
-    + '<button type="button" class="today-item" data-today-set="'+menu.b.id+'"><span class="k">カード 2</span>'
-    + '<div class="ttl">'+esc(setTitle(menu.b))+'</div><div class="meta">'+esc(subjectName(menu.b.subject))+'・'+menu.b.cards.length+t("まい","枚")+'</div></button>'
-    + '<button type="button" class="today-item" data-today-game="'+menu.gameSet.id+'" data-game="'+menu.game.key+'"><span class="k">ゲーム</span>'
-    + '<div class="ttl">'+esc(gameLabel)+'</div><div class="meta">'+esc(setTitle(menu.gameSet))+'</div></button>';
+  var menuSets = todayMenuSets();
+  var menuTones = ["pop-pink", "pop-blue", "pop-yellow"];
+  $("todayTitle").textContent = t("きょうのメニュー","今日のメニュー");
+  $("todayDate").textContent = (new Date().getMonth()+1)+t("がつ","月")+(new Date().getDate())+t("にち","日");
+  $("todayAllLabel").textContent = t("ぜんぶ あそぶ","全部あそぶ");
+  $("todayAllSub").textContent = t("3つ つづけて再生","3つ続けて再生");
+  $("todayGrid").innerHTML = menuSets.map(function(set, idx){
+    var iconText = String(set.icon || "★");
+    var iconLen = iconText.indexOf("\u200d") !== -1 ? 1
+      : Array.from(iconText.replace(/[\u200d\ufe0f]/g, "")).length;
+    var label = subjectName(set.subject) + "・" + setTitle(set) + "・" + set.cards.length
+      + t("まい。おすと ぱらぱらカードが はじまるよ","枚。押すとぱらぱらカードが始まるよ");
+    return '<button type="button" class="today-pop '+menuTones[idx % menuTones.length]+'" data-today-set="'+set.id+'" aria-label="'+esc(label)+'">'
+      + '<span class="tm-num" aria-hidden="true">'+(idx + 1)+'</span>'
+      + '<span class="tm-icon'+(iconLen > 1 ? " long" : "")+'" aria-hidden="true">'+esc(iconText)+'</span>'
+      + '<span class="tm-genre">'+esc(subjectName(set.subject))+'</span>'
+      + '<span class="tm-title">'+esc(setTitle(set))+'</span>'
+      + '<span class="tm-meta">▶ '+set.cards.length+t("まい","枚")+'</span>'
+      + '</button>';
+  }).join("");
   $("todayGrid").querySelectorAll("[data-today-set]").forEach(function(b){
-    b.addEventListener("click", function(){ returnView="home"; openSet(b.dataset.todaySet); });
+    b.addEventListener("click", function(){
+      returnView = "home";
+      startQueue([b.dataset.todaySet], t("きょうのメニュー","今日のメニュー"));
+    });
   });
-  $("todayGrid").querySelectorAll("[data-today-game]").forEach(function(b){
-    b.addEventListener("click", function(){ returnView="home"; openSet(b.dataset.todayGame, b.dataset.game); });
-  });
+  $("todayAllBtn").onclick = function(){
+    returnView = "home";
+    startQueue(menuSets.map(function(s){ return s.id; }), t("きょうのメニュー","今日のメニュー"));
+  };
 
   var month = new Date().getMonth();
   $("monthHeading").innerHTML = t((month+1)+"がつのカード",(month+1)+"月のカード")
