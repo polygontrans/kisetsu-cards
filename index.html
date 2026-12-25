@@ -22,18 +22,18 @@
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#e8f2f7; --panel:#ffffff; --ink:#2c3a42; --sub:#637985;
-    --line:#d7e4ea; --accent:#e86a92; --accent-ink:#ffffff;
-    --chip:#ffffff; --chip-on:#2c3a42; --chip-on-ink:#ffffff;
+    --bg:#f7f3e1; --panel:#fffdf4; --ink:#22463a; --sub:#5d7a6e;
+    --line:#d9e4d2; --accent:#1f6b4a; --accent-ink:#ffffff; --pink:#e86a92;
+    --chip:#fffdf4; --chip-on:#22463a; --chip-on-ink:#ffffff;
     --good:#2e9e62; --bad:#e05252; --shadow:0 10px 30px rgba(44,80,100,.14);
     --spring:#f28bb4; --summer:#f2b63c; --autumn:#e07b39; --winter:#5b9bd5;
     --math:#e8a13a; --kokugo:#e86a92; --rika:#3da35d; --shakai:#4a90c4; --english:#7c6bd9; --other:#d96b4a;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#16222b; --panel:#21313d; --ink:#eef5f8; --sub:#a9bcc6;
-      --line:#334854; --accent:#f28bb4; --accent-ink:#2c1620;
-      --chip:#21313d; --chip-on:#eef5f8; --chip-on-ink:#16222b;
+      --bg:#14231d; --panel:#1e332a; --ink:#eef5ee; --sub:#a9c2b2;
+      --line:#335144; --accent:#57b878; --accent-ink:#10241a; --pink:#f28bb4;
+      --chip:#1e332a; --chip-on:#eef5ee; --chip-on-ink:#14231d;
       --shadow:0 10px 30px rgba(0,0,0,.35);
     }
   }
@@ -130,7 +130,7 @@
   .view-head .meta{color:var(--sub); font-weight:700; font-size:14px; width:100%;}
 
   .game-menu{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px;}
-  @media (max-width:640px){ .game-menu{grid-template-columns:repeat(3,1fr); gap:7px;} .game-btn{font-size:13.5px; padding:10px 4px;} .game-btn .g{font-size:22px;} .game-btn small{font-size:10.5px;} }
+  @media (max-width:640px){ .game-menu{grid-template-columns:repeat(3,1fr); gap:7px; margin-bottom:10px;} .game-btn{font-size:14px; padding:9px 4px; border-radius:16px;} .game-btn .g{font-size:20px; margin-bottom:2px;} .game-btn small{display:none;} }
   .game-btn{background:var(--panel); border:2px solid var(--line); border-radius:18px; padding:14px 10px;
     text-align:center; font-weight:800; font-size:16px; line-height:1.35; width:100%;}
   .game-btn .g{display:block; font-size:30px; margin-bottom:4px;}
@@ -266,43 +266,227 @@
     .print-grid{grid-template-columns:repeat(4,1fr); gap:8px;}
     .print-card{border:1.5px dashed #999;}
   }
+
+  /* ===== 森の入口（ヒーロー・タイル・あそびカード） ===== */
+  .hero{position:relative; border-radius:34px; overflow:hidden; min-height:228px;
+    background:linear-gradient(180deg,#cfe9e4 0%,#e6f2dc 62%,#b9dcb4 100%);
+    box-shadow:var(--shadow); margin-bottom:14px;}
+  .hero svg.scene{position:absolute; inset:0; width:100%; height:100%;}
+  .hero-text{position:relative; z-index:2; padding:26px 24px; max-width:58%; color:#1d4a38;}
+  .hero-text h1{margin:0; font-size:clamp(34px,8.5vw,52px); line-height:1.18; font-weight:800; letter-spacing:.03em;}
+  .hero-text .hero-sub{margin:12px 0 0; font-size:clamp(15px,4vw,19px); font-weight:800; line-height:1.5;}
+  .hero-text .hero-meta{margin:4px 0 0; font-size:13px; font-weight:700; color:#3c6b55;}
+  @media (max-width:480px){ .hero{min-height:202px;} .hero-text{padding:20px 18px; max-width:62%;} }
+  .today5-btn{width:100%; min-height:78px; border-radius:28px; background:#1f6b4a; color:#fff;
+    font-size:clamp(21px,5.6vw,28px); font-weight:800; display:flex; align-items:center; justify-content:center;
+    gap:14px; flex-wrap:wrap; padding:14px 18px; box-shadow:0 8px 0 #174f36; margin-bottom:16px; line-height:1.3;}
+  .today5-btn:active{transform:translateY(3px); box-shadow:0 5px 0 #174f36;}
+  .today5-btn small{font-size:15px; font-weight:700; opacity:.92;}
+  .today5-btn .tri{font-size:.85em;}
+  .portal-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:8px;}
+  @media (max-width:380px){ .portal-grid{gap:9px;} }
+  .portal{border-radius:28px; padding:18px 14px; min-height:104px; text-align:center; width:100%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
+    color:var(--ink); box-shadow:0 5px 0 rgba(34,70,58,.10); line-height:1.35;}
+  .portal:active{transform:translateY(2px);}
+  .portal .p-ttl{font-size:clamp(17px,4.6vw,21px); font-weight:800;}
+  .portal .p-sub{font-size:13.5px; font-weight:700; color:var(--sub);}
+  .tone-mint{background:#d3ecdd;} .tone-cream{background:#fbe3ae;} .tone-white{background:var(--panel);}
+  .tone-pink{background:#f9d9e2;} .tone-lav{background:#ded9f5;} .tone-sky{background:#d2e7f2;}
+  @media (prefers-color-scheme: dark){
+    .tone-mint{background:#24473a;} .tone-cream{background:#4d4023;} .tone-pink{background:#4a2c38;}
+    .tone-lav{background:#37315a;} .tone-sky{background:#274456;}
+    .hero{background:linear-gradient(180deg,#1d3d3a,#274a34);}
+    .hero-text{color:#e8f5e9;} .hero-text .hero-meta{color:#b9d8c2;}
+  }
+  .home-notice{border-radius:18px; background:#fbe3ae; color:#5a4512; font-weight:800;
+    padding:12px 16px; margin:10px 0; text-align:center; line-height:1.6;}
+  @media (prefers-color-scheme: dark){ .home-notice{background:#4d4023; color:#f3dfae;} }
+  .tomorrow{text-align:center; margin:22px 4px 4px; font-size:19px; font-weight:800; line-height:1.6;}
+  .tomorrow small{display:block; font-size:14px; color:var(--sub); font-weight:700;}
+  .quick-chips{display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:10px 0 4px;}
+  .quick-chips .chip[aria-pressed="true"]{background:#f2c63c; border-color:#f2c63c; color:#4a3a08;}
+  .play-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  @media (max-width:380px){ .play-grid{gap:9px;} }
+  .play-card{border-radius:30px; padding:20px 12px 18px; text-align:center; width:100%; color:var(--ink);
+    box-shadow:0 5px 0 rgba(34,70,58,.10); line-height:1.35;}
+  .play-card:active{transform:translateY(2px);}
+  .play-card .mini-cards{display:flex; justify-content:center; margin-bottom:12px;}
+  .play-card .mini{width:58px; height:72px; background:#fff; border-radius:10px; display:grid; place-items:center;
+    font-size:32px; box-shadow:0 4px 10px rgba(34,70,58,.18); margin:0 -7px;}
+  .play-card .mini.l{transform:rotate(-8deg);} .play-card .mini.r{transform:rotate(8deg);}
+  .play-card .mini.q{background:#2e8b6a; color:#fff; font-weight:800; font-size:36px;}
+  .play-card .pc-ttl{display:block; font-size:clamp(19px,5.2vw,24px); font-weight:800;}
+  .play-card .pc-sub{display:block; font-size:13.5px; font-weight:700; color:var(--sub); margin-top:4px;}
+  .play-more{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px;}
+  .play-context{text-align:center; color:var(--sub); font-weight:800; margin:12px 4px 0; line-height:1.6; font-size:14.5px;}
+  .queue-banner{display:flex; align-items:center; gap:8px; flex-wrap:wrap; border-radius:20px; position:sticky; top:8px; z-index:6;
+    background:#1f6b4a; color:#fff; padding:10px 14px; margin-bottom:12px; font-size:15px; font-weight:800; line-height:1.45;}
+  .queue-banner .q-txt{flex:1 1 160px;}
+  .queue-banner button{background:#fff; color:#1f6b4a; border-radius:999px; min-height:42px;
+    padding:7px 16px; font-weight:800; font-size:14.5px;}
+  /* 教科ページ */
+  .lib-head{display:flex; align-items:center; gap:10px; margin-bottom:6px;}
+  .lib-head .back-btn{margin-bottom:0; flex:none;}
+  .lib-head h2{flex:1; text-align:center; font-size:22px; margin:0; line-height:1.3;}
+  .lib-head .icon-btn{flex:none; width:48px; height:48px; font-size:22px;}
+  .lib-heading{text-align:center; font-size:clamp(26px,7vw,34px); margin:14px 0 16px; font-weight:800;}
+  #libraryGrid{grid-template-columns:1fr 1fr; max-width:760px; margin:0 auto;}
+  @media (max-width:380px){ #libraryGrid{gap:9px;} }
+  .set-card.pastel{border:none; border-radius:28px; padding:18px 16px; text-align:center; align-items:center;
+    box-shadow:0 5px 0 rgba(34,70,58,.10);}
+  .set-card.pastel .set-main{align-items:center; text-align:center; padding-right:0;}
+  .set-card.pastel .top{justify-content:center;}
+  .set-card.pastel .ttl{font-size:clamp(17px,4.6vw,21px);}
+  .set-card.pastel .count-big{font-size:16px; font-weight:800; color:var(--sub);}
+  .set-card.pastel .row{justify-content:center;}
+  .set-card.pastel .set-actions{width:100%;}
+  /* 絵本・おとあて */
+  .story-tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;}
+  .story-card{background:var(--panel); border:2px solid var(--line); border-radius:26px; box-shadow:var(--shadow);
+    padding:22px 20px; text-align:center; max-width:560px; margin:0 auto 14px;}
+  .story-card .story-art{font-size:88px; line-height:1.25; min-height:118px; display:grid; place-items:center;
+    background:#d3ecdd; border-radius:20px; margin-bottom:16px; padding:10px;}
+  @media (prefers-color-scheme: dark){ .story-card .story-art{background:#24473a;} }
+  .story-card .story-text{font-size:clamp(19px,5vw,24px); font-weight:800; line-height:1.75; white-space:pre-line;}
+  .story-list{display:grid; gap:10px; max-width:560px; margin:0 auto;}
+  .story-item{background:var(--panel); border:2px solid var(--line); border-radius:20px; padding:16px;
+    text-align:left; width:100%; line-height:1.65;}
+  .story-item .si-ttl{font-size:19px; font-weight:800; margin-bottom:4px;}
+  .story-item .si-body{font-weight:700; color:var(--sub); white-space:pre-line;}
+  .sound-choices{display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:520px; margin:14px auto;}
+  .sound-choice{border-radius:24px; padding:22px 10px; font-size:24px; font-weight:800; color:var(--ink);
+    box-shadow:0 5px 0 rgba(34,70,58,.10); line-height:1.4;}
+  .sound-choice small{display:block; font-size:14px; color:var(--sub); font-weight:700;}
+  .sound-choice.right{outline:4px solid var(--good);} .sound-choice.wrong{outline:4px solid var(--bad); opacity:.65;}
+
+  @media (max-width:640px){
+    .game-menu{margin-bottom:10px;}
+    .game-btn{font-size:14px; padding:9px 4px; border-radius:16px;}
+    .game-btn .g{font-size:20px; margin-bottom:2px;}
+    .game-btn small{display:none;}
+  }
   .set-main{text-align:left; display:flex; flex-direction:column; gap:5px; width:100%; padding-right:40px;}
   .set-card .fav-btn{position:absolute; top:10px; right:10px; z-index:2;}
 </style>
 </head>
 <body>
 <main>
-  <header class="app-title no-print">
-    <svg class="motif" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-      <circle cx="24" cy="17" r="13" fill="#3da35d"/>
-      <circle cx="13" cy="24" r="8" fill="#57b878"/>
-      <circle cx="35" cy="24" r="8" fill="#2e8b4f"/>
-      <path d="M22 26h4l1.5 14h-7z" fill="#9a6a44"/>
-      <circle cx="19" cy="14" r="2.2" fill="#f28bb4"/>
-      <circle cx="29" cy="20" r="2.2" fill="#f2b63c"/>
-    </svg>
-    <h1>森のひらめき</h1>
-    <svg class="motif flip" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-      <circle cx="24" cy="17" r="13" fill="#3da35d"/>
-      <circle cx="13" cy="24" r="8" fill="#57b878"/>
-      <circle cx="35" cy="24" r="8" fill="#2e8b4f"/>
-      <path d="M22 26h4l1.5 14h-7z" fill="#9a6a44"/>
-      <circle cx="19" cy="14" r="2.2" fill="#f28bb4"/>
-      <circle cx="29" cy="20" r="2.2" fill="#f2b63c"/>
-    </svg>
-  </header>
-  <div class="age-switch no-print">
-    <span class="age-label" id="ageLabel">ねんれい</span>
-    <div class="age-seg" id="ageSeg" role="group" aria-label="年齢モードを選ぶ">
-      <button type="button" data-age="young" aria-pressed="true">3〜6さい</button>
-      <button type="button" data-age="elementary" aria-pressed="false">小学生</button>
-    </div>
-  </div>
-  <p class="age-note no-print" id="ageNote"></p>
-
   <!-- ホーム -->
   <section id="view-home" class="no-print">
-    <div class="stats" id="stats"></div>
+    <div class="hero">
+      <svg class="scene" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <circle cx="668" cy="62" r="40" fill="#f7c948"/>
+        <g fill="#ffffff" opacity=".9">
+          <ellipse cx="150" cy="58" rx="58" ry="20"/><ellipse cx="196" cy="46" rx="42" ry="17"/>
+          <ellipse cx="520" cy="42" rx="46" ry="15"/><ellipse cx="556" cy="33" rx="32" ry="12"/>
+        </g>
+        <g stroke="#3c6b55" stroke-width="4" fill="none" stroke-linecap="round">
+          <path d="M356 66 q10 -10 20 0 q10 -10 20 0"/><path d="M420 92 q8 -8 16 0 q8 -8 16 0"/>
+        </g>
+        <path d="M0 252 Q200 196 420 240 T800 226 V360 H0 Z" fill="#a8d5a2"/>
+        <path d="M0 300 Q260 252 520 292 T800 286 V360 H0 Z" fill="#6faf7e"/>
+        <g>
+          <rect x="392" y="196" width="13" height="58" rx="5" fill="#8a5a3b"/>
+          <circle cx="398" cy="168" r="46" fill="#2e7d5b"/><circle cx="366" cy="190" r="30" fill="#3d9970"/><circle cx="432" cy="190" r="30" fill="#256b4d"/>
+          <circle cx="382" cy="152" r="6" fill="#f28bb4"/><circle cx="416" cy="178" r="6" fill="#f7c948"/><circle cx="398" cy="196" r="5" fill="#f28bb4"/>
+        </g>
+        <g>
+          <rect x="726" y="176" width="15" height="76" rx="6" fill="#8a5a3b"/>
+          <circle cx="733" cy="140" r="54" fill="#256b4d"/><circle cx="694" cy="166" r="34" fill="#2e7d5b"/><circle cx="770" cy="166" r="34" fill="#3d9970"/>
+          <circle cx="716" cy="122" r="6" fill="#f7c948"/><circle cx="750" cy="152" r="6" fill="#f28bb4"/>
+        </g>
+        <g>
+          <path d="M470 330 q-6 -26 16 -26 q22 0 16 26 Z" fill="#e05252"/>
+          <circle cx="480" cy="314" r="4" fill="#fff"/><circle cx="494" cy="320" r="3" fill="#fff"/>
+          <rect x="481" y="328" width="10" height="14" rx="4" fill="#fff3d6"/>
+        </g>
+        <g fill="#f28bb4"><circle cx="330" cy="322" r="6"/><circle cx="356" cy="336" r="5"/><circle cx="676" cy="330" r="6"/></g>
+        <g fill="#f7c948"><circle cx="343" cy="322" r="2.4"/><circle cx="676" cy="330" r="2.4"/></g>
+        <!-- すわって葉っぱを見上げるキツネ（オリジナル） -->
+        <g>
+          <path d="M646 322 C700 322 726 292 716 258 C708 230 680 222 660 240 C640 258 640 292 646 322 Z" fill="#e07b39"/>
+          <path d="M716 258 C708 230 680 222 660 240 C672 236 690 244 696 262 C702 280 696 300 682 314 C704 306 722 286 716 258 Z" fill="#fff3d6"/>
+          <ellipse cx="600" cy="292" rx="58" ry="46" fill="#ef8f4c"/>
+          <ellipse cx="580" cy="300" rx="34" ry="34" fill="#fff3d6"/>
+          <rect x="556" y="306" width="17" height="34" rx="8" fill="#e07b39"/>
+          <rect x="596" y="306" width="17" height="34" rx="8" fill="#e07b39"/>
+          <ellipse cx="562" cy="342" rx="15" ry="7" fill="#8a5a3b"/><ellipse cx="604" cy="342" rx="15" ry="7" fill="#8a5a3b"/>
+          <path d="M548 196 L532 140 L584 168 Z" fill="#ef8f4c"/>
+          <path d="M552 182 L544 154 L570 168 Z" fill="#7a3b2e"/>
+          <path d="M622 190 L636 134 L586 166 Z" fill="#ef8f4c"/>
+          <path d="M618 178 L626 150 L600 166 Z" fill="#7a3b2e"/>
+          <circle cx="584" cy="206" r="52" fill="#ef8f4c"/>
+          <path d="M540 224 Q584 262 628 224 Q620 262 584 264 Q548 262 540 224 Z" fill="#fff3d6"/>
+          <path d="M538 212 L508 230 L540 244 Z" fill="#fff3d6"/>
+          <circle cx="514" cy="230" r="7" fill="#4a2c20"/>
+          <path d="M548 202 q9 -8 18 0" stroke="#4a2c20" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="606" cy="200" r="6" fill="#4a2c20"/>
+          <circle cx="552" cy="228" r="10" fill="#f6a8b8" opacity=".8"/>
+          <path d="M540 252 Q584 272 628 252 L632 272 Q584 294 536 272 Z" fill="#2e8b6a"/>
+          <path d="M612 268 l10 34 l-20 4 l-6 -32 Z" fill="#237a52"/>
+          <path d="M492 150 q16 -18 34 -12 q-4 20 -22 26 q-14 -2 -12 -14 Z" fill="#57b878"/>
+          <path d="M496 158 q14 -8 28 -16" stroke="#2e7d5b" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+        <g fill="#f7c948"><path d="M300 120 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 Z"/><path d="M452 286 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z"/></g>
+      </svg>
+      <div class="hero-text">
+        <h1>森の<br>ひらめき</h1>
+        <p class="hero-sub" id="heroToday">きょうも あそぼう</p>
+        <p class="hero-meta" id="heroMeta"></p>
+      </div>
+    </div>
+
+    <button type="button" class="today5-btn" id="today5Btn">
+      <span class="tri" aria-hidden="true">▶</span>
+      <span id="today5Label">きょうの5まい</span>
+      <small id="today5Sub">おまかせ再生</small>
+    </button>
+
+    <div class="age-switch">
+      <span class="age-label" id="ageLabel">ねんれい</span>
+      <div class="age-seg" id="ageSeg" role="group" aria-label="年齢モードを選ぶ">
+        <button type="button" data-age="young" aria-pressed="true">3〜6さい</button>
+        <button type="button" data-age="elementary" aria-pressed="false">小学生</button>
+      </div>
+    </div>
+    <p class="age-note" id="ageNote"></p>
+
+    <div class="portal-grid" id="portalGrid">
+      <button type="button" class="portal tone-mint" data-portal="kokugo">
+        <span class="p-ttl">あ 文字・ことば<br>新しい教材</span><span class="p-sub" id="portalKokugoSub"></span></button>
+      <button type="button" class="portal tone-white" data-portal="prep">
+        <span class="p-ttl">教材の準備状況</span><span class="p-sub" id="portalPrepSub"></span></button>
+      <button type="button" class="portal tone-cream" data-portal="math">
+        <span class="p-ttl">さんすうの森</span><span class="p-sub">時計・お金・図形など</span></button>
+      <button type="button" class="portal tone-mint" data-portal="math5">
+        <span class="p-ttl">▶ さんすう5まい</span><span class="p-sub">おまかせ再生</span></button>
+      <button type="button" class="portal tone-white" data-portal="search">
+        <span class="p-ttl">年齢・教科・検索</span><span class="p-sub">さがして あそぶ</span></button>
+      <button type="button" class="portal tone-white" data-portal="record">
+        <span class="p-ttl">きろく・ノート</span><span class="p-sub" id="portalRecordSub"></span></button>
+      <button type="button" class="portal tone-mint" data-portal="story">
+        <span class="p-ttl">絵本・音読・手遊び</span><span class="p-sub">よんで・きいて・まねして</span></button>
+      <button type="button" class="portal tone-cream" data-portal="sound">
+        <span class="p-ttl">おとあて</span><span class="p-sub">ドレミ・たかい ひくい</span></button>
+      <button type="button" class="portal tone-mint" data-portal="history">
+        <span class="p-ttl">前回のテーマ</span><span class="p-sub" id="portalHistorySub"></span></button>
+      <button type="button" class="portal tone-cream" data-portal="history5">
+        <span class="p-ttl">▶ 前回の5まい</span><span class="p-sub">もういちど再生</span></button>
+      <button type="button" class="portal tone-cream" data-portal="listen">
+        <span class="p-ttl">聞き流し</span><span class="p-sub" id="portalListenSub"></span></button>
+      <button type="button" class="portal tone-mint" data-portal="zukan">
+        <span class="p-ttl">カードずかん</span><span class="p-sub" id="portalZukanSub"></span></button>
+    </div>
+    <p class="home-notice hidden" id="homeNotice" role="status"></p>
+
+    <p class="tomorrow" id="tomorrowLine"></p>
+    <div class="quick-chips" id="quickChips" role="group" aria-label="テーマを選ぶ"></div>
+
+    <h2 class="sec" style="justify-content:center; font-size:26px; margin-top:26px;" id="playHeading">なにして あそぶ？</h2>
+    <div class="play-grid" id="playGrid"></div>
+    <div class="play-more" id="playMore"></div>
+    <p class="play-context" id="playContext"></p>
 
     <h2 class="sec" id="todayHeading">きょうのメニュー</h2>
     <div class="today-grid" id="todayGrid"></div>
@@ -321,6 +505,7 @@
     <div class="row filters" id="homeFilters" role="group" aria-label="絞り込み"></div>
 
     <h2 class="sec" id="recordHeading">やったよ きろく</h2>
+    <div class="stats" id="stats"></div>
     <div class="panel">
       <div id="recordSummary"></div>
       <div class="record-list" id="recordList" style="margin-top:10px;"></div>
@@ -333,11 +518,13 @@
 
   <!-- セット一覧 -->
   <section id="view-library" class="hidden no-print">
-    <button type="button" class="back-btn" data-back="home">← ホームへ</button>
-    <div class="view-head">
+    <div class="lib-head">
+      <button type="button" class="back-btn" data-back="home">‹ もりへ</button>
       <h2 id="libraryTitle"></h2>
-      <div class="meta" id="libraryMeta"></div>
+      <button type="button" class="icon-btn" id="libraryFav" aria-label="お気に入りだけ表示" aria-pressed="false">☆</button>
     </div>
+    <p class="empty" id="libraryMeta" style="padding:2px 8px;"></p>
+    <h3 class="lib-heading" id="libraryHeading">えらんで みよう</h3>
     <div class="search-row" style="margin-bottom:10px;">
       <input type="search" id="librarySearch" placeholder="セット名・カード名で検索" aria-label="セット名・カード名で検索" />
     </div>
@@ -348,7 +535,12 @@
 
   <!-- セット詳細／フラッシュ -->
   <section id="view-set" class="hidden no-print">
-    <button type="button" class="back-btn" id="setBack">← もどる</button>
+    <button type="button" class="back-btn" id="setBack">‹ もどる</button>
+    <div class="queue-banner hidden" id="queueBanner">
+      <span class="q-txt" id="queueText"></span>
+      <button type="button" id="queueNext">つぎのセットへ</button>
+      <button type="button" id="queueStop">■ ぜんぶ とめる</button>
+    </div>
     <div class="view-head">
       <h2 id="setTitle"></h2>
       <button type="button" class="icon-btn" id="setFav" aria-label="お気に入り">☆</button>
@@ -412,6 +604,37 @@
     </div>
 
     <div id="gameArea" class="hidden"></div>
+  </section>
+
+  <!-- 絵本・音読・手遊び -->
+  <section id="view-story" class="hidden no-print">
+    <div class="lib-head">
+      <button type="button" class="back-btn" data-back="home">‹ もりへ</button>
+      <h2>絵本・音読・手遊び</h2>
+      <span style="width:48px; flex:none;"></span>
+    </div>
+    <h3 class="lib-heading">よんで・きいて・まねして</h3>
+    <div class="story-tabs" id="storyTabs" role="group" aria-label="種類を選ぶ">
+      <button type="button" class="chip" data-story-tab="ehon" aria-pressed="true">絵本</button>
+      <button type="button" class="chip" data-story-tab="ondoku" aria-pressed="false">音読</button>
+      <button type="button" class="chip" data-story-tab="teasobi" aria-pressed="false">手遊び</button>
+    </div>
+    <div id="storyBody"></div>
+  </section>
+
+  <!-- おとあて -->
+  <section id="view-sound" class="hidden no-print">
+    <div class="lib-head">
+      <button type="button" class="back-btn" data-back="home">‹ もりへ</button>
+      <h2>おとあて</h2>
+      <span style="width:48px; flex:none;"></span>
+    </div>
+    <h3 class="lib-heading">おとを きいて あてよう</h3>
+    <div class="story-tabs" id="soundTabs" role="group" aria-label="遊び方を選ぶ" style="justify-content:center;">
+      <button type="button" class="chip" data-sound-tab="doremi" aria-pressed="true">ドレミあて</button>
+      <button type="button" class="chip" data-sound-tab="highlow" aria-pressed="false">たかい・ひくい</button>
+    </div>
+    <div id="soundBody"></div>
   </section>
 
   <!-- 印刷用 -->
@@ -703,11 +926,11 @@ var printReturn = "library";
 var lib = {subject:"all", query:"", age:"all", fav:false, unplayed:false};
 
 var GAMES = [
-  {key:"flash",    glyph:"🃏", young:"フラッシュ", elem:"フラッシュ", descYoung:"カードをめくって見る", descElem:"カードをめくって見る"},
+  {key:"flash",    glyph:"🃏", young:"ぱらぱら カード", elem:"ぱらぱらカード", descYoung:"みて、きいて、ことばあそび", descElem:"見て、聞いて、ことば遊び"},
   {key:"quiz",     glyph:"👀", young:"どっちかな？", elem:"どれかな？", descYoung:"名前の絵をえらぶ", descElem:"名前の絵を選ぶ"},
-  {key:"memory",   glyph:"⚡", young:"いっしゅん記憶", elem:"瞬間記憶", descYoung:"見た絵を全部えらぶ", descElem:"見た絵を全部選ぶ"},
-  {key:"order",    glyph:"🔢", young:"じゅんばん記憶", elem:"順序記憶", descYoung:"見た順にタップ", descElem:"見た順にタップ"},
-  {key:"pair",     glyph:"🂠", young:"ペアあそび", elem:"ペア遊び", descYoung:"同じ絵を2枚みつける", descElem:"同じ絵を2枚見つける"},
+  {key:"memory",   glyph:"⚡", young:"かくれんぼ", elem:"かくれんぼ（瞬間記憶）", descYoung:"きえたのは どれ？", descElem:"消えたのはどれ？"},
+  {key:"order",    glyph:"🔢", young:"ならべて みよう", elem:"ならべてみよう（順序記憶）", descYoung:"みた じゅんに タッチ", descElem:"見た順にタッチ"},
+  {key:"pair",     glyph:"🂠", young:"ふたご さがし", elem:"ふたごさがし（ペア）", descYoung:"おなじ えを みつけよう", descElem:"同じ絵を見つけよう"},
   {key:"position", glyph:"📍", young:"どこにあった？", elem:"位置記憶", descYoung:"絵の場所をおぼえる", descElem:"絵の場所を覚える"}
 ];
 
@@ -744,6 +967,7 @@ function saveJSON(key, value){
 }
 var favs = loadJSON("asobiCards.favs", []);
 var plays = loadJSON("asobiCards.plays", {});
+var historyLog = loadJSON("asobiCards.history", []);
 function isFav(id){ return favs.indexOf(id) !== -1; }
 function toggleFav(id){
   if (isFav(id)) favs = favs.filter(function(x){ return x !== id; });
@@ -753,9 +977,33 @@ function toggleFav(id){
 function isPlayed(id){ return !!plays[id]; }
 function markPlayed(id){
   var now = Date.now();
+  var lastLog = historyLog[historyLog.length - 1];
+  if (lastLog && lastLog.id === id && now - lastLog.at < 6000) return;
   if (!plays[id]) plays[id] = {count:0, last:now};
   plays[id].count++; plays[id].last = now;
   saveJSON("asobiCards.plays", plays);
+  historyLog.push({id:id, at:now});
+  if (historyLog.length > 200) historyLog = historyLog.slice(-200);
+  saveJSON("asobiCards.history", historyLog);
+}
+function todayPlayCount(){
+  var d = new Date(); d.setHours(0,0,0,0);
+  var n = historyLog.filter(function(h){ return h.at >= d.getTime(); }).length;
+  if (n) return n;
+  return Object.keys(plays).filter(function(id){ return plays[id].last >= d.getTime(); }).length;
+}
+function recentSetIds(limit){
+  var seen = {}, out = [];
+  for (var i = historyLog.length - 1; i >= 0 && out.length < limit; i--){
+    var id = historyLog[i].id;
+    if (!seen[id] && setById(id)){ seen[id] = 1; out.push(id); }
+  }
+  if (out.length < limit){
+    Object.keys(plays).filter(function(id){ return setById(id); })
+      .sort(function(a,b){ return plays[b].last - plays[a].last; })
+      .forEach(function(id){ if (!seen[id] && out.length < limit){ seen[id] = 1; out.push(id); } });
+  }
+  return out;
 }
 
 /* ---------- カードの絵 ---------- */
@@ -910,13 +1158,13 @@ function stopSpeech(){
 
 /* ---------- 画面切り替え ---------- */
 function showView(name){
-  ["home","library","set","print"].forEach(function(v){
+  ["home","library","set","print","story","sound"].forEach(function(v){
     $("view-"+v).classList.toggle("hidden", v !== name);
   });
   window.scrollTo({top:0});
 }
-function goHome(){ stopPlay(); clearTimeout(gameTimer); stopSpeech(); renderHome(); showView("home"); }
-function goLibrary(){ stopPlay(); clearTimeout(gameTimer); stopSpeech(); renderLibrary(); showView("library"); }
+function goHome(){ clearQueue(); stopStorySpeech(); stopPlay(); clearTimeout(gameTimer); stopSpeech(); renderHome(); showView("home"); }
+function goLibrary(){ clearQueue(); stopStorySpeech(); stopPlay(); clearTimeout(gameTimer); stopSpeech(); renderLibrary(); showView("library"); }
 
 document.querySelectorAll("[data-back]").forEach(function(b){
   b.addEventListener("click", function(){ goHome(); });
@@ -947,14 +1195,16 @@ function todayMenu(){
   var game = games[Math.floor(rnd()*games.length)];
   return {a:a, b:b, game:game, gameSet: rnd() > 0.5 ? a : b};
 }
+var PASTEL_TONES = ["tone-white","tone-sky","tone-cream","tone-mint","tone-pink","tone-lav"];
 function setCardHTML(set, matchNames){
   var fav = isFav(set.id), played = isPlayed(set.id);
-  return '<div class="set-card">'
-    + '<button type="button" class="icon-btn fav-btn'+(fav?" on":"")+'" data-fav="'+set.id+'" aria-label="'+esc(setTitle(set))+'をお気に入り'+(fav?"から外す":"に入れる")+'">'+(fav?"★":"☆")+'</button>'
+  var tone = PASTEL_TONES[Math.abs(SETS.indexOf(set)) % PASTEL_TONES.length];
+  return '<div class="set-card pastel ' + tone + '">'     + '<button type="button" class="icon-btn fav-btn'+(fav?" on":"")+'" data-fav="'+set.id+'" aria-label="'+esc(setTitle(set))+'をお気に入り'+(fav?"から外す":"に入れる")+'">'+(fav?"★":"☆")+'</button>'
     + '<button type="button" class="set-main" data-open="'+set.id+'">'
     +   '<span class="top"><span class="icon" style="background:'+set.color+'">'+esc(set.icon)+'</span></span>'
     +   '<span class="ttl">'+esc(setTitle(set))+'</span>'
-    +   '<span class="meta">'+esc(subjectName(set.subject))+'・'+set.cards.length+t("まい","枚")+'</span>'
+    +   '<span class="count-big">'+set.cards.length+t("まい","枚")+'</span>'
+    +   '<span class="meta">'+esc(subjectName(set.subject))+'</span>'
     +   '<span class="row" style="gap:5px;"><span class="badge">'+esc(ageBadge(set))+'</span>'
     +   (played ? '<span class="badge done">'+t("やったよ","やったよ")+' ✓</span>' : '<span class="badge">'+t("まだ","未プレイ")+'</span>')+'</span>'
     +   (matchNames && matchNames.length ? '<span class="match">'+esc(matchNames.slice(0,3).join("・"))+(matchNames.length>3?" …":"")+'</span>' : '')
@@ -987,6 +1237,7 @@ function renderHome(){
     + '<div class="stat"><b>'+playedCount+'</b><span>'+t("やったよセット","やったよセット")+'</span></div>'
     + '<div class="stat"><b>'+favs.length+'</b><span>'+t("おきにいり","お気に入り")+'</span></div>';
 
+  renderPortalExtras();
   var menu = todayMenu();
   var gameLabel = ageMode === "elementary" ? menu.game.elem : menu.game.young;
   $("todayHeading").innerHTML = t("きょうのメニュー","今日のメニュー")
@@ -1058,6 +1309,418 @@ function renderHome(){
   wireSetGrid($("favGrid"));
 }
 
+
+/* ---------- 森の入口：今日の5まい・タイル・あした・あそび ---------- */
+var playQueue = [], queueIndex = -1, queueLabel = "", openingQueue = false;
+var playSetId = "r-vegfruit";
+function seededSets(dayOffset, count, filterFn){
+  var d = new Date(); d.setDate(d.getDate() + dayOffset);
+  var seed = d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate() + (ageMode==="elementary" ? 7 : 0);
+  var rnd = seedRandom(seed);
+  var pool = SETS.filter(filterFn || recommended);
+  var picked = [], guard = 0;
+  while (picked.length < Math.min(count, pool.length) && guard++ < 400){
+    var cand = pool[Math.floor(rnd() * pool.length)];
+    if (picked.indexOf(cand) === -1) picked.push(cand);
+  }
+  return picked;
+}
+function todayFive(){ return seededSets(0, 5); }
+function tomorrowFive(){ return seededSets(1, 5); }
+function clearQueue(){
+  playQueue = []; queueIndex = -1; queueLabel = "";
+  var b = $("queueBanner"); if (b) b.classList.add("hidden");
+}
+function updateQueueBanner(){
+  var b = $("queueBanner");
+  if (!playQueue.length){ b.classList.add("hidden"); return; }
+  b.classList.remove("hidden");
+  $("queueText").textContent = queueLabel + "　" + (queueIndex + 1) + " / " + playQueue.length
+    + (currentSet ? "　" + setTitle(currentSet) : "");
+  $("queueNext").style.display = queueIndex + 1 < playQueue.length ? "" : "none";
+}
+function openQueueItem(i){
+  queueIndex = i;
+  openingQueue = true;
+  returnView = "home";
+  openSet(playQueue[i]);
+  openingQueue = false;
+  updateQueueBanner();
+  startPlay();
+}
+function startQueue(ids, label){
+  var clean = ids.filter(function(id){ return setById(id); });
+  if (!clean.length) return false;
+  playQueue = clean; queueLabel = label;
+  openQueueItem(0);
+  return true;
+}
+function finishQueue(){
+  stopPlay(); stopSpeech();
+  var label = queueLabel;
+  clearQueue();
+  var b = $("queueBanner");
+  b.classList.remove("hidden");
+  $("queueText").textContent = label + t("、おしまい！ よくがんばったね","、おしまい！よくがんばったね");
+  $("queueNext").style.display = "none";
+}
+$("queueStop").addEventListener("click", function(){ clearQueue(); stopPlay(); stopSpeech(); });
+$("queueNext").addEventListener("click", function(){
+  if (playQueue.length && queueIndex + 1 < playQueue.length) openQueueItem(queueIndex + 1);
+});
+function showHomeNotice(msg){
+  var n = $("homeNotice");
+  n.textContent = msg;
+  n.classList.remove("hidden");
+  n.scrollIntoView({behavior:"smooth", block:"center"});
+}
+function scrollToId(id){
+  var el = $(id);
+  if (el) el.scrollIntoView({behavior:"smooth", block:"start"});
+}
+function openLibraryFor(subject){
+  lib.subject = subject; lib.query = ""; lib.fav = false; lib.unplayed = false; lib.age = "all";
+  $("librarySearch").value = ""; $("searchInput").value = "";
+  goLibrary();
+}
+$("today5Btn").addEventListener("click", function(){
+  startQueue(todayFive().map(function(s){ return s.id; }), t("きょうの5まい","今日の5まい"));
+});
+$("libraryFav").addEventListener("click", function(){
+  lib.fav = !lib.fav;
+  renderLibrary();
+});
+document.querySelectorAll("[data-portal]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var k = b.dataset.portal;
+    $("homeNotice").classList.add("hidden");
+    if (k === "kokugo") openLibraryFor("kokugo");
+    else if (k === "math") openLibraryFor("math");
+    else if (k === "zukan") openLibraryFor("all");
+    else if (k === "prep") scrollToId("recordHeading");
+    else if (k === "search") scrollToId("subjectHeading");
+    else if (k === "record" || k === "history"){
+      if (!recentSetIds(1).length) showHomeNotice(t("まだ記録がありません。カードであそぶと、ここに残るよ","まだ記録がありません。カードで遊ぶと、ここに残ります"));
+      else scrollToId("recordHeading");
+    }
+    else if (k === "story"){ stopPlay(); stopSpeech(); renderStory(); showView("story"); }
+    else if (k === "sound"){ stopPlay(); stopSpeech(); renderSound(); showView("sound"); }
+    else if (k === "math5"){
+      var mathSets = seededSets(0, 5, function(s){ return s.subject === "math" && recommended(s); });
+      startQueue(mathSets.map(function(s){ return s.id; }), t("さんすう5まい","算数5まい"));
+    }
+    else if (k === "history5"){
+      var ids = recentSetIds(5);
+      if (!ids.length) showHomeNotice(t("前回の記録はまだありません。まずは「きょうの5まい」からあそんでみてね","前回の記録はまだありません。まずは「今日の5まい」から遊んでみてね"));
+      else startQueue(ids, t("前回の5まい","前回の5まい"));
+    }
+    else if (k === "listen"){
+      var month = new Date().getMonth();
+      startQueue(MONTH_PACKS[month].slice(), (month + 1) + t("がつの聞き流し","月の聞き流し"));
+    }
+  });
+});
+var QUICK_THEMES = [
+  {id:"r-vegfruit", label:"🍎 くだもの"},
+  {id:"r-animals", label:"🐻 どうぶつ"},
+  {id:"s-vehicles", label:"🚗 のりもの"},
+  {id:"m-num10", label:"🔴 かず"}
+];
+var PLAY_CARDS = [
+  {game:"flash", tone:"tone-cream", minis:["🍎","🍐"], young:"ぱらぱら カード", elem:"ぱらぱらカード", subYoung:"みて、きいて、ことばあそび", subElem:"見て、聞いて、ことば遊び"},
+  {game:"memory", tone:"tone-mint", minis:["🐰","?"], young:"かくれんぼ", elem:"かくれんぼ", subYoung:"きえたのは どれ？", subElem:"消えたのはどれ？"},
+  {game:"order", tone:"tone-pink", minis:["🌷","🐤","🍀"], young:"ならべて みよう", elem:"ならべてみよう", subYoung:"みた じゅんに タッチ", subElem:"見た順にタッチ"},
+  {game:"pair", tone:"tone-lav", minis:["🍓","🍓"], young:"ふたご さがし", elem:"ふたごさがし", subYoung:"おなじ えを みつけよう", subElem:"同じ絵を見つけよう"}
+];
+function renderPortalExtras(){
+  var todayN = todayPlayCount();
+  $("heroToday").textContent = todayN
+    ? t("きょうは " + todayN + "かい あそんだよ", "今日は" + todayN + "回あそんだよ")
+    : t("きょうも あそぼう", "今日もあそぼう");
+  $("heroMeta").textContent = SETS.length + t("セット・","セット・") + TOTAL_CARDS + t("まい","枚");
+  $("today5Label").textContent = t("きょうの5まい","今日の5まい");
+  $("today5Sub").textContent = t("おまかせ再生","おまかせ再生");
+  var kokugo = SETS.filter(function(s){ return s.subject === "kokugo"; });
+  $("portalKokugoSub").textContent = kokugo.length + t("セット","セット");
+  $("portalPrepSub").textContent = SETS.length + t("セット・","セット・") + TOTAL_CARDS + t("まい じゅんびOK","枚 準備OK");
+  var recent = recentSetIds(9);
+  $("portalRecordSub").textContent = recent.length
+    ? t("さいきん " + recent.length + "テーマ","最近" + recent.length + "テーマ")
+    : t("あそぶと のこるよ","遊ぶと残るよ");
+  $("portalHistorySub").textContent = recent.length
+    ? setTitle(setById(recent[0])) + t(" など"," など")
+    : t("まだ ないよ","まだないよ");
+  var month = new Date().getMonth();
+  $("portalListenSub").textContent = (month + 1) + t("がつのことばと数","月のことばと数");
+  $("portalZukanSub").textContent = SETS.length + t("テーマから選ぶ","テーマから選ぶ");
+
+  var tomorrow = tomorrowFive();
+  $("tomorrowLine").innerHTML = esc(t("あしたの5まい","明日の5まい")) + "　"
+    + esc((month + 1) + t("がつのきせつ","月のきせつ"))
+    + "<small>" + esc(tomorrow.map(function(s){ return setTitle(s); }).join("・")) + "</small>";
+
+  $("quickChips").innerHTML = QUICK_THEMES.map(function(q){
+    return '<button type="button" class="chip" data-quick="' + q.id + '" aria-pressed="'
+      + (playSetId === q.id ? "true" : "false") + '">' + esc(q.label) + "</button>";
+  }).join("");
+  $("quickChips").querySelectorAll("[data-quick]").forEach(function(b){
+    b.addEventListener("click", function(){ playSetId = b.dataset.quick; renderPortalExtras(); });
+  });
+
+  $("playHeading").textContent = t("なにして あそぶ？","何してあそぶ？");
+  $("playGrid").innerHTML = PLAY_CARDS.map(function(c){
+    var minis = c.minis.map(function(m, i){
+      var cls = m === "?" ? "mini q" : "mini " + (i === 0 ? "l" : "r");
+      return '<span class="' + cls + '" aria-hidden="true">' + esc(m) + "</span>";
+    }).join("");
+    return '<button type="button" class="play-card ' + c.tone + '" data-play-game="' + c.game + '">'
+      + '<span class="mini-cards">' + minis + "</span>"
+      + '<span class="pc-ttl">' + esc(t(c.young, c.elem)) + "</span>"
+      + '<span class="pc-sub">' + esc(t(c.subYoung, c.subElem)) + "</span></button>";
+  }).join("");
+  $("playMore").innerHTML =
+    '<button type="button" class="portal tone-sky" data-play-game="quiz"><span class="p-ttl">'
+    + esc(t("どっちかな？","どれかな？")) + '</span><span class="p-sub">' + esc(t("名前の絵をえらぶ","名前の絵を選ぶ")) + "</span></button>"
+    + '<button type="button" class="portal tone-white" data-play-game="position"><span class="p-ttl">'
+    + esc(t("どこにあった？","位置記憶")) + '</span><span class="p-sub">' + esc(t("絵の場所をおぼえる","絵の場所を覚える")) + "</span></button>";
+  document.querySelectorAll("[data-play-game]").forEach(function(b){
+    b.addEventListener("click", function(){
+      returnView = "home";
+      openSet(playSetId, b.dataset.playGame === "flash" ? null : b.dataset.playGame);
+    });
+  });
+  var ps = setById(playSetId);
+  $("playContext").textContent = (ageMode === "elementary" ? "小学生" : "3〜6さい") + " ・ "
+    + (ps ? setTitle(ps) : "") + " ／ "
+    + t("クイズは" + age().quizChoices + "まいから えらぶよ", "クイズは" + age().quizChoices + "枚から選ぶよ");
+}
+
+/* ---------- 絵本・音読・手遊び（オリジナル） ---------- */
+var STORIES = [
+  {title:"どんぐり ころころ もりの たび", pages:[
+    {art:"🌰🍂", text:"あきの もりで、\nどんぐりが ひとつ、\nころころ ころがりました。"},
+    {art:"🐿️🌰", text:"りすが みつけて、\n「わあ、まるくて つやつや！」\nたいせつに だきしめました。"},
+    {art:"🦉🌙", text:"よる、ふくろうが いいました。\n「つちに うめると、\nおおきな きに なるよ。」"},
+    {art:"🌱☀️", text:"はるが きて、\nちいさな めが でました。\nもりの あたらしい いのちです。"}]},
+  {title:"あめあがりの にじ", pages:[
+    {art:"🌧️🐸", text:"あめが ざあざあ。\nかえるは はっぱの かさで\nあまやどり。"},
+    {art:"🌦️🐌", text:"かたつむりは ゆっくり、\nきらきらの みちを\nあるいて いきます。"},
+    {art:"🌈🦊", text:"あめが やんで、そらに にじ。\nきつねは みあげて、\nにっこり わらいました。"}]},
+  {title:"ほしの ランプ", pages:[
+    {art:"⭐🦉", text:"よるの もりは まっくら。\nほしが ひとつ、\nぴかっと ひかりました。"},
+    {art:"✨🐰", text:"うさぎが いいました。\n「ほしの ランプだ！\nみちが みえるよ。」"},
+    {art:"🌙💤", text:"みんなは おうちに かえって、\nほしに「おやすみ」と\nいいました。"}]}
+];
+var ONDOKU = [
+  {title:"もりの あさ", body:"あさひが のぼる、もりの うえ。\nとりが うたう、ピピピピピ。\nかぜが わらう、そよそよそよ。\nきょうも げんきに、あそぼうよ。"},
+  {title:"かぞえうた", body:"ひとつ、ふたつ、みっつ、よっつ。\nいつつ、むっつ、ななつ、やっつ。\nここのつ、とおで、てを たたこう。"},
+  {title:"はやくち ことば", body:"あかい かえる、\nあおい かえる、\nきいろい かえる。\nゆっくり、はっきり、いってみよう。"}
+];
+var TEASOBI = [
+  {title:"どんぐり ころころ（てあそび）", body:"1. りょうてを まるくして、どんぐりに なろう。\n2. 「ころころ」で てを まわそう。\n3. 「ぽん！」で てを ひらこう。"},
+  {title:"あめ ふり ふり（てあそび）", body:"1. ゆびを ひらひらさせて、あめを ふらせよう。\n2. 「ざあざあ」で おおきく ふろう。\n3. 「やんだ！」で てを とめて、にじを かこう。"},
+  {title:"ほし きらきら（てあそび）", body:"1. りょうてを ひらいて、きらきらさせよう。\n2. うえ、よこ、したへ うごかそう。\n3. さいごは てを あわせて「おやすみ」。"}
+];
+var storyTab = "ehon", storyIndex = 0, storyPage = 0, storyToken = 0;
+function stopStorySpeech(){
+  storyToken++;
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+}
+function speakStoryText(text){
+  var token = ++storyToken;
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  return speakText(text.replace(/\n/g, " "), "ja-JP").then(function(){ return token === storyToken; });
+}
+function renderStory(){
+  document.querySelectorAll("[data-story-tab]").forEach(function(b){
+    b.setAttribute("aria-pressed", b.dataset.storyTab === storyTab ? "true" : "false");
+  });
+  var body = $("storyBody");
+  if (storyTab === "ehon"){
+    var story = STORIES[storyIndex];
+    var page = story.pages[storyPage];
+    body.innerHTML =
+      '<div class="story-tabs" style="justify-content:center;">'
+      + STORIES.map(function(st, i){
+          return '<button type="button" class="chip" data-story-pick="' + i + '" aria-pressed="'
+            + (i === storyIndex ? "true" : "false") + '">' + esc(st.title) + "</button>";
+        }).join("")
+      + "</div>"
+      + '<div class="story-card"><div class="story-art" aria-hidden="true">' + esc(page.art) + "</div>"
+      + '<div class="story-text">' + esc(page.text) + "</div>"
+      + '<p class="hint">' + (storyPage + 1) + " / " + story.pages.length + t("ページ","ページ") + "</p></div>"
+      + '<div class="controls" style="max-width:560px;">'
+      + '<button type="button" class="nav-btn" id="storyPrev" aria-label="前のページ">◀</button>'
+      + '<button type="button" class="play-btn" id="storyRead">🔊 ' + t("よんで","読んで") + "</button>"
+      + '<button type="button" class="nav-btn" id="storyNext" aria-label="次のページ">▶</button></div>'
+      + '<div class="center" style="margin-top:12px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">'
+      + '<button type="button" class="small-btn" id="storyReadAll">' + t("はじめから ぜんぶ よむ","はじめから全部読む") + "</button>"
+      + '<button type="button" class="small-btn" id="storyStop">■ ' + t("とめる","止める") + "</button></div>";
+    body.querySelectorAll("[data-story-pick]").forEach(function(b){
+      b.addEventListener("click", function(){ stopStorySpeech(); storyIndex = Number(b.dataset.storyPick); storyPage = 0; renderStory(); });
+    });
+    $("storyPrev").addEventListener("click", function(){
+      stopStorySpeech();
+      storyPage = (storyPage - 1 + story.pages.length) % story.pages.length; renderStory();
+    });
+    $("storyNext").addEventListener("click", function(){
+      stopStorySpeech();
+      storyPage = (storyPage + 1) % story.pages.length; renderStory();
+    });
+    $("storyRead").addEventListener("click", function(){ speakStoryText(page.text); });
+    $("storyStop").addEventListener("click", stopStorySpeech);
+    $("storyReadAll").addEventListener("click", function(){
+      var token = ++storyToken;
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      var chain = Promise.resolve();
+      story.pages.forEach(function(pg, i){
+        chain = chain.then(function(){
+          if (token !== storyToken) return;
+          storyPage = i; renderStory();
+          return speakText(pg.text.replace(/\n/g, " "), "ja-JP");
+        });
+      });
+    });
+  } else {
+    var items = storyTab === "ondoku" ? ONDOKU : TEASOBI;
+    body.innerHTML = '<div class="story-list">'
+      + items.map(function(it, i){
+          return '<div class="story-item"><div class="si-ttl">' + esc(it.title) + "</div>"
+            + '<div class="si-body">' + esc(it.body) + "</div>"
+            + '<div style="margin-top:10px;"><button type="button" class="small-btn" data-read-item="' + i + '">🔊 '
+            + t("よんで","読んで") + "</button></div></div>";
+        }).join("")
+      + '<div class="center"><button type="button" class="small-btn" id="storyStop2">■ ' + t("とめる","止める") + "</button></div>"
+      + (storyTab === "teasobi"
+          ? '<button type="button" class="portal tone-mint" id="storyHandplaySet"><span class="p-ttl">てあそび カードも あそぶ</span></button>'
+          : '<button type="button" class="portal tone-mint" id="storyReciteSet"><span class="p-ttl">あんしょう カードも あそぶ</span></button>')
+      + "</div>";
+    body.querySelectorAll("[data-read-item]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var it = items[Number(b.dataset.readItem)];
+        speakStoryText(it.title + "。" + it.body);
+      });
+    });
+    $("storyStop2").addEventListener("click", stopStorySpeech);
+    var linkBtn = $("storyHandplaySet") || $("storyReciteSet");
+    if (linkBtn) linkBtn.addEventListener("click", function(){
+      stopStorySpeech(); returnView = "home";
+      openSet(storyTab === "teasobi" ? "o-handplay" : "o-recite");
+    });
+  }
+}
+document.querySelectorAll("[data-story-tab]").forEach(function(b){
+  b.addEventListener("click", function(){ stopStorySpeech(); storyTab = b.dataset.storyTab; renderStory(); });
+});
+
+/* ---------- おとあて（WebAudio） ---------- */
+var soundTab = "doremi", soundState = null, audioCtx = null;
+var NOTES = [
+  {name:"ド", freq:261.63}, {name:"レ", freq:293.66}, {name:"ミ", freq:329.63},
+  {name:"ファ", freq:349.23}, {name:"ソ", freq:392.00}, {name:"ラ", freq:440.00},
+  {name:"シ", freq:493.88}, {name:"ド（たかい）", freq:523.25}
+];
+function playTone(freq, when, dur){
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  var t0 = audioCtx.currentTime + (when || 0);
+  var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+  osc.type = "sine"; osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.exponentialRampToValueAtTime(0.32, t0 + 0.03);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.8));
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.start(t0); osc.stop(t0 + (dur || 0.8) + 0.05);
+}
+function newSoundRound(){
+  if (soundTab === "doremi"){
+    var answer = NOTES[Math.floor(Math.random() * NOTES.length)];
+    var choices = shuffled(NOTES.filter(function(n){ return n !== answer; })).slice(0, 3);
+    choices.push(answer);
+    soundState = {answer:answer, choices:shuffled(choices), done:false,
+      score:(soundState ? soundState.score : 0), total:(soundState ? soundState.total : 0)};
+  } else {
+    var base = 220 + Math.random() * 220;
+    var higherSecond = Math.random() > 0.5;
+    var ratio = 1.26 + Math.random() * 0.5;
+    soundState = {first:base, second:higherSecond ? base * ratio : base / ratio,
+      answer:higherSecond ? "second" : "first", done:false,
+      score:(soundState ? soundState.score : 0), total:(soundState ? soundState.total : 0)};
+  }
+}
+function playSoundQuestion(){
+  if (!soundState) newSoundRound();
+  if (soundTab === "doremi") playTone(soundState.answer.freq, 0, 1.0);
+  else { playTone(soundState.first, 0, 0.7); playTone(soundState.second, 0.85, 0.7); }
+}
+function renderSound(){
+  document.querySelectorAll("[data-sound-tab]").forEach(function(b){
+    b.setAttribute("aria-pressed", b.dataset.soundTab === soundTab ? "true" : "false");
+  });
+  if (!soundState) newSoundRound();
+  var body = $("soundBody");
+  var question = soundTab === "doremi"
+    ? t("この おとは どれ？","この音はどれ？")
+    : t("たかい おとは どっち？","高い音はどっち？");
+  var choicesHTML;
+  if (soundTab === "doremi"){
+    choicesHTML = soundState.choices.map(function(n, i){
+      var tone = PASTEL_TONES[i % PASTEL_TONES.length];
+      return '<button type="button" class="sound-choice ' + tone + '" data-sound-choice="' + esc(n.name) + '">'
+        + esc(n.name) + "</button>";
+    }).join("");
+  } else {
+    choicesHTML =
+      '<button type="button" class="sound-choice tone-mint" data-sound-choice="first">1つめ<small>さいしょの おと</small></button>'
+      + '<button type="button" class="sound-choice tone-cream" data-sound-choice="second">2つめ<small>あとの おと</small></button>';
+  }
+  body.innerHTML =
+    '<p class="quiz-q">' + esc(question) + "</p>"
+    + '<p class="quiz-sub">' + t("ボタンを おして おとを きいてね","ボタンを押して音を聞いてね") + "</p>"
+    + '<div class="center"><button type="button" class="big-btn" id="soundPlay">♪ '
+    + t("おとを きく","音を聞く") + "</button></div>"
+    + '<div class="sound-choices">' + choicesHTML + "</div>"
+    + '<p class="feedback" id="soundFeedback"></p>'
+    + '<div class="center"><button type="button" class="big-btn hidden" id="soundNext">'
+    + t("つぎの もんだい","次の問題") + "</button></div>"
+    + '<p class="score">' + t("せいかい","正解") + " " + soundState.score + " / " + soundState.total + "</p>";
+  $("soundPlay").addEventListener("click", playSoundQuestion);
+  body.querySelectorAll("[data-sound-choice]").forEach(function(b){
+    b.addEventListener("click", function(){
+      if (soundState.done) return;
+      var picked = b.dataset.soundChoice;
+      var correct = soundTab === "doremi" ? picked === soundState.answer.name : picked === soundState.answer;
+      soundState.done = true; soundState.total++;
+      if (correct) soundState.score++;
+      b.classList.add(correct ? "right" : "wrong");
+      if (!correct){
+        var rightVal = soundTab === "doremi" ? soundState.answer.name : soundState.answer;
+        body.querySelectorAll("[data-sound-choice]").forEach(function(x){
+          if (x.dataset.soundChoice === rightVal) x.classList.add("right");
+        });
+      }
+      $("soundFeedback").textContent = correct
+        ? t("○ せいかい！ すごい！","○ 正解！すごい！")
+        : t("こたえは「" + (soundTab === "doremi" ? soundState.answer.name : (soundState.answer === "first" ? "1つめ" : "2つめ")) + "」だよ",
+            "答えは「" + (soundTab === "doremi" ? soundState.answer.name : (soundState.answer === "first" ? "1つめ" : "2つめ")) + "」だよ");
+      if (correct) { playTone(659.25, 0, 0.35); playTone(783.99, 0.16, 0.5); }
+      $("soundNext").classList.remove("hidden");
+      body.querySelector(".score").textContent = t("せいかい","正解") + " " + soundState.score + " / " + soundState.total;
+    });
+  });
+  $("soundNext").addEventListener("click", function(){
+    var keep = {score:soundState.score, total:soundState.total};
+    soundState = keep; newSoundRound(); renderSound(); playSoundQuestion();
+  });
+}
+document.querySelectorAll("[data-sound-tab]").forEach(function(b){
+  b.addEventListener("click", function(){
+    soundTab = b.dataset.soundTab;
+    var keep = soundState ? {score:soundState.score, total:soundState.total} : null;
+    soundState = keep; newSoundRound(); renderSound();
+  });
+});
+
 /* ---------- 絞り込み・一覧 ---------- */
 function filterChipsHTML(){
   function chip(key, label, on){ return '<button type="button" class="chip" data-filter="'+key+'" aria-pressed="'+(on?"true":"false")+'">'+esc(label)+'</button>'; }
@@ -1116,6 +1779,15 @@ function renderLibrary(){
   else if (lib.unplayed) title = t("まだあそんでない セット","未プレイのセット");
   else title = t("ぜんぶの セット","全部のセット");
   $("libraryTitle").textContent = title;
+  var headings = {math:t("かぞえて みよう","数えてみよう"), kokugo:t("よんで みよう","読んでみよう"),
+    rika:t("みつけて みよう","見つけてみよう"), shakai:t("まちを みよう","まちを見よう"),
+    english:"Say it!", other:t("あそんで みよう","遊んでみよう")};
+  $("libraryHeading").textContent = lib.query ? t("みつけたよ","見つけたよ")
+    : (lib.fav ? t("おきにいり","お気に入り") : (headings[lib.subject] || t("えらんで みよう","選んでみよう")));
+  var favBtn = $("libraryFav");
+  favBtn.textContent = lib.fav ? "★" : "☆";
+  favBtn.classList.toggle("on", lib.fav);
+  favBtn.setAttribute("aria-pressed", lib.fav ? "true" : "false");
   renderFilters($("libraryFilters"), false);
   renderLibraryGrid();
 }
@@ -1182,6 +1854,7 @@ function choiceHTML(set, card, idx, caption){
 }
 function startGame(key){
   if (!currentSet) return;
+  clearQueue();
   stopPlay(); clearTimeout(gameTimer); stopSpeech();
   markPlayed(currentSet.id);
   renderGameMenu(key);
@@ -1496,6 +2169,7 @@ function positionRound(){
 function openSet(id, gameKey, skipMark){
   var set = setById(id);
   if (!set) return;
+  if (!openingQueue) clearQueue();
   stopPlay(); clearTimeout(gameTimer); stopSpeech();
   currentSet = set;
   deck = set.cards.slice();
@@ -1604,6 +2278,10 @@ function startPlay(){
     showCard(true);
     waitInterval(shownAt, token).then(function(){
       if (!playing || token !== playToken) return;
+      if (pos >= deck.length - 1 && playQueue.length){
+        if (queueIndex + 1 < playQueue.length){ openQueueItem(queueIndex + 1); return; }
+        finishQueue(); return;
+      }
       pos = (pos + 1) % deck.length;
       loop();
     });
@@ -1615,7 +2293,7 @@ function stopPlay(){
   var btn = $("playBtn");
   if (btn) btn.textContent = t("▶ じどうでめくる","▶ 自動でめくる");
 }
-$("playBtn").addEventListener("click", function(){ if (playing) { stopPlay(); stopSpeech(); } else startPlay(); });
+$("playBtn").addEventListener("click", function(){ if (playing) { stopPlay(); stopSpeech(); updateQueueBanner(); } else startPlay(); });
 $("nextBtn").addEventListener("click", function(){ stopPlay(); step(1); });
 $("prevBtn").addEventListener("click", function(){ stopPlay(); step(-1); });
 $("cardVisual").addEventListener("click", function(){ if (!playing) step(1); });
@@ -1688,10 +2366,10 @@ function updateAgeLabels(){
   $("orderLabel").textContent = t("順番","順番");
   $("shuffleBtn").textContent = t("シャッフル","シャッフル");
   $("speakBtn").textContent = t("もう一度きく","もう一度聞く");
-  $("setBack").textContent = t("← もどる","← 戻る");
+  $("setBack").textContent = t("‹ もどる","‹ 戻る");
   $("setPrint").textContent = t("いんさつ用表示","印刷用表示");
-  $("printBack").textContent = t("← もどる","← 戻る");
-  document.querySelectorAll("[data-back]").forEach(function(b){ b.textContent = t("← ホームへ","← ホームへ"); });
+  $("printBack").textContent = t("‹ もどる","‹ 戻る");
+  document.querySelectorAll("[data-back]").forEach(function(b){ b.textContent = t("‹ もりへ","‹ 森へ"); });
 }
 $("ageSeg").addEventListener("click", function(e){
   var btn = e.target.closest("button");
