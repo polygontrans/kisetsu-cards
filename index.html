@@ -692,6 +692,197 @@
     color:var(--sub); padding:4px 2px; line-height:1.25;}
   .lang-seg button small{display:block; font-size:11.5px; font-weight:700;}
   .lang-seg button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink);}
+
+  /* ===== ご褒美シール・今日のゲージ・シールちょう ===== */
+  .reward-home{position:relative; overflow:hidden; border-radius:30px; padding:16px 18px;
+    margin:0 0 16px; background:linear-gradient(135deg,#fff3cf 0%,#ffe3ec 58%,#dff2e2 100%);
+    color:#22463a; box-shadow:0 6px 0 rgba(217,160,60,.35), var(--shadow);}
+  .reward-home::before,.reward-home::after{content:""; position:absolute; border-radius:50%;
+    background:rgba(255,255,255,.45); pointer-events:none;}
+  .reward-home::before{width:110px; height:110px; right:-34px; top:-52px;}
+  .reward-home::after{width:80px; height:80px; left:-28px; bottom:-46px;}
+  .reward-home-in{position:relative; z-index:1; display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+  .reward-home-txt{flex:1 1 210px; min-width:0;}
+  .reward-home-ttl{font-size:clamp(20px,5vw,26px); font-weight:800; line-height:1.3;}
+  .reward-home-sub{margin-top:3px; font-size:14.5px; font-weight:800; color:#5d7a6e; line-height:1.55;}
+  .reward-stars{display:flex; align-items:center; gap:6px; flex:none;}
+  .reward-star{font-size:44px; line-height:1; color:#fff; -webkit-text-stroke:2px #d9c9a3;
+    text-shadow:0 3px 0 rgba(160,120,40,.18); transition:transform .25s ease;}
+  .reward-star.on{color:#ffb703; -webkit-text-stroke:2px #e08a00;
+    text-shadow:0 3px 0 rgba(224,138,0,.35), 0 0 18px rgba(255,183,3,.55);}
+  .reward-gauge{flex:1 1 150px; min-width:130px;}
+  .reward-gauge-track{height:18px; border-radius:999px; background:rgba(255,255,255,.85);
+    border:2px solid rgba(34,70,58,.14); overflow:hidden;}
+  .reward-gauge-fill{height:100%; width:0; border-radius:999px;
+    background:repeating-linear-gradient(45deg,#ffb703 0 14px,#ffc93c 14px 28px);
+    transition:width .7s cubic-bezier(.2,1.2,.4,1);}
+  .reward-gauge-label{margin-top:5px; font-size:13px; font-weight:800; color:#7a5a12; text-align:center;}
+  .reward-book-btn{flex:none; min-height:52px; padding:10px 20px; border-radius:999px;
+    background:#1f6b4a; color:#fff; font-size:16.5px; font-weight:800;
+    box-shadow:0 5px 0 #174f36; line-height:1.3;}
+  .reward-book-btn:active{transform:translateY(3px); box-shadow:0 2px 0 #174f36;}
+  .reward-book-btn small{display:block; font-size:12px; font-weight:700; opacity:.92;}
+  @media (max-width:480px){
+    .reward-home{padding:14px 14px; border-radius:26px;}
+    .reward-star{font-size:38px;}
+    .reward-book-btn{width:100%;}
+  }
+  .tm-done{position:absolute !important; top:10px; right:10px; z-index:2 !important;
+    width:34px; height:34px; display:grid; place-items:center; border-radius:50%;
+    background:#ffb703; color:#fff; font-size:19px; font-weight:800;
+    box-shadow:0 3px 8px rgba(160,100,0,.35); border:2.5px solid #fff;}
+
+  .reward-book{margin-top:6px;}
+  .reward-book-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:22px 4px 10px;}
+  .reward-book-head h2{font-size:24px; margin:0; line-height:1.3;}
+  .reward-book-head .rb-count{font-weight:800; color:var(--sub); font-size:14.5px;}
+  .reward-panel{background:var(--panel); border:2px solid var(--line); border-radius:24px;
+    padding:16px; box-shadow:var(--shadow); margin-bottom:14px;}
+  .reward-panel h3{margin:0 0 10px; font-size:19px; line-height:1.4;}
+  .sticker-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:10px;}
+  @media (max-width:760px){ .sticker-grid{grid-template-columns:repeat(4,1fr);} }
+  @media (max-width:380px){ .sticker-grid{grid-template-columns:repeat(3,1fr); gap:8px;} }
+  .sticker-cell{position:relative; text-align:center;}
+  .sticker-disc{display:block; position:relative; width:100%; aspect-ratio:1/1; border-radius:50%;
+    overflow:hidden; border:3px dashed #e8b64c; background:#fff8e6;
+    box-shadow:0 4px 10px rgba(160,110,20,.16);}
+  .sticker-disc .visual{width:100%; height:100%; border-radius:50%;}
+  .sticker-disc.special{border-color:#e86a92; box-shadow:0 0 0 3px #ffd9e6, 0 6px 14px rgba(232,106,146,.3);}
+  .sticker-cell.locked .sticker-disc{border-color:var(--line); background:var(--bg); box-shadow:none;}
+  .sticker-cell.locked .sticker-disc .visual{filter:grayscale(1); opacity:.28;}
+  .sticker-cell .st-name{display:block; margin-top:5px; font-size:12.5px; font-weight:800;
+    line-height:1.3; overflow-wrap:anywhere;}
+  .sticker-cell.locked .st-name{color:var(--sub);}
+  .sticker-cell .st-count{position:absolute; top:-4px; right:-2px; z-index:2; min-width:30px; height:30px;
+    padding:0 7px; display:grid; place-items:center; border-radius:999px;
+    background:#e86a92; color:#fff; font-size:14px; font-weight:800;
+    border:2.5px solid #fff; box-shadow:0 3px 8px rgba(180,60,100,.35);}
+  .recent-stickers{display:flex; flex-wrap:wrap; gap:10px;}
+  .recent-sticker{display:flex; align-items:center; gap:9px; background:var(--bg);
+    border:2px solid var(--line); border-radius:999px; padding:5px 14px 5px 5px; max-width:100%;}
+  .recent-sticker .sticker-disc{width:44px; height:44px; flex:none; border-width:2.5px;}
+  .recent-sticker .rs-txt{font-weight:800; font-size:13.5px; line-height:1.35; min-width:0;}
+  .recent-sticker .rs-txt small{display:block; color:var(--sub); font-size:12px; font-weight:700;}
+
+  .cal-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+  .cal-head h3{margin:0;}
+  .cal-nav{display:flex; gap:8px;}
+  .cal-nav button{min-height:44px; padding:8px 16px; border-radius:999px; border:2px solid var(--line);
+    background:var(--bg); font-weight:800; font-size:14.5px;}
+  .cal-nav button:disabled{opacity:.38; cursor:default;}
+  .cal-announce{margin:10px 0 12px; font-size:clamp(18px,4.6vw,23px); font-weight:800;
+    line-height:1.5; text-align:center; color:var(--ink);}
+  .cal-announce .cal-num{color:#e86a92; font-size:1.35em;}
+  .cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:6px;}
+  .cal-dow{text-align:center; font-weight:800; color:var(--sub); font-size:13.5px; padding:2px 0;}
+  .cal-dow.sun{color:#e05252;} .cal-dow.sat{color:#4a90c4;}
+  .cal-day{position:relative; min-height:64px; border-radius:16px; background:var(--bg);
+    border:2px solid var(--line); padding:5px 4px 4px; text-align:center;}
+  .cal-day.blank{background:transparent; border-color:transparent;}
+  .cal-day.today{border-color:#ffb703; box-shadow:0 0 0 2px #ffb703;}
+  .cal-day .cal-date{font-weight:800; font-size:14px; line-height:1.2; color:var(--sub);}
+  .cal-day.has .cal-date{color:var(--ink);}
+  .cal-stamp{position:relative; width:38px; height:38px; margin:2px auto 0; border-radius:50%;
+    overflow:hidden; border:2.5px dashed #e8b64c; background:#fff8e6;}
+  .cal-stamp .visual{width:100%; height:100%; border-radius:50%;}
+  .cal-stamp.special{border-color:#e86a92;}
+  .cal-day .cal-badge{position:absolute; top:3px; right:3px; min-width:22px; height:22px; padding:0 5px;
+    display:grid; place-items:center; border-radius:999px; background:#ffb703; color:#fff;
+    font-size:12.5px; font-weight:800; border:2px solid #fff;}
+  @media (max-width:480px){
+    .cal-grid{gap:4px;}
+    .cal-day{min-height:56px; border-radius:13px; padding:4px 2px 3px;}
+    .cal-stamp{width:32px; height:32px;}
+    .cal-day .cal-date{font-size:12.5px;}
+  }
+
+  .reward-overlay{position:fixed; inset:0; z-index:60; display:grid; place-items:center;
+    padding:16px; background:rgba(24,48,38,.52); backdrop-filter:blur(3px);
+    padding-bottom:max(16px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
+  .reward-card{position:relative; width:min(100%,460px); max-height:calc(100dvh - 32px); overflow:auto;
+    background:var(--panel); color:var(--ink); border-radius:34px; padding:26px 22px 20px;
+    text-align:center; box-shadow:0 24px 60px rgba(0,0,0,.35);
+    animation:rewardPop .45s cubic-bezier(.2,1.6,.4,1);}
+  @keyframes rewardPop{0%{transform:scale(.8) translateY(26px); opacity:0;}100%{transform:scale(1) translateY(0); opacity:1;}}
+  .reward-fox{width:min(72%,270px); aspect-ratio:4/3; object-fit:cover; object-position:72% 42%;
+    border-radius:24px; display:block; margin:0 auto 10px; border:3px solid #ffd9e6;}
+  .reward-title{font-size:clamp(32px,9vw,44px); font-weight:800; line-height:1.25; margin:0;}
+  .reward-title.special{color:#e86a92;}
+  .reward-msg{margin:8px 4px 0; font-size:17px; font-weight:800; line-height:1.65; color:var(--sub);}
+  .reward-stickers{display:flex; justify-content:center; align-items:flex-end; gap:16px; margin:16px 0 4px; flex-wrap:wrap;}
+  .reward-sticker{text-align:center; animation:stickerDrop .6s cubic-bezier(.2,1.8,.4,1) backwards;}
+  .reward-sticker:nth-child(2){animation-delay:.18s;}
+  @keyframes stickerDrop{0%{transform:scale(1.7) rotate(-14deg); opacity:0;}60%{transform:scale(.94) rotate(3deg); opacity:1;}100%{transform:scale(1) rotate(-2deg); opacity:1;}}
+  .reward-sticker .sticker-disc{width:148px; height:148px; border-width:4px; margin:0 auto;}
+  .reward-sticker.small .sticker-disc{width:104px; height:104px;}
+  .reward-sticker .rs-name{display:block; margin-top:8px; font-weight:800; font-size:16px; line-height:1.35;}
+  .reward-sticker .rs-tag{display:inline-block; margin-top:3px; padding:2px 12px; border-radius:999px;
+    background:#ffe3ec; color:#b23a63; font-size:12.5px; font-weight:800;}
+  .reward-gauge-row{display:flex; align-items:center; justify-content:center; gap:12px; margin:14px 0 2px; flex-wrap:wrap;}
+  .reward-gauge-row .reward-star{font-size:40px;}
+  .reward-gauge-row .rg-txt{font-weight:800; font-size:15px; color:var(--sub); line-height:1.5;}
+  .reward-actions{display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin-top:18px;}
+  .reward-btn{min-height:56px; padding:10px 24px; border-radius:999px; font-size:17.5px; font-weight:800;
+    border:2.5px solid var(--line); background:var(--bg); color:var(--ink); line-height:1.3;}
+  .reward-btn.primary{background:#1f6b4a; border-color:#1f6b4a; color:#fff; box-shadow:0 5px 0 #174f36;}
+  .reward-btn.primary:active{transform:translateY(3px); box-shadow:0 2px 0 #174f36;}
+  .reward-btn.ghost{border-color:transparent; background:transparent; color:var(--sub); min-height:48px; font-size:15px;}
+  .confetti{position:absolute; inset:0; overflow:hidden; pointer-events:none; border-radius:34px;}
+  .confetti i{position:absolute; top:-14px; width:9px; height:15px; border-radius:3px; opacity:0;
+    animation:confettiFall 1.9s ease-in forwards;}
+  @keyframes confettiFall{
+    0%{transform:translateY(0) rotate(0deg); opacity:1;}
+    100%{transform:translateY(560px) rotate(640deg); opacity:0;}
+  }
+  body.reward-open{overflow:hidden;}
+  @media (prefers-reduced-motion: reduce){
+    .reward-card,.reward-sticker{animation:none;}
+    .confetti{display:none;}
+    .reward-gauge-fill{transition:none;}
+  }
+
+  /* ===== コレクションカード ===== */
+  .reward-card > *:not(.confetti){position:relative; z-index:1;}
+  .reward-card.special .reward-fox{width:46%; max-width:190px;}
+  .reward-card.special .reward-title{font-size:31px;}
+  .reward-card.special .sticker-disc{width:84px; height:84px;}
+  .reward-card.special .collection-card-big{width:178px;}
+  .collection-card-big{width:210px; max-width:78vw; margin:0 auto; border-radius:22px;
+    padding:10px 10px 12px; background:linear-gradient(160deg,#fff8e6,#ffe3ec);
+    border:3px solid #e8b64c; box-shadow:0 10px 24px rgba(180,120,20,.28);
+    transform:rotate(-2deg);}
+  .collection-card-big .visual{width:100%; aspect-ratio:1/1; border-radius:16px;}
+  .collection-card-big .cc-name{display:block; margin-top:9px; font-size:21px; font-weight:800; line-height:1.35; color:#22463a;}
+  .collection-card-big .cc-month{display:inline-block; margin-top:4px; padding:2px 14px; border-radius:999px;
+    background:#e86a92; color:#fff; font-size:13px; font-weight:800;}
+  .collection-months{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 12px;}
+  .collection-months button{min-height:44px; padding:7px 13px; border-radius:999px;
+    border:2px solid var(--line); background:var(--bg); font-weight:800; font-size:14.5px; color:var(--ink);}
+  .collection-months button[aria-pressed="true"]{background:#e86a92; border-color:#e86a92; color:#fff;}
+  .collection-months button small{font-size:11.5px; font-weight:800; opacity:.85;}
+  .collection-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:10px;}
+  @media (max-width:760px){ .collection-grid{grid-template-columns:repeat(3,1fr);} }
+  .collection-cell{position:relative; text-align:center; padding:8px 7px 9px; border-radius:18px;
+    background:linear-gradient(160deg,#fff8e6,#ffeef4); border:2.5px solid #e8b64c;
+    box-shadow:0 4px 10px rgba(180,120,20,.14); width:100%; color:#22463a;}
+  .collection-cell .visual{width:100%; aspect-ratio:1/1; border-radius:13px;}
+  .collection-cell .cc-name{display:block; margin-top:7px; font-size:13.5px; font-weight:800; line-height:1.35; overflow-wrap:anywhere;}
+  .collection-cell .cc-month{display:inline-block; margin-top:3px; padding:1px 10px; border-radius:999px;
+    background:#e86a92; color:#fff; font-size:11.5px; font-weight:800;}
+  .collection-cell.locked{background:var(--bg); border-color:var(--line); box-shadow:none; color:var(--sub);}
+  .collection-cell.locked .visual{filter:grayscale(1) brightness(.72); opacity:.55;}
+  .collection-cell.locked .cc-month{background:var(--line); color:var(--sub);}
+  .collection-cell .st-count{position:absolute; top:-7px; right:-5px; z-index:2; min-width:30px; height:30px;
+    padding:0 7px; display:grid; place-items:center; border-radius:999px;
+    background:#e86a92; color:#fff; font-size:14px; font-weight:800;
+    border:2.5px solid #fff; box-shadow:0 3px 8px rgba(180,60,100,.35);}
+  .collection-detail-desc{margin:14px 6px 0; font-size:17.5px; font-weight:800;
+    line-height:1.75; color:var(--ink); text-align:left;}
+  @media (prefers-color-scheme: dark){
+    .collection-cell{background:linear-gradient(160deg,#3d3423,#402b35); color:#f5ead2;}
+    .collection-card-big{background:linear-gradient(160deg,#3d3423,#402b35);}
+    .collection-card-big .cc-name{color:#f5ead2;}
+  }
 </style>
 </head>
 <body>
@@ -722,6 +913,8 @@
         <p class="hero-meta" id="heroMeta"></p>
       </div>
     </div>
+
+    <section class="reward-home" id="rewardHome" aria-label="今日のゲージとシール"></section>
 
     <section class="today-menu" aria-labelledby="todayHeading">
       <div class="today-head">
@@ -812,6 +1005,8 @@
       <div id="recordSummary"></div>
       <div class="record-list" id="recordList" style="margin-top:10px;"></div>
     </div>
+
+    <div class="reward-book" id="rewardBook"></div>
 
     <h2 class="sec" id="favHeading">おきにいり</h2>
     <div class="set-grid" id="favGrid"></div>
@@ -982,6 +1177,14 @@
     </div>
     <div class="print-grid" id="printGrid"></div>
   </section>
+
+  <div class="reward-overlay hidden no-print" id="rewardOverlay" role="dialog" aria-modal="true" aria-label="やったね">
+    <div class="reward-card" id="rewardCard"></div>
+  </div>
+
+  <div class="reward-overlay hidden no-print" id="collectionOverlay" role="dialog" aria-modal="true" aria-label="コレクションカード">
+    <div class="reward-card" id="collectionCard"></div>
+  </div>
 
   <audio id="player" preload="auto"></audio>
 </main>
@@ -1424,6 +1627,918 @@ function recentSetIds(limit){
       .forEach(function(id){ if (!seen[id] && out.length < limit){ seen[id] = 1; out.push(id); } });
   }
   return out;
+}
+
+
+/* ---------- ご褒美シール・今日のゲージ・シールちょう ----------
+   1セット（ドッツ・ゲームも）終わるたびにシール1枚。
+   同じセット／同じドッツの段階は1日1回までシール対象。
+   1日に3項目で「今日のがんばったね」の特別シール。
+   できなかった日を責める表示はしない。 */
+function rt(youngText, elemText, enText){
+  return lang === "en" ? enText : t(youngText, elemText);
+}
+var REWARD_KEY = "asobiCards.rewards.v1";
+var rewards = loadJSON(REWARD_KEY, {stickers:[]});
+if (!rewards || !Array.isArray(rewards.stickers)) rewards = {stickers:[]};
+function saveRewards(){ saveJSON(REWARD_KEY, rewards); }
+function rewardDateKey(d){
+  d = d || new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0")
+    + "-" + String(d.getDate()).padStart(2, "0");
+}
+function rewardMonthKeyOf(dateKey){ return String(dateKey || "").slice(0, 7); }
+
+/* シールの絵は既存の絵本タッチのカード絵を使う */
+var STICKERS = [
+  {id:"usagi",    set:"r-animals",  card:"うさぎ",       ja:"うさぎ",       en:"Rabbit"},
+  {id:"panda",    set:"r-animals",  card:"パンダ",       ja:"パンダ",       en:"Panda"},
+  {id:"neko",     set:"r-animals",  card:"ねこ",         ja:"ねこ",         en:"Cat"},
+  {id:"inu",      set:"r-animals",  card:"いぬ",         ja:"いぬ",         en:"Dog"},
+  {id:"zou",      set:"r-animals",  card:"ぞう",         ja:"ぞう",         en:"Elephant"},
+  {id:"kirin",    set:"r-animals",  card:"きりん",       ja:"きりん",       en:"Giraffe"},
+  {id:"penguin",  set:"r-birds",    card:"ペンギン",     ja:"ペンギン",     en:"Penguin"},
+  {id:"fukurou",  set:"r-birds",    card:"ふくろう",     ja:"ふくろう",     en:"Owl"},
+  {id:"iruka",    set:"r-sea",      card:"いるか",       ja:"いるか",       en:"Dolphin"},
+  {id:"kame",     set:"r-sea",      card:"かめ",         ja:"かめ",         en:"Turtle"},
+  {id:"chou",     set:"r-insects",  card:"ちょう",       ja:"ちょうちょ",   en:"Butterfly"},
+  {id:"tento",    set:"r-insects",  card:"てんとうむし", ja:"てんとうむし", en:"Ladybug"},
+  {id:"ringo",    set:"r-vegfruit", card:"りんご",       ja:"りんご",       en:"Apple"},
+  {id:"ichigo",   set:"r-vegfruit", card:"いちご",       ja:"いちご",       en:"Strawberry"},
+  {id:"suika",    set:"r-vegfruit", card:"すいか",       ja:"すいか",       en:"Watermelon"},
+  {id:"sakura",   set:"r-plants",   card:"さくら",       ja:"さくら",       en:"Cherry blossom"},
+  {id:"tulip",    set:"r-plants",   card:"チューリップ", ja:"チューリップ", en:"Tulip"},
+  {id:"niji",     set:"r-weather",  card:"にじ",         ja:"にじ",         en:"Rainbow"},
+  {id:"hoshi",    set:"r-space",    card:"ほし",         ja:"ほし",         en:"Star"},
+  {id:"rocket",   set:"r-space",    card:"ロケット",     ja:"ロケット",     en:"Rocket"},
+  {id:"himawari", media:"himawari", ja:"ひまわり",     en:"Sunflower"},
+  {id:"koinobori",media:"koinobori",ja:"こいのぼり",   en:"Carp streamers"},
+  {id:"tanabata", media:"tanabata", ja:"たなばた",     en:"Star Festival"},
+  {id:"momiji",   media:"momiji",   ja:"もみじ",       en:"Maple leaves"}
+];
+var SPECIAL_STICKERS = [
+  {id:"sp-fox",       hero:true,        ja:"きつねさん",   en:"Fox",         special:true},
+  {id:"sp-hanabi",    media:"hanabi",   ja:"はなび",       en:"Fireworks",   special:true},
+  {id:"sp-yukidaruma",media:"yukidaruma",ja:"ゆきだるま",  en:"Snowman",     special:true},
+  {id:"sp-christmas", media:"christmas",ja:"クリスマス",   en:"Christmas",   special:true}
+];
+
+/* コレクションカード：1日3項目で、その月の季節カードを1枚もらえる。
+   毎月6種類。絵は既存の絵本タッチの絵（行事・カード絵）を使う。 */
+var COLLECTION_RAW = [
+  [1,"jan-oshogatsu","おしょうがつ","New Year","media:oshogatsu",
+   "1がつ1にちは おしょうがつ。あたらしい 1ねんの はじまりだよ。「あけまして おめでとう」と あいさつしよう。",
+   "January 1 is New Year in Japan. It is the start of a brand-new year. We say, Happy New Year!"],
+  [1,"jan-mutsuki","むつき（睦月）","Mutsuki (January)","media:oshogatsu|72% 30%",
+   "むかしの ひとは 1がつを「むつき」と よんだよ。かぞくや ともだちと なかよく すごす つき、という いみがあるよ。",
+   "Long ago, January was called Mutsuki. It is a month for spending happy time with family and friends."],
+  [1,"jan-kagamimochi","かがみもち","Kagami Mochi","glyph:🍡",
+   "まるい おもちを ふたつ かさねた かがみもち。おしょうがつに かざって、げんきに すごせますようにと おねがいするよ。",
+   "Kagami mochi is two round rice cakes stacked together. We display it at New Year and wish for a healthy year."],
+  [1,"jan-tako","たこあげ","Kite Flying","glyph:🪁",
+   "さむい ふゆの かぜに のせて、たこを そら たかく あげる あそびだよ。いとを ひいたり ゆるめたりして あそぶよ。",
+   "Kite flying is a winter game. The cold wind lifts the kite high into the sky."],
+  [1,"jan-mikan","みかん","Mandarin Orange","set:r-vegfruit:みかん",
+   "ふゆに おいしい みかん。あまくて すっぱい あじで、かぜを ひきにくくする ビタミンも たっぷりだよ。",
+   "Mandarins taste best in winter. They are sweet and sour, and full of vitamin C."],
+  [1,"jan-yuki","ゆき","Snow","set:r-weather:ゆき",
+   "そらから ふわふわ おちてくる ゆき。つもると まっしろな せかいになって、ゆきだるまも つくれるよ。",
+   "Snow falls softly from the sky. When it piles up, the world turns white and you can build a snowman."],
+  [2,"feb-setsubun","せつぶん","Setsubun","media:setsubun",
+   "2がつ3にちごろは せつぶん。「おには そと、ふくは うち」と いって まめを まき、わるいものを おいだすよ。",
+   "Setsubun is around February 3. We throw beans and say, Demons out, good luck in!"],
+  [2,"feb-kisaragi","きさらぎ（如月）","Kisaragi (February)","media:setsubun|28% 30%",
+   "むかしの ひとは 2がつを「きさらぎ」と よんだよ。さむくて きものを もう1まい かさねて きる つき、という いみだよ。",
+   "Long ago, February was called Kisaragi. It was so cold that people wore one more layer of clothes."],
+  [2,"feb-ume","うめの はな","Plum Blossom","glyph:🌸",
+   "まだ さむい 2がつに、うめの はなが さきはじめるよ。あまい いい においがして、はるが ちかづいた しるしだよ。",
+   "Plum blossoms start to bloom in cold February. Their sweet smell tells us spring is coming."],
+  [2,"feb-valentine","バレンタイン","Valentine's Day","glyph:🍫",
+   "2がつ14にちは バレンタイン。すきな ひとや ともだちに、チョコレートや カードを わたして きもちを つたえるよ。",
+   "February 14 is Valentine's Day. We give chocolate or cards to people we care about."],
+  [2,"feb-ichigo","いちご","Strawberry","set:r-vegfruit:いちご",
+   "あかくて あまい いちご。ふゆから はるに かけて おいしくなるよ。へたの みどりと あかい みが かわいいね。",
+   "Strawberries are red and sweet. They are delicious from winter into spring."],
+  [2,"feb-yukidaruma","ゆきだるま","Snowman","media:yukidaruma",
+   "ゆきを まるめて かさねた ゆきだるま。めや はなを つけると、にっこり わらっているみたいだね。",
+   "A snowman is made of two big snowballs. Add eyes and a nose, and it looks like it is smiling."],
+  [3,"mar-hinamatsuri","ひなまつり","Doll Festival","media:hinamatsuri",
+   "3がつ3にちは ひなまつり。おひなさまを かざって、女の子が げんきに そだちますようにと おいわいするよ。",
+   "March 3 is the Doll Festival. We display beautiful dolls and wish for girls to grow up healthy."],
+  [3,"mar-yayoi","やよい（弥生）","Yayoi (March)","media:hinamatsuri|72% 30%",
+   "むかしの ひとは 3がつを「やよい」と よんだよ。くさや きの めが ぐんぐん のびる つき、という いみだよ。",
+   "Long ago, March was called Yayoi. It is the month when grass and trees grow and grow."],
+  [3,"mar-sakura","さくら","Cherry Blossom","set:r-plants:さくら",
+   "はるに さく さくらは、日本の はな。うすい ピンクの はなびらが、かぜに ひらひら まうよ。",
+   "Cherry blossoms bloom in spring. Their pale pink petals dance in the wind."],
+  [3,"mar-momo","もも","Peach","set:r-vegfruit:もも",
+   "ひなまつりに かざる ももの はなは、わるいものから まもってくれると いわれているよ。あまい ももの みも おいしいね。",
+   "Peach blossoms are displayed at the Doll Festival to keep bad things away. Peaches are sweet and juicy too."],
+  [3,"mar-tanpopo","たんぽぽ","Dandelion","set:r-plants:たんぽぽ",
+   "きいろい たんぽぽの はなが さくと、はるだね。そのあと ふわふわの わたげになって、たねが かぜに とんでいくよ。",
+   "Yellow dandelions mean spring is here. Later they turn fluffy, and their seeds fly away in the wind."],
+  [3,"mar-chou","ちょうちょ","Butterfly","set:r-insects:ちょう",
+   "あたたかくなると、ちょうちょが はなの みつを すいに やってくるよ。はねを ひらひらさせて とぶよ。",
+   "When it gets warm, butterflies come to sip nectar from flowers, fluttering their wings."],
+  [4,"apr-sakura","さくらまんかい","Cherry Blossoms in Full Bloom","media:sakura",
+   "4がつは さくらが まんかい。きの したで おべんとうを たべる おはなみも たのしいよ。",
+   "In April, cherry blossoms are in full bloom. Eating lunch under the trees is called hanami."],
+  [4,"apr-hanami","おはなみ","Hanami Picnic","media:hanami",
+   "さくらの きの したに シートを ひいて、かぞくや ともだちと おべんとうを たべるよ。はなびらが ひらひら おちてくるよ。",
+   "For hanami, we spread a sheet under cherry trees and eat together while petals fall like snow."],
+  [4,"apr-uzuki","うづき（卯月）","Uzuki (April)","media:sakura|28% 30%",
+   "むかしの ひとは 4がつを「うづき」と よんだよ。うの はなが さく つき、という いみが あるよ。",
+   "Long ago, April was called Uzuki, the month when white deutzia flowers bloom."],
+  [4,"apr-tulip","チューリップ","Tulip","set:r-plants:チューリップ",
+   "あか・きいろ・ピンクの チューリップ。はるの はなばたけを カラフルに いろどるよ。",
+   "Red, yellow, and pink tulips color the spring flower beds."],
+  [4,"apr-usagi","うさぎ","Rabbit","set:r-animals:うさぎ",
+   "ながい みみを ぴんと たてた うさぎ。はるの くさを ぴょんぴょん はねながら たべるよ。",
+   "Rabbits have long ears that stand up tall. They hop around eating spring grass."],
+  [4,"apr-niji","にじ","Rainbow","set:r-weather:にじ",
+   "あめが やんで たいようが でると、そらに にじが かかることがあるよ。あかから むらさきまで 7つの いろだよ。",
+   "After rain, when the sun comes out, a rainbow may appear with seven colors."],
+  [5,"may-koinobori","こいのぼり","Carp Streamers","media:koinobori",
+   "5がつ5にちは こどものひ。おおきな こいのぼりが かぜに およぐように ゆれて、こどもが げんきに そだつように おねがいするよ。",
+   "May 5 is Children's Day. Big carp streamers swim in the wind, wishing for children to grow up strong."],
+  [5,"may-satsuki","さつき（皐月）","Satsuki (May)","media:koinobori|72% 30%",
+   "むかしの ひとは 5がつを「さつき」と よんだよ。たんぼに いねの なえを うえる つきだよ。",
+   "Long ago, May was called Satsuki. It is the month for planting rice seedlings in the fields."],
+  [5,"may-bara","ばら","Rose","set:r-plants:ばら",
+   "5がつに さく ばらは、いい においで はなの おうさまみたい。とげが あるから さわる ときは きをつけてね。",
+   "Roses bloom in May and smell wonderful. Watch out for their thorns!"],
+  [5,"may-tento","てんとうむし","Ladybug","set:r-insects:てんとうむし",
+   "あかい せなかに くろい てんてんの てんとうむし。はっぱの むしを たべてくれる、はたけの みかただよ。",
+   "Ladybugs have black spots on red backs. They eat tiny bugs and help farmers."],
+  [5,"may-sakuranbo","さくらんぼ","Cherries","glyph:🍒",
+   "あかくて つやつやの さくらんぼ。ふたつ ならんで ぶらさがる すがたが かわいいね。",
+   "Cherries are red and shiny. They hang in pairs, which looks very cute."],
+  [5,"may-kashiwamochi","かしわもち","Kashiwa Mochi","glyph:🍡",
+   "こどものひに たべる かしわもち。かしわの はっぱで おもちを つつんでいて、かぞくが ずっと つづきますようにという ねがいが こめられているよ。",
+   "Kashiwa mochi is eaten on Children's Day. The oak leaf wrapping wishes for the family to continue forever."],
+  [6,"jun-ajisai","あじさい","Hydrangea","cal:@cal-ajisai",
+   "あめの おおい 6がつに さく あじさい。あおや むらさき、ピンクの はなが まるく あつまって さくよ。",
+   "Hydrangeas bloom in rainy June. Blue, purple, and pink flowers gather into round balls."],
+  [6,"jun-minazuki","みなづき（水無月）","Minazuki (June)","cal:@cal-ajisai",
+   "むかしの ひとは 6がつを「みなづき」と よんだよ。たんぼに みずを いれる つき、という いみだよ。",
+   "Long ago, June was called Minazuki, the month of filling rice fields with water."],
+  [6,"jun-katatsumuri","かたつむり","Snail","set:r-insects:かたつむり",
+   "あめの ひに はっぱの うえを ゆっくり あるく かたつむり。せなかの からが おうちだよ。",
+   "Snails walk slowly on leaves on rainy days. The shell on their back is their house."],
+  [6,"jun-ame","あめ","Rain","set:r-weather:あめ",
+   "6がつは つゆの きせつ。あめが たくさん ふって、きや はなが ぐんぐん そだつよ。かさを さして あるこう。",
+   "June is the rainy season in Japan. Lots of rain helps trees and flowers grow."],
+  [6,"jun-kaeru","かえる","Frog","glyph:🐸",
+   "あめが すきな かえるは、はっぱの かさで あまやどり。ケロケロと ないて、あめの ひを たのしむよ。",
+   "Frogs love the rain. They shelter under leaf umbrellas and sing, ribbit, ribbit."],
+  [6,"jun-niji","あめあがりの にじ","Rainbow After Rain","set:r-weather:にじ",
+   "あめが やんだ あとの そらに、にじが かかるよ。みつけたら いいことが あるかもね。",
+   "After the rain stops, a rainbow may stretch across the sky. Finding one feels lucky!"],
+  [7,"jul-tanabata","たなばた","Star Festival","media:tanabata",
+   "7がつ7にちは たなばた。おりひめと ひこぼしが 1ねんに 1かい あえる ひだよ。ささに ねがいごとを かいた たんざくを かざろう。",
+   "July 7 is the Star Festival. Orihime and Hikoboshi meet once a year. We hang wishes on bamboo."],
+  [7,"jul-fumizuki","ふみづき（文月）","Fumizuki (July)","media:tanabata|72% 30%",
+   "むかしの ひとは 7がつを「ふみづき」と よんだよ。たなばたに ふみ（てがみや うた）を かく つきだよ。",
+   "Long ago, July was called Fumizuki, the month of writing poems for the Star Festival."],
+  [7,"jul-hoshi","ほし","Star","set:r-space:ほし",
+   "よるの そらで きらきら ひかる ほし。たなばたの よるは、そらを みあげてみよう。",
+   "Stars twinkle in the night sky. Look up on the night of the Star Festival!"],
+  [7,"jul-suika","すいか","Watermelon","set:r-vegfruit:すいか",
+   "なつの くだもの すいか。あかい みは あまくて みずが たっぷり。つめたくして たべると おいしいよ。",
+   "Watermelon is a summer fruit. Its red flesh is sweet and full of juice."],
+  [7,"jul-kabuto","かぶとむし","Beetle","set:r-insects:かぶとむし",
+   "なつの もりの おうさま、かぶとむし。おおきな つのが かっこいいね。きの みつが だいすきだよ。",
+   "The rhinoceros beetle is the king of the summer forest. Its big horn looks so cool!"],
+  [7,"jul-asagao","あさがお","Morning Glory","set:r-plants:あさがお",
+   "あさ はやくに はなが ひらく あさがお。ひるには しぼんでしまうから、はやおきして みてみよう。",
+   "Morning glories open early in the morning and close by noon. Wake up early to see them!"],
+  [8,"aug-himawari","ひまわり","Sunflower","media:himawari",
+   "なつの たいように むかって さく ひまわり。おおきな きいろい はなが、げんきを くれるよ。",
+   "Sunflowers face the summer sun. Their big yellow flowers give us energy."],
+  [8,"aug-hazuki","はづき（葉月）","Hazuki (August)","media:himawari|28% 30%",
+   "むかしの ひとは 8がつを「はづき」と よんだよ。きの はが おちはじめる つき、という いみだよ。",
+   "Long ago, August was called Hazuki, the month when leaves begin to fall."],
+  [8,"aug-natsumatsuri","なつまつり","Summer Festival","media:natsumatsuri",
+   "なつの よるの おまつり。やたいの たべものや ぼんおどり、ちょうちんの あかりが たのしいよ。",
+   "Summer festivals have food stalls, dancing, and glowing lanterns at night."],
+  [8,"aug-hanabi","はなび","Fireworks","media:hanabi",
+   "よるの そらに どーんと ひらく はなび。おおきな おとと きれいな いろに、みんなで わあっと こえを あげるよ。",
+   "Fireworks boom and bloom in the night sky with beautiful colors."],
+  [8,"aug-semi","せみ","Cicada","set:r-insects:せみ",
+   "なつに ミーンミーンと なく せみ。つちの なかで ながく すごして、なつに でてくるよ。",
+   "Cicadas sing loudly in summer. They live underground for years before coming out."],
+  [8,"aug-umi","うみ","Sea","set:r-nature:うみ",
+   "なつは うみで あそぼう。なみが ざぶんと よせてきて、すなはまには かいがらも あるよ。",
+   "In summer, let's play at the sea! Waves splash in, and shells wait on the sand."],
+  [9,"sep-otsukimi","おつきみ","Moon Viewing","media:otsukimi",
+   "あきの まんげつを みる おつきみ。おだんごを おそなえして、つきを ながめるよ。つきの なかに うさぎが いるように みえるね。",
+   "For moon viewing, we offer dumplings and look at the full autumn moon. Can you see a rabbit in it?"],
+  [9,"sep-nagatsuki","ながつき（長月）","Nagatsuki (September)","media:otsukimi|72% 30%",
+   "むかしの ひとは 9がつを「ながつき」と よんだよ。よるが だんだん ながくなる つきだよ。",
+   "Long ago, September was called Nagatsuki, the month when nights grow longer."],
+  [9,"sep-tsuki","つき","Moon","set:r-space:つき",
+   "よるに ひかる つき。まんまるに なったり、みかづきに なったり、すがたが かわるよ。",
+   "The moon shines at night. Sometimes it is round, sometimes a crescent."],
+  [9,"sep-tonbo","とんぼ","Dragonfly","set:r-insects:とんぼ",
+   "あきの そらを すいすい とぶ とんぼ。あかい とんぼを みつけたら、あきだね。",
+   "Dragonflies zip through the autumn sky. Red ones mean autumn is here."],
+  [9,"sep-budou","ぶどう","Grapes","set:r-vegfruit:ぶどう",
+   "あきに おいしい ぶどう。まるい みが たくさん あつまって、ふさに なっているよ。",
+   "Grapes are delicious in autumn. Many round fruits gather in a bunch."],
+  [9,"sep-donguri","どんぐり","Acorn","sprite:10,0,0",
+   "あきに きから おちる どんぐり。ぼうしを かぶったみたいな すがたで、りすの だいじな たべものだよ。",
+   "Acorns fall from trees in autumn. They look like they wear little hats, and squirrels love them."],
+  [10,"oct-halloween","ハロウィン","Halloween","media:halloween",
+   "10がつ31にちは ハロウィン。かぼちゃの ランタンや かそうを たのしむよ。「トリック・オア・トリート」と いって おかしを もらうよ。",
+   "October 31 is Halloween. We enjoy pumpkin lanterns and costumes, and say, Trick or treat!"],
+  [10,"oct-kannazuki","かんなづき（神無月）","Kannazuki (October)","media:halloween|28% 30%",
+   "むかしの ひとは 10がつを「かんなづき」と よんだよ。かみさまが みんな いずもに あつまる つきと いわれているよ。",
+   "Long ago, October was called Kannazuki. People said all the gods gather in Izumo this month."],
+  [10,"oct-kabocha","かぼちゃ","Pumpkin","set:r-vegfruit:かぼちゃ",
+   "ハロウィンの かぼちゃは、かおを くりぬいて ランタンに するよ。たべると あまくて ほくほくだよ。",
+   "Halloween pumpkins are carved into lanterns. They also taste sweet and soft."],
+  [10,"oct-momiji","もみじ","Maple Leaves","media:momiji",
+   "あきに あかく いろづく もみじ。やまが あかや きいろに そまって、とても きれいだよ。",
+   "Maple leaves turn red in autumn. The mountains glow red and yellow."],
+  [10,"oct-kinoko","きのこ","Mushroom","set:r-plants:きのこ",
+   "あきの もりに はえる きのこ。かさの したに ひだが あるよ。たべられる きのこと、たべられない きのこが あるから きをつけてね。",
+   "Mushrooms grow in the autumn forest. Some are yummy, but some are not safe to eat, so be careful."],
+  [10,"oct-fukurou","ふくろう","Owl","set:r-birds:ふくろう",
+   "よるに うごく ふくろう。おおきな めで くらやみでも よく みえるよ。あきの よながに ぴったりだね。",
+   "Owls are awake at night. Their big eyes can see in the dark."],
+  [11,"nov-momiji","もみじがり","Maple Viewing","media:momiji",
+   "あかく そまった もみじを みにいく もみじがり。はっぱを ひろって、しおりに するのも たのしいよ。",
+   "Maple viewing is going to see red leaves. Pressing a leaf into a bookmark is fun too."],
+  [11,"nov-shimotsuki","しもつき（霜月）","Shimotsuki (November)","media:momiji|72% 30%",
+   "むかしの ひとは 11がつを「しもつき」と よんだよ。あさ、くさに しろい しもが おりる つきだよ。",
+   "Long ago, November was called Shimotsuki, the month when white frost covers the grass."],
+  [11,"nov-ringo","りんご","Apple","set:r-vegfruit:りんご",
+   "あきに おいしい りんご。あかくて つやつやで、しゃきしゃきした あじだよ。",
+   "Apples are delicious in autumn. They are red, shiny, and crunchy."],
+  [11,"nov-satsumaimo","さつまいも","Sweet Potato","glyph:🍠",
+   "あきに とれる さつまいも。やきいもに すると あまくて ほくほく。おちばで やく やきいもも たのしいよ。",
+   "Sweet potatoes are harvested in autumn. Baked, they become sweet and soft."],
+  [11,"nov-donguri","どんぐりひろい","Acorn Collecting","sprite:10,0,0",
+   "こうえんで どんぐりを ひろおう。おおきいのや ちいさいの、いろいろな かたちが あるよ。こまに して あそぶことも できるよ。",
+   "Let's collect acorns in the park. There are big ones and small ones in many shapes."],
+  [11,"nov-risu","りす","Squirrel","sprite:10,1,0",
+   "りすは どんぐりを あつめて、ふゆの たべものを じゅんびするよ。ふさふさの しっぽが かわいいね。",
+   "Squirrels gather acorns to prepare food for winter. Their fluffy tails are so cute."],
+  [12,"dec-christmas","クリスマス","Christmas","media:christmas",
+   "12がつ25にちは クリスマス。ツリーを かざって、サンタさんからの プレゼントを たのしみに まつよ。",
+   "December 25 is Christmas. We decorate a tree and wait for presents from Santa."],
+  [12,"dec-shiwasu","しわす（師走）","Shiwasu (December)","media:christmas|28% 30%",
+   "むかしの ひとは 12がつを「しわす」と よんだよ。1ねんの おわりに、みんな いそがしく はしりまわる つきだよ。",
+   "Long ago, December was called Shiwasu. At the end of the year, everyone runs around busily."],
+  [12,"dec-yukidaruma","ゆきだるま","Snowman","media:yukidaruma",
+   "ゆきが つもったら ゆきだるまを つくろう。にんじんの はなと、ぼうしが よく にあうね。",
+   "When snow piles up, let's build a snowman with a carrot nose and a hat."],
+  [12,"dec-tonakai","トナカイ","Reindeer","glyph:🦌",
+   "サンタさんの そりを ひく トナカイ。おおきな つのが あって、そらを とぶことが できるよ。",
+   "Reindeer pull Santa's sleigh. They have big antlers and can fly through the sky."],
+  [12,"dec-hoshi","クリスマスの ほし","Christmas Star","set:r-space:ほし",
+   "クリスマスツリーの てっぺんに かざる ほし。きらきら ひかって、よるを あかるくするよ。",
+   "A star shines on top of the Christmas tree, lighting up the night."],
+  [12,"dec-mikan","こたつと みかん","Kotatsu and Mandarins","set:r-vegfruit:みかん",
+   "さむい ふゆは、こたつに はいって みかんを たべるのが しあわせ。かぞくで ぬくぬく すごそう。",
+   "In cold winter, eating mandarins under a warm kotatsu table is pure happiness."]
+];
+var COLLECTION_CARDS = COLLECTION_RAW.map(function(r){
+  return {month:r[0], id:"col-" + r[1], ja:r[2], en:r[3], art:r[4],
+    descJa:r[5], descEn:r[6], collection:true, special:true};
+});
+function collectionCardById(id){
+  for (var i = 0; i < COLLECTION_CARDS.length; i++)
+    if (COLLECTION_CARDS[i].id === id) return COLLECTION_CARDS[i];
+  return null;
+}
+function collectionPool(month){
+  return COLLECTION_CARDS.filter(function(c){ return c.month === month; });
+}
+function collectionVisualHTML(def){
+  var art = def.art || "";
+  if (art.indexOf("media:") === 0){
+    var parts = art.slice(6).split("|");
+    var media = (typeof MEDIA !== "undefined") ? MEDIA[parts[0]] : null;
+    if (media && media.img)
+      return '<div class="visual"><img src="' + media.img + '" alt="" style="object-position:'
+        + esc(parts[1] || "center") + '" /></div>';
+  }
+  if (art.indexOf("set:") === 0){
+    var p = art.split(":");
+    var found = findStickerCard(p[1], p[2]);
+    if (found) return visualHTML(found.set, found.card, 90);
+  }
+  if (art.indexOf("sprite:") === 0){
+    var n = art.slice(7).split(",").map(function(x){ return parseInt(x, 10); });
+    return artVisualHTML([n[0], n[1], n[2], 8, 6], def.ja);
+  }
+  if (art.indexOf("cal:") === 0){
+    return visualHTML({color:"#e86a92", type:""},
+      {ja:def.ja, elem:def.ja, en:def.en, glyph:art.slice(4)}, 90);
+  }
+  var glyph = art.indexOf("glyph:") === 0 ? art.slice(6) : "★";
+  return '<div class="visual painted" style="background-color:#fff3cf">'
+    + '<div class="blob"><span class="glyph" style="font-size:76px">' + esc(glyph)
+    + '</span></div></div>';
+}
+function collectionDesc(def){ return lang === "en" ? def.descEn : def.descJa; }
+function collectionMonthLabel(month){
+  if (lang === "en")
+    return ["January","February","March","April","May","June","July",
+      "August","September","October","November","December"][month - 1];
+  return month + rt("がつ", "月", "");
+}
+
+var collectionMonthView = null;
+function collectionRecords(){
+  return rewards.stickers.filter(function(s){ return s.collection; });
+}
+function renderCollectionPanelHTML(){
+  var now = new Date();
+  var viewMonth = collectionMonthView || (now.getMonth() + 1);
+  var pool = collectionPool(viewMonth);
+  var kinds = pool.filter(function(c){ return rewardCountById(c.id) > 0; }).length;
+  var thisMonthKey = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+  var earnedThisMonth = collectionRecords().filter(function(s){
+    return rewardMonthKeyOf(s.date) === thisMonthKey;
+  }).length;
+  var chips = "";
+  for (var m = 1; m <= 12; m++){
+    var mk = collectionPool(m).filter(function(c){ return rewardCountById(c.id) > 0; }).length;
+    chips += '<button type="button" data-collection-month="' + m + '" aria-pressed="'
+      + (m === viewMonth ? "true" : "false") + '">'
+      + esc(collectionMonthLabel(m)) + ' <small>' + mk + '/6</small></button>';
+  }
+  var grid = pool.map(function(def){
+    var n = rewardCountById(def.id);
+    return '<button type="button" class="collection-cell' + (n ? "" : " locked")
+      + '" data-collection-card="' + def.id + '" aria-label="'
+      + esc(n ? stickerName(def) : rt("まだ もらっていない カード", "まだもらっていないカード", "Card not collected yet"))
+      + '">'
+      + collectionVisualHTML(def)
+      + (n > 1 ? '<span class="st-count">×' + n + '</span>' : "")
+      + '<span class="cc-name">' + (n ? esc(stickerName(def)) : "？？？") + '</span>'
+      + '<span class="cc-month">' + esc(collectionMonthLabel(def.month)) + '</span>'
+      + '</button>';
+  }).join("");
+  return '<div class="reward-panel"><h3>'
+    + rt("コレクションカード", "コレクションカード", "Collection Cards") + '</h3>'
+    + '<p style="margin:0 0 12px;font-weight:800;color:var(--sub);line-height:1.65">'
+    + rt("1にちに 3つ できると、そのつきの きせつカードが もらえるよ。カードを タップすると おはなしが きけるよ。",
+         "1日に3つできると、その月の季節カードがもらえるよ。カードをタップするとお話が聞けるよ。",
+         "Do 3 in a day to get a seasonal card for that month. Tap a card to hear its story.")
+    + '<br>' + rt("こんげつ もらったカード " + earnedThisMonth + "まい・"
+        + collectionMonthLabel(viewMonth) + "のカード " + kinds + "/6しゅるい・ぜんぶで "
+        + collectionRecords().length + "まい",
+        "今月もらったカード" + earnedThisMonth + "枚・"
+        + collectionMonthLabel(viewMonth) + "のカード" + kinds + "/6種類・全部で"
+        + collectionRecords().length + "枚",
+        earnedThisMonth + " cards this month · " + collectionMonthLabel(viewMonth)
+        + " cards " + kinds + "/6 kinds · " + collectionRecords().length + " in all")
+    + '</p>'
+    + '<div class="collection-months">' + chips + '</div>'
+    + '<div class="collection-grid">' + grid + '</div></div>';
+}
+function wireCollectionPanel(){
+  document.querySelectorAll("[data-collection-month]").forEach(function(b){
+    b.addEventListener("click", function(){
+      collectionMonthView = parseInt(b.dataset.collectionMonth, 10);
+      renderRewardBook();
+    });
+  });
+  document.querySelectorAll("[data-collection-card]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var def = collectionCardById(b.dataset.collectionCard);
+      if (def) openCollectionDetail(def);
+    });
+  });
+}
+function speakCollectionCard(def){
+  try {
+    speakText(stickerName(def) + (lang === "en" ? ". " : "。") + collectionDesc(def),
+      lang === "en" ? "en-US" : "ja-JP", {rate:0.92, pitch:1.02, interrupt:true});
+  } catch(e){}
+}
+function openCollectionDetail(def){
+  var overlay = $("collectionOverlay"), card = $("collectionCard");
+  if (!overlay || !card) return;
+  var n = rewardCountById(def.id);
+  var big = '<div class="collection-card-big">' + collectionVisualHTML(def)
+    + '<span class="cc-name">' + (n ? esc(stickerName(def)) : "？？？") + '</span>'
+    + '<span class="cc-month">' + esc(collectionMonthLabel(def.month)) + '</span></div>';
+  if (n){
+    card.innerHTML = big
+      + '<p class="collection-detail-desc">' + esc(collectionDesc(def)) + '</p>'
+      + '<div class="reward-actions">'
+      + '<button type="button" class="reward-btn primary" id="collectionListen">'
+      + rt("もういちど きく", "もう一度聞く", "Listen again") + '</button>'
+      + '<button type="button" class="reward-btn ghost" id="collectionClose">'
+      + rt("とじる", "閉じる", "Close") + '</button></div>';
+    $("collectionListen").addEventListener("click", function(){ speakCollectionCard(def); });
+    speakCollectionCard(def);
+  } else {
+    card.innerHTML = '<div style="filter:grayscale(1) brightness(.72);opacity:.6">' + big + '</div>'
+      + '<p class="collection-detail-desc" style="text-align:center">'
+      + rt("まだ もらっていない カードだよ。1にちに 3つ できると、"
+          + collectionMonthLabel(def.month) + "に もらえるかも！",
+          "まだもらっていないカードだよ。1日に3つできると、"
+          + collectionMonthLabel(def.month) + "にもらえるかも！",
+          "You have not collected this card yet. Do 3 in a day in "
+          + collectionMonthLabel(def.month) + " to get it!")
+      + '</p>'
+      + '<div class="reward-actions">'
+      + '<button type="button" class="reward-btn primary" id="collectionClose">'
+      + rt("とじる", "閉じる", "Close") + '</button></div>';
+  }
+  overlay.classList.remove("hidden");
+  document.body.classList.add("reward-open");
+  $("collectionClose").addEventListener("click", closeCollectionDetail);
+  $("collectionClose").focus({preventScroll:true});
+}
+function closeCollectionDetail(){
+  var overlay = $("collectionOverlay");
+  if (overlay) overlay.classList.add("hidden");
+  document.body.classList.remove("reward-open");
+  try { stopSpeech(); } catch(e){}
+}
+document.addEventListener("click", function(e){
+  if (e.target && e.target.id === "collectionOverlay") closeCollectionDetail();
+});
+document.addEventListener("keydown", function(e){
+  var overlay = $("collectionOverlay");
+  if (e.key === "Escape" && overlay && !overlay.classList.contains("hidden"))
+    closeCollectionDetail();
+});
+
+function stickerDefById(id){
+  var col = collectionCardById(id);
+  if (col) return col;
+  var all = STICKERS.concat(SPECIAL_STICKERS);
+  for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+  return STICKERS[0];
+}
+function stickerName(def){ return lang === "en" ? def.en : def.ja; }
+function findStickerCard(setId, cardName){
+  var set = setById(setId);
+  if (!set) return null;
+  for (var i = 0; i < set.cards.length; i++){
+    if (set.cards[i].ja === cardName || set.cards[i].elem === cardName)
+      return {set:set, card:set.cards[i]};
+  }
+  return null;
+}
+function stickerVisualHTML(def){
+  if (def.collection) return collectionVisualHTML(def);
+  if (def.hero && typeof HERO_IMG !== "undefined")
+    return '<div class="visual"><img src="' + HERO_IMG + '" alt="" /></div>';
+  if (def.media){
+    var season = setById("o-season");
+    if (season){
+      for (var i = 0; i < season.cards.length; i++){
+        if (season.cards[i].mediaId === def.media)
+          return visualHTML(season, season.cards[i], 90);
+      }
+    }
+  }
+  var found = findStickerCard(def.set, def.card);
+  if (found) return visualHTML(found.set, found.card, 90);
+  return '<div class="visual painted" style="background-color:#fff3cf">'
+    + '<div class="blob"><span class="glyph" style="font-size:64px;color:#e8a13a">★</span></div></div>';
+}
+function stickerDiscHTML(def, extraCls){
+  return '<span class="sticker-disc' + (def.special ? " special" : "")
+    + (extraCls ? " " + extraCls : "") + '" aria-hidden="true">'
+    + stickerVisualHTML(def) + '</span>';
+}
+function rewardCountById(id){
+  return rewards.stickers.filter(function(s){ return s.stickerId === id; }).length;
+}
+function pickStickerFrom(pool){
+  var min = Infinity;
+  pool.forEach(function(def){ min = Math.min(min, rewardCountById(def.id)); });
+  var cands = pool.filter(function(def){ return rewardCountById(def.id) === min; });
+  return cands[Math.floor(Math.random() * cands.length)];
+}
+function rewardTodayItems(){
+  var today = rewardDateKey();
+  return rewards.stickers.filter(function(s){ return s.date === today && !s.special; });
+}
+function rewardTodayCount(){ return rewardTodayItems().length; }
+function rewardDoneToday(activityKey){
+  var today = rewardDateKey();
+  return rewards.stickers.some(function(s){
+    return s.date === today && s.activityKey === activityKey && !s.special;
+  });
+}
+function rewardRecordToday(activityKey){
+  var today = rewardDateKey();
+  for (var i = rewards.stickers.length - 1; i >= 0; i--){
+    var s = rewards.stickers[i];
+    if (s.date === today && s.activityKey === activityKey && !s.special) return s;
+  }
+  return null;
+}
+function rewardSpecialToday(){
+  var today = rewardDateKey();
+  return rewards.stickers.some(function(s){ return s.date === today && s.special; });
+}
+function rewardMonthItems(year, month){
+  var key = year + "-" + String(month + 1).padStart(2, "0");
+  return rewards.stickers.filter(function(s){ return rewardMonthKeyOf(s.date) === key; });
+}
+function rewardSetLabelJa(set){
+  return SET_TITLE_JA[set.id] || (ageMode === "elementary" ? set.elem : set.young);
+}
+function rewardSetLabelEn(set){
+  return SET_TITLE_EN[set.id] || set.young;
+}
+function rewardStarsHTML(count){
+  var html = '<span class="reward-stars" aria-hidden="true">';
+  for (var i = 0; i < 3; i++)
+    html += '<span class="reward-star' + (i < Math.min(count, 3) ? " on" : "") + '">★</span>';
+  return html + '</span>';
+}
+function rewardGaugeText(count){
+  if (count >= 3)
+    return rt("きょうの がんばったね、もらったよ！", "今日のがんばったね、もらったよ！",
+      "You got today's Great Job!");
+  var left = 3 - count;
+  return rt("あと" + left + "つで きょうの がんばったね！",
+    "あと" + left + "つで今日のがんばったね！",
+    left + (left === 1 ? " more" : " more") + " for today's Great Job!");
+}
+
+var rewardOpts = {};
+var rewardAudioCtx = null;
+function rewardChime(special){
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!rewardAudioCtx) rewardAudioCtx = new AC();
+    if (rewardAudioCtx.state === "suspended") rewardAudioCtx.resume();
+    var notes = special ? [523.25, 659.25, 783.99, 1046.5] : [659.25, 783.99, 1046.5];
+    notes.forEach(function(freq, i){
+      var t0 = rewardAudioCtx.currentTime + i * 0.14;
+      var osc = rewardAudioCtx.createOscillator(), gain = rewardAudioCtx.createGain();
+      osc.type = "sine"; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.22, t0 + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.55);
+      osc.connect(gain); gain.connect(rewardAudioCtx.destination);
+      osc.start(t0); osc.stop(t0 + 0.6);
+    });
+  } catch(e){}
+}
+function rewardSpeak(special, result){
+  try {
+    var text = lang === "en"
+      ? (special ? "Today's great job! Amazing!" : "Great job!")
+      : (special ? "今日のがんばったね！すごい！" : "やったね！");
+    var p = speakText(text, lang === "en" ? "en-US" : "ja-JP",
+      {rate:0.95, pitch:1.08, interrupt:true});
+    if (special && result && result.collectionCard && p && p.then){
+      var cc = result.collectionCard;
+      p.then(function(){
+        var overlay = $("rewardOverlay");
+        if (overlay && !overlay.classList.contains("hidden"))
+          speakCollectionCard(cc);
+      });
+    }
+  } catch(e){}
+}
+
+/* 1項目の完了。シールを渡して、お祝い画面を出す */
+function awardActivity(activityKey, labelJa, labelEn, opts){
+  opts = opts || {};
+  var today = rewardDateKey();
+  var existing = rewardRecordToday(activityKey);
+  var result = {already:!!existing, sticker:null, specialSticker:null,
+    collectionCard:null, todayCount:rewardTodayCount(), isSpecialDay:false};
+  if (existing){
+    result.sticker = stickerDefById(existing.stickerId);
+  } else {
+    var def = pickStickerFrom(STICKERS);
+    rewards.stickers.push({
+      stickerId:def.id, date:today, at:Date.now(), activityKey:activityKey,
+      labelJa:labelJa || "", labelEn:labelEn || "", special:false
+    });
+    result.sticker = def;
+    result.todayCount = rewardTodayCount();
+    if (result.todayCount >= 3 && !rewardSpecialToday()){
+      var pool = collectionPool(new Date().getMonth() + 1);
+      var sp = pickStickerFrom(pool);
+      rewards.stickers.push({
+        stickerId:sp.id, date:today, at:Date.now(), activityKey:"daily-special",
+        labelJa:"コレクションカード", labelEn:"Collection Card",
+        special:true, collection:true
+      });
+      result.specialSticker = sp;
+      result.collectionCard = sp;
+      result.isSpecialDay = true;
+    }
+    saveRewards();
+  }
+  renderRewardAll();
+  var delay = typeof opts.delay === "number" ? opts.delay : 450;
+  setTimeout(function(){ showRewardOverlay(result, opts); }, delay);
+  return result;
+}
+function showRewardOverlay(result, opts){
+  rewardOpts = opts || {};
+  var overlay = $("rewardOverlay"), card = $("rewardCard");
+  if (!overlay || !card) return;
+  var special = result.isSpecialDay;
+  var title = special
+    ? rt("きょうの がんばったね！", "今日のがんばったね！", "Today's Great Job!")
+    : rt("やったね！", "やったね！", "Great job!");
+  var msg;
+  if (special){
+    msg = rt("3つ できたね！ きつねさんから " + collectionMonthLabel(result.collectionCard.month)
+        + "の コレクションカードだよ",
+      "3つできたね！キツネさんから" + collectionMonthLabel(result.collectionCard.month)
+        + "のコレクションカードだよ",
+      "You did 3! A " + collectionMonthLabel(result.collectionCard.month)
+        + " collection card from the fox!");
+  } else if (result.already){
+    msg = result.todayCount >= 3
+      ? rt("きょうの がんばったねは もう もらったよ。すごいね！",
+          "今日のがんばったねはもうもらったよ。すごいね！",
+          "You already got today's Great Job. Amazing!")
+      : rt("このシールは きょう もう もらったよ。ほかのセットでも あつめよう",
+          "このシールは今日もうもらったよ。ほかのセットでも集めよう",
+          "You got this sticker today. Try another set to collect more!");
+  } else if (result.todayCount > 3){
+    msg = rt("ゲージは まんたん！ まだまだ できたね、すごい！",
+      "ゲージは満タン！まだまだできたね、すごい！",
+      "Your gauge is full, and you did even more!");
+  } else {
+    msg = rt("シールを 1まい もらったよ", "シールを1枚もらったよ",
+      "You got a sticker!");
+  }
+  var stickersHTML = "";
+  if (result.sticker){
+    stickersHTML += '<div class="reward-sticker' + (special ? " small" : "") + '">'
+      + stickerDiscHTML(result.sticker)
+      + '<span class="rs-name">' + esc(stickerName(result.sticker)) + '</span>'
+      + (result.already
+          ? '<span class="rs-tag">' + rt("きょうのシール", "今日のシール", "Today's sticker") + '</span>'
+          : "")
+      + '</div>';
+  }
+  if (result.collectionCard){
+    var cc = result.collectionCard;
+    stickersHTML += '<div class="reward-sticker"><div class="collection-card-big">'
+      + collectionVisualHTML(cc)
+      + '<span class="cc-name">' + esc(stickerName(cc)) + '</span>'
+      + '<span class="cc-month">' + esc(collectionMonthLabel(cc.month)) + '</span>'
+      + '</div></div>';
+  } else if (result.specialSticker){
+    stickersHTML += '<div class="reward-sticker">'
+      + stickerDiscHTML(result.specialSticker)
+      + '<span class="rs-name">' + esc(stickerName(result.specialSticker)) + '</span>'
+      + '<span class="rs-tag">' + rt("とくべつシール", "特別シール", "Special sticker") + '</span>'
+      + '</div>';
+  }
+  var confetti = "";
+  var colors = ["#ffb703", "#e86a92", "#57b878", "#63c9f5", "#f28bb4", "#ffd23f"];
+  for (var i = 0; i < 36; i++){
+    confetti += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;background:'
+      + colors[i % colors.length] + ';animation-delay:' + (Math.random() * 0.5).toFixed(2)
+      + 's;transform:rotate(' + Math.floor(Math.random() * 180) + 'deg)"></i>';
+  }
+  var actions = "";
+  if (rewardOpts.onNext){
+    actions += '<button type="button" class="reward-btn primary" data-reward-action="next">'
+      + esc(rewardOpts.nextLabel || rt("つぎへ ▶", "次へ ▶", "Next ▶")) + '</button>';
+  }
+  if (rewardOpts.onAgain){
+    actions += '<button type="button" class="reward-btn' + (rewardOpts.onNext ? "" : " primary")
+      + '" data-reward-action="again">'
+      + esc(rewardOpts.againLabel || rt("もういちど あそぶ", "もう一度遊ぶ", "Play again")) + '</button>';
+  }
+  actions += '<button type="button" class="reward-btn" data-reward-action="book">'
+    + rt("シールちょうを みる", "シール帳を見る", "Sticker book") + '</button>';
+  actions += '<button type="button" class="reward-btn ghost" data-reward-action="close">'
+    + rt("とじる", "閉じる", "Close") + '</button>';
+
+  card.classList.toggle("special", !!special);
+  card.innerHTML = '<div class="confetti" aria-hidden="true">' + confetti + '</div>'
+    + (special && typeof HERO_IMG !== "undefined"
+        ? '<img class="reward-fox" src="' + HERO_IMG + '" alt="'
+          + rt("お祝いするキツネの絵", "お祝いするキツネの絵", "The fox celebrating") + '" />'
+        : "")
+    + '<h2 class="reward-title' + (special ? " special" : "") + '">' + esc(title) + '</h2>'
+    + '<p class="reward-msg">' + esc(msg) + '</p>'
+    + '<div class="reward-stickers">' + stickersHTML + '</div>'
+    + '<div class="reward-gauge-row">' + rewardStarsHTML(result.todayCount)
+    + '<span class="rg-txt">' + esc(rewardGaugeText(result.todayCount)) + '<br>'
+    + rt("きょう " + result.todayCount + "こ できたよ",
+         "今日" + result.todayCount + "個できたよ",
+         "You did " + result.todayCount + " today") + '</span></div>'
+    + '<div class="reward-actions">' + actions + '</div>';
+  overlay.classList.remove("hidden");
+  document.body.classList.add("reward-open");
+  card.querySelectorAll("[data-reward-action]").forEach(function(btn){
+    btn.addEventListener("click", function(){ rewardAction(btn.dataset.rewardAction); });
+  });
+  var primary = card.querySelector(".reward-btn.primary") || card.querySelector(".reward-btn");
+  if (primary) primary.focus({preventScroll:true});
+  rewardChime(special);
+  setTimeout(function(){ rewardSpeak(special, result); }, 380);
+}
+function closeRewardOverlay(){
+  var overlay = $("rewardOverlay");
+  if (overlay) overlay.classList.add("hidden");
+  document.body.classList.remove("reward-open");
+}
+function rewardAction(action){
+  var opts = rewardOpts;
+  closeRewardOverlay();
+  if (action === "next" && opts.onNext){ opts.onNext(); return; }
+  if (action === "again" && opts.onAgain){ opts.onAgain(); return; }
+  if (action === "book"){
+    if (typeof goHome === "function") goHome();
+    setTimeout(function(){ scrollToId("rewardBookHeading"); }, 60);
+    return;
+  }
+  if (opts.onClose) opts.onClose();
+}
+document.addEventListener("click", function(e){
+  if (e.target && e.target.id === "rewardOverlay") rewardAction("close");
+});
+document.addEventListener("keydown", function(e){
+  var overlay = $("rewardOverlay");
+  if (e.key === "Escape" && overlay && !overlay.classList.contains("hidden"))
+    rewardAction("close");
+});
+
+/* ---------- ホームのゲージ ---------- */
+function renderRewardHome(){
+  var box = $("rewardHome");
+  if (!box) return;
+  var count = rewardTodayCount();
+  var now = new Date();
+  var monthCount = rewardMonthItems(now.getFullYear(), now.getMonth()).length;
+  var pct = Math.min(count, 3) / 3 * 100;
+  box.innerHTML = '<div class="reward-home-in">'
+    + '<div class="reward-home-txt">'
+    +   '<div class="reward-home-ttl">'
+    +     rt("きょうのゲージ", "今日のゲージ", "Today's Gauge") + '</div>'
+    +   '<div class="reward-home-sub">'
+    +     rt("1セット おわると シールが もらえるよ。3つで きせつの コレクションカード！",
+             "1セット終わるとシールがもらえるよ。3つで季節のコレクションカード！",
+             "Finish a set to get a sticker. Do 3 for a seasonal collection card!")
+    +   '</div>'
+    + '</div>'
+    + rewardStarsHTML(count)
+    + '<div class="reward-gauge"><div class="reward-gauge-track" role="img" aria-label="'
+    +   esc(rewardGaugeText(count)) + '">'
+    +   '<div class="reward-gauge-fill" style="width:' + pct + '%"></div></div>'
+    +   '<div class="reward-gauge-label">' + esc(rewardGaugeText(count)) + '</div></div>'
+    + '<button type="button" class="reward-book-btn" id="rewardBookBtn">'
+    +   rt("シールちょう", "シール帳", "Sticker Book")
+    +   '<small>' + rt("こんげつ " + monthCount + "まい・ぜんぶで " + rewards.stickers.length + "まい",
+             "今月" + monthCount + "枚・全部で" + rewards.stickers.length + "枚",
+             monthCount + " this month · " + rewards.stickers.length + " in all")
+    +   '</small></button>'
+    + '</div>';
+  $("rewardBookBtn").addEventListener("click", function(){
+    scrollToId("rewardBookHeading");
+  });
+}
+
+/* ---------- シールちょう・今月のスタンプ ---------- */
+var rewardMonthOffset = 0;
+function renderRewardBook(){
+  var box = $("rewardBook");
+  if (!box) return;
+  var now = new Date();
+  var view = new Date(now.getFullYear(), now.getMonth() + rewardMonthOffset, 1);
+  var year = view.getFullYear(), month = view.getMonth();
+  var monthItems = rewardMonthItems(year, month);
+  var specialCount = monthItems.filter(function(s){ return s.special; }).length;
+  var isCurrentMonth = rewardMonthOffset >= 0;
+  var monthTitle = lang === "en"
+    ? view.toLocaleDateString("en-US", {month:"long", year:"numeric"})
+    : year + rt("ねん", "年", "") + (month + 1) + rt("がつ", "月", "");
+  var announce = isCurrentMonth
+    ? rt("こんげつは ", "今月は ", "This month: ")
+      + '<span class="cal-num">' + monthItems.length + '</span> '
+      + rt("まい あつまったよ！", "枚集まったよ！", "stickers!")
+    : rt(monthTitle + "は ", monthTitle + "は ", monthTitle + ": ")
+      + '<span class="cal-num">' + monthItems.length + '</span> '
+      + rt("まい あつまったよ！", "枚集まったよ！", "stickers!");
+  if (specialCount){
+    announce += '<br><small style="font-size:14.5px;color:var(--sub)">'
+      + rt("コレクションカード " + specialCount + "まいも あるよ",
+           "コレクションカード" + specialCount + "枚もあるよ",
+           "Including " + specialCount + " collection card" + (specialCount > 1 ? "s" : ""))
+      + '</small>';
+  }
+
+  var allDefs = STICKERS;
+  var collectedKinds = allDefs.filter(function(d){ return rewardCountById(d.id) > 0; }).length;
+  var collectionHTML = allDefs.map(function(def){
+    var n = rewardCountById(def.id);
+    return '<div class="sticker-cell' + (n ? "" : " locked") + '">'
+      + stickerDiscHTML(def)
+      + (n > 1 ? '<span class="st-count">×' + n + '</span>' : "")
+      + '<span class="st-name">' + (n ? esc(stickerName(def)) : "？？？") + '</span>'
+      + '</div>';
+  }).join("");
+
+  var recent = rewards.stickers.slice(-8).reverse();
+  var recentHTML = recent.length
+    ? '<div class="recent-stickers">' + recent.map(function(s){
+        var def = stickerDefById(s.stickerId);
+        var d = new Date(s.date + "T00:00:00");
+        var dateLabel = lang === "en"
+          ? (d.getMonth() + 1) + "/" + d.getDate()
+          : (d.getMonth() + 1) + rt("がつ", "月", "") + d.getDate() + rt("にち", "日", "");
+        var label = lang === "en" ? (s.labelEn || s.labelJa) : (s.labelJa || s.labelEn);
+        return '<span class="recent-sticker">' + stickerDiscHTML(def)
+          + '<span class="rs-txt">' + esc(stickerName(def))
+          + (s.special ? " ★" : "")
+          + '<small>' + esc(dateLabel) + (label ? "・" + esc(label) : "") + '</small></span></span>';
+      }).join("") + '</div>'
+    : '<p class="empty">' + rt("セットを さいごまで あそぶと、ここに シールが たまるよ",
+        "セットを最後まで遊ぶと、ここにシールがたまるよ",
+        "Finish a set and your stickers will collect here") + '</p>';
+
+  var firstDow = new Date(year, month, 1).getDay();
+  var daysInMonth = new Date(year, month + 1, 0).getDate();
+  var byDate = {};
+  monthItems.forEach(function(s){
+    if (!byDate[s.date]) byDate[s.date] = [];
+    byDate[s.date].push(s);
+  });
+  var dowLabels = lang === "en"
+    ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+    : ["日", "月", "火", "水", "木", "金", "土"];
+  var calHTML = dowLabels.map(function(label, i){
+    return '<div class="cal-dow' + (i === 0 ? " sun" : i === 6 ? " sat" : "") + '">'
+      + esc(label) + '</div>';
+  }).join("");
+  for (var b = 0; b < firstDow; b++) calHTML += '<div class="cal-day blank"></div>';
+  var todayKey = rewardDateKey();
+  for (var day = 1; day <= daysInMonth; day++){
+    var key = year + "-" + String(month + 1).padStart(2, "0")
+      + "-" + String(day).padStart(2, "0");
+    var items = byDate[key] || [];
+    var stamp = "";
+    if (items.length){
+      var first = items.filter(function(s){ return s.special; })[0] || items[0];
+      var def = stickerDefById(first.stickerId);
+      stamp = '<div class="cal-stamp' + (first.special ? " special" : "") + '" aria-hidden="true">'
+        + stickerVisualHTML(def) + '</div>';
+    }
+    calHTML += '<div class="cal-day' + (items.length ? " has" : "")
+      + (key === todayKey ? " today" : "") + '">'
+      + '<div class="cal-date">' + day + '</div>' + stamp
+      + (items.length > 1 ? '<span class="cal-badge">' + items.length + '</span>' : "")
+      + '</div>';
+  }
+
+  box.innerHTML =
+    '<div class="reward-book-head" id="rewardBookHeading">'
+    + '<h2>' + rt("シールちょう", "シール帳", "Sticker Book") + '</h2>'
+    + '<span class="rb-count">'
+    +   rt("ぜんぶで " + rewards.stickers.length + "まい・" + collectedKinds + "しゅるい あつまったよ",
+           "全部で" + rewards.stickers.length + "枚・" + collectedKinds + "種類集まったよ",
+           rewards.stickers.length + " stickers · " + collectedKinds + " kinds")
+    + '</span></div>'
+    + '<div class="reward-panel"><h3>'
+    +   rt("あつめた シール", "集めたシール", "My Stickers") + '</h3>'
+    +   '<div class="sticker-grid">' + collectionHTML + '</div></div>'
+    + '<div class="reward-panel"><h3>'
+    +   rt("さいきん もらった シール", "最近もらったシール", "Recent Stickers") + '</h3>'
+    +   recentHTML + '</div>'
+    + renderCollectionPanelHTML()
+    + '<div class="reward-panel">'
+    +   '<div class="cal-head"><h3>'
+    +     rt("こんげつの スタンプ", "今月のスタンプ", "This Month's Stamps") + '</h3>'
+    +     '<div class="cal-nav">'
+    +       '<button type="button" id="calPrev">‹ '
+    +         rt("まえの つき", "前の月", "Prev") + '</button>'
+    +       '<button type="button" id="calNext"' + (isCurrentMonth ? " disabled" : "") + '>'
+    +         rt("つぎの つき", "次の月", "Next") + ' ›</button>'
+    +     '</div></div>'
+    +   '<p class="cal-announce">' + announce + '</p>'
+    +   '<div class="cal-grid">' + calHTML + '</div>'
+    + '</div>';
+  wireCollectionPanel();
+  $("calPrev").addEventListener("click", function(){
+    rewardMonthOffset--; renderRewardBook();
+  });
+  var nextBtn = $("calNext");
+  if (nextBtn) nextBtn.addEventListener("click", function(){
+    if (rewardMonthOffset < 0){ rewardMonthOffset++; renderRewardBook(); }
+  });
+}
+function renderRewardAll(){
+  renderRewardHome();
+  renderRewardBook();
 }
 
 /* ---------- カードの絵 ---------- */
@@ -2011,7 +3126,9 @@ function renderHome(){
     '<div class="stat"><b>'+SETS.length+'</b><span>'+t("セット","セット")+'</span></div>'
     + '<div class="stat"><b>'+TOTAL_CARDS+'</b><span>'+t("カード（まい）","カード（枚）")+'</span></div>'
     + '<div class="stat"><b>'+playedCount+'</b><span>'+t("やったよセット","やったよセット")+'</span></div>'
-    + '<div class="stat"><b>'+favs.length+'</b><span>'+t("おきにいり","お気に入り")+'</span></div>';
+    + '<div class="stat"><b>'+favs.length+'</b><span>'+t("おきにいり","お気に入り")+'</span></div>'
+    + '<div class="stat"><b>'+rewards.stickers.length+'</b><span>'+rt("シール","シール","Stickers")+'</span></div>';
+  renderRewardAll();
 
   renderPortalExtras();
   var menuSets = todayMenuSets();
@@ -2029,6 +3146,7 @@ function renderHome(){
     var thumb = setThumbHTML(set, "tm-icon");
     return '<button type="button" class="today-pop '+menuTones[idx % menuTones.length]+'" data-today-set="'+set.id+'" aria-label="'+esc(label)+'">'
       + '<span class="tm-num" aria-hidden="true">'+(idx + 1)+'</span>'
+      + (rewardDoneToday("set:" + set.id) ? '<span class="tm-done" aria-hidden="true">★</span>' : '')
       + (thumb || '<span class="tm-icon'+(iconLen > 1 ? " long" : "")+'" aria-hidden="true">'+esc(iconText)+'</span>')
       + '<span class="tm-genre">'+esc(subjectName(set.subject))+'</span>'
       + '<span class="tm-title">'+esc(setTitle(set))+'</span>'
@@ -2269,9 +3387,13 @@ function renderPortalExtras(){
   $("portalKokugoSub").textContent = kokugo.length + t("セット","セット");
   $("portalPrepSub").textContent = SETS.length + t("セット・","セット・") + TOTAL_CARDS + t("まい じゅんびOK","枚 準備OK");
   var recent = recentSetIds(9);
-  $("portalRecordSub").textContent = recent.length
-    ? t("さいきん " + recent.length + "テーマ","最近" + recent.length + "テーマ")
-    : t("あそぶと のこるよ","遊ぶと残るよ");
+  $("portalRecordSub").textContent = rewards.stickers.length
+    ? rt("シール " + rewards.stickers.length + "まい あつまったよ",
+         "シール" + rewards.stickers.length + "枚集まったよ",
+         rewards.stickers.length + " stickers")
+    : recent.length
+      ? t("さいきん " + recent.length + "テーマ","最近" + recent.length + "テーマ")
+      : t("あそぶと のこるよ","遊ぶと残るよ");
   $("portalHistorySub").textContent = recent.length
     ? setTitle(setById(recent[0])) + t(" など"," など")
     : t("まだ ないよ","まだないよ");
@@ -2445,6 +3567,7 @@ document.querySelectorAll("[data-story-tab]").forEach(function(b){
 
 /* ---------- おとあて（WebAudio） ---------- */
 var soundTab = "doremi", soundState = null, audioCtx = null;
+var soundRunRight = 0, soundRewardShown = false;
 var NOTES = [
   {name:"ド", freq:261.63}, {name:"レ", freq:293.66}, {name:"ミ", freq:329.63},
   {name:"ファ", freq:349.23}, {name:"ソ", freq:392.00}, {name:"ラ", freq:440.00},
@@ -2521,7 +3644,18 @@ function renderSound(){
       var picked = b.dataset.soundChoice;
       var correct = soundTab === "doremi" ? picked === soundState.answer.name : picked === soundState.answer;
       soundState.done = true; soundState.total++;
-      if (correct) soundState.score++;
+      if (correct){ soundState.score++; soundRunRight++; }
+      if (soundRunRight >= 3 && !soundRewardShown){
+        soundRewardShown = true;
+        awardActivity("sound:" + soundTab, "おとあて", "Sound Quiz", {
+          delay:900,
+          onAgain:function(){
+            soundRunRight = 0; soundRewardShown = false;
+            var keep = {score:soundState.score, total:soundState.total};
+            soundState = keep; newSoundRound(); renderSound(); playSoundQuestion();
+          }
+        });
+      }
       b.classList.add(correct ? "right" : "wrong");
       if (!correct){
         var rightVal = soundTab === "doremi" ? soundState.answer.name : soundState.answer;
@@ -2546,6 +3680,7 @@ function renderSound(){
 document.querySelectorAll("[data-sound-tab]").forEach(function(b){
   b.addEventListener("click", function(){
     soundTab = b.dataset.soundTab;
+  soundRunRight = 0; soundRewardShown = false;
     var keep = soundState ? {score:soundState.score, total:soundState.total} : null;
     soundState = keep; newSoundRound(); renderSound();
   });
@@ -2683,8 +3818,16 @@ function choiceHTML(set, card, idx, caption){
     + (cap ? '<span class="cap">'+cap+'</span>' : '')
     + '<span class="mark"></span></button>';
 }
+var quizRunRight = 0, quizRewardShown = false;
+function awardSetGame(againFn){
+  if (!currentSet) return;
+  var set = currentSet;
+  awardActivity("set:" + set.id, rewardSetLabelJa(set), rewardSetLabelEn(set),
+    {delay:900, onAgain:againFn});
+}
 function startGame(key){
   if (!currentSet) return;
+  if (key === "quiz"){ quizRunRight = 0; quizRewardShown = false; }
   gameToken++;
   clearQueue();
   stopPlay(); clearTimeout(gameTimer); stopSpeech();
@@ -2735,8 +3878,12 @@ function gameQuiz(){
         locked = true;
         btn.classList.add("right"); mark.textContent = "○";
         $("gameFeedback").textContent = t("せいかい！ ","正解！ ") + wordMain(set, answer);
-        quizState.right++; quizState.total++;
+        quizState.right++; quizState.total++; quizRunRight++;
         speakGameCard(set, answer);
+        if (quizRunRight >= 3 && !quizRewardShown){
+          quizRewardShown = true;
+          awardSetGame(function(){ quizRunRight = 0; quizRewardShown = false; gameQuiz(); });
+        }
         $("gameActions").innerHTML = '<button type="button" class="big-btn" id="gameNext">'+t("つぎの問題 ▶","次の問題 ▶")+'</button>';
         $("gameNext").addEventListener("click", gameQuiz);
       } else {
@@ -2802,6 +3949,7 @@ function gameMemory(){
                   : t("ぜんぶ見つけたね！","全部見つけたね！");
                 $("gameActions").innerHTML = '<button type="button" class="big-btn" id="gameAgain">'+t("もう一度あそぶ","もう一度遊ぶ")+'</button>';
                 $("gameAgain").addEventListener("click", gameMemory);
+                awardSetGame(gameMemory);
               } else {
                 $("gameFeedback").textContent = t("いいね！あと ","いいね！あと ") + (targets.length - found) + t("枚","枚");
               }
@@ -2870,6 +4018,7 @@ function gameOrder(){
                   : t("できたね！","できたね！");
                 $("gameActions").innerHTML = '<button type="button" class="big-btn" id="gameAgain">'+t("もう一度あそぶ","もう一度遊ぶ")+'</button>';
                 $("gameAgain").addEventListener("click", gameOrder);
+                awardSetGame(gameOrder);
               } else {
                 $("gameFeedback").textContent = t("いいね！つぎは ","いいね！次は ") + (next+1) + t("ばんめ","番目");
               }
@@ -2926,6 +4075,7 @@ function gamePair(){
             + "・" + moves + t("かいめくったよ","回めくったよ");
           if (matched === pairCount){
             $("gameFeedback").textContent = t("ぜんぶ見つけたね！すごい！","全部見つけたね！すごい！");
+            awardSetGame(gamePair);
           }
         } else {
           lock = true;
@@ -2996,6 +4146,7 @@ function positionRound(){
           $("gameActions").innerHTML = '<button type="button" class="big-btn" id="gameAgain">'+t("もう一度あそぶ","もう一度遊ぶ")+'</button>';
           $("gameAgain").addEventListener("click", gamePosition);
           $("gameFeedback").textContent += "・" + posState.right + " / " + posState.rounds + t(" せいかい！"," 正解！");
+          awardSetGame(gamePosition);
         } else {
           $("gameActions").innerHTML = '<button type="button" class="big-btn" id="gameNext">'+t("つぎの問題 ▶","次の問題 ▶")+'</button>';
           $("gameNext").addEventListener("click", positionRound);
@@ -3008,6 +4159,46 @@ function positionRound(){
 
 <script>
 /* ---------- セット詳細・フラッシュ ---------- */
+/* フラッシュを最後まで見たらシール（手動でも自動でも） */
+var flashSeen = {}, flashRunDone = false, flashCompleteTimer = null;
+function resetFlashRun(){
+  flashSeen = {}; flashRunDone = false;
+  clearTimeout(flashCompleteTimer);
+}
+function flashSeenCount(){ return Object.keys(flashSeen).length; }
+function noteFlashSeen(force){
+  if (!currentSet || !deck.length) return;
+  flashSeen[pos] = true;
+  if (flashRunDone || flashSeenCount() < deck.length) return;
+  if (playing && !force) return; /* 自動再生中は最後のカードが終わってから */
+  var setId = currentSet.id;
+  clearTimeout(flashCompleteTimer);
+  flashCompleteTimer = setTimeout(function(){
+    if (!flashRunDone && currentSet && currentSet.id === setId && !playing
+        && !$("view-set").classList.contains("hidden")
+        && !$("flashArea").classList.contains("hidden"))
+      completeFlashRun();
+  }, 1100);
+}
+function completeFlashRun(){
+  if (flashRunDone || !currentSet) return;
+  flashRunDone = true;
+  stopPlay();
+  var set = currentSet;
+  var hasNext = playQueue.length && queueIndex + 1 < playQueue.length;
+  var queueDone = playQueue.length && !hasNext;
+  awardActivity("set:" + set.id, rewardSetLabelJa(set), rewardSetLabelEn(set), {
+    delay:250,
+    onNext: hasNext ? function(){ openQueueItem(queueIndex + 1); }
+      : queueDone ? function(){ finishQueue(); goHome(); } : null,
+    nextLabel: hasNext ? rt("つぎのセットへ ▶","次のセットへ ▶","Next set ▶")
+      : rt("もりへ もどる","森へ戻る","Back home"),
+    onAgain: function(){
+      resetFlashRun(); pos = 0; showFlash(true); startPlay();
+    },
+    onClose: queueDone ? function(){ finishQueue(); } : null
+  });
+}
 function openSet(id, gameKey, skipMark){
   var set = setById(id);
   if (!set) return;
@@ -3016,6 +4207,7 @@ function openSet(id, gameKey, skipMark){
   currentSet = set;
   deck = set.cards.slice();
   pos = 0;
+  resetFlashRun();
   if (!skipMark) markPlayed(id);
   $("setTitle").textContent = setTitle(set);
   $("setMeta").textContent = subjectName(set.subject) + "・" + set.cards.length + (lang==="en" ? " cards" : t("まい","枚")) + "・" + ageBadge(set);
@@ -3086,6 +4278,7 @@ function showCard(announce){
   for (var i=0;i<thumbs.length;i++){
     thumbs[i].classList.toggle("current", Number(thumbs[i].dataset.index) === pos);
   }
+  noteFlashSeen(false);
   if (announce) return speakCard(currentSet, card);
   return null;
 }
@@ -3132,9 +4325,9 @@ function startPlay(){
       : Promise.resolve();
     Promise.all([waitInterval(shownAt, token), startedWait]).then(function(){
       if (!playing || token !== playToken) return;
-      if (pos >= deck.length - 1 && playQueue.length){
-        if (queueIndex + 1 < playQueue.length){ openQueueItem(queueIndex + 1); return; }
-        finishQueue(); return;
+      if (pos >= deck.length - 1){
+        if (flashSeenCount() >= deck.length){ completeFlashRun(); return; }
+        pos = 0; loop(); return;
       }
       pos = (pos + 1) % deck.length;
       loop();
@@ -3147,7 +4340,7 @@ function stopPlay(){
   var btn = $("playBtn");
   if (btn) btn.textContent = t("▶ じどうでめくる","▶ 自動でめくる");
 }
-$("playBtn").addEventListener("click", function(){ if (playing) { stopPlay(); stopSpeech(); updateQueueBanner(); } else startPlay(); });
+$("playBtn").addEventListener("click", function(){ if (playing) { stopPlay(); stopSpeech(); updateQueueBanner(); noteFlashSeen(true); } else startPlay(); });
 $("nextBtn").addEventListener("click", function(){ stopPlay(); step(1); });
 $("prevBtn").addEventListener("click", function(){ stopPlay(); step(-1); });
 $("cardVisual").addEventListener("click", function(){ if (!playing) step(1); });
@@ -3160,6 +4353,7 @@ $("shuffleBtn").addEventListener("click", function(){
   stopPlay();
   deck = shuffled(deck);
   pos = 0;
+  resetFlashRun();
   renderThumbs();
   showCard(true);
 });
@@ -3812,12 +5006,46 @@ function domanShowFrame(announce){
     caption += '<span class="parent-answer">親用：' + esc(frame.answerText) + '</span>';
   $("domanCaption").innerHTML = caption;
   $("domanCount").textContent = (doman.pos + 1) + " / " + doman.frames.length;
+  noteDomanSeen();
   /* 見せると同時に読み上げる（同じタイミングで音声を開始） */
   if (announce && frame.speak) return domanSpeak(frame.speak, frame);
   return null;
 }
+var domanSeen = {}, domanRunDone = false, domanCompleteTimer = null;
+var domanCompareAnswered = 0, domanCompareRewardShown = false;
+function domanSeenCount(){ return Object.keys(domanSeen).length; }
+function completeDomanRun(){
+  if (domanRunDone) return;
+  if (doman.mode === "guide" || doman.mode === "problem"
+      || doman.mode === "compare" || doman.mode === "kashan") return;
+  domanRunDone = true;
+  var mode = doman.mode;
+  var ja = (DOMAN_MODES[mode] || {}).label || "ドッツ";
+  var en = ((typeof DOMAN_MODES_EN !== "undefined" && DOMAN_MODES_EN[mode]) || [])[0] || "Dots";
+  awardActivity("doman:" + mode, ja, en, {
+    delay:350,
+    onAgain:function(){
+      domanSeen = {}; domanRunDone = false; doman.pos = 0; domanPlayFrames();
+    }
+  });
+}
+function noteDomanSeen(){
+  if (!doman.frames.length) return;
+  domanSeen[doman.pos] = true;
+  if (domanRunDone || doman.playing) return;
+  if (doman.frames.length < 3 || domanSeenCount() < doman.frames.length) return;
+  var mode = doman.mode;
+  clearTimeout(domanCompleteTimer);
+  domanCompleteTimer = setTimeout(function(){
+    if (!domanRunDone && doman.mode === mode && !doman.playing
+        && !$("view-doman").classList.contains("hidden"))
+      completeDomanRun();
+  }, 1100);
+}
 function domanSetFrames(frames, autoplay){
   stopDoman();
+  domanSeen = {}; domanRunDone = false;
+  clearTimeout(domanCompleteTimer);
   doman.frames = frames;
   doman.pos = 0;
   if (autoplay) domanPlayFrames();
@@ -3850,6 +5078,7 @@ function domanPlayFrames(){
         doman.playing = false;
         $("domanPlay").textContent = "▶ もういちど";
         if (frame.onDone) frame.onDone();
+        completeDomanRun();
         return;
       }
       doman.pos++;
@@ -4271,6 +5500,7 @@ function domanRenderCompare(){
 function domanPickCompare(idx){
   var g = doman.compare;
   if (!g || g.answered) return;
+  domanCompareAnswered++;
   clearTimeout(doman.gameTimer);
   var correctIdx = g.ask === "big"
     ? (g.nums[0] > g.nums[1] ? 0 : 1)
@@ -4299,6 +5529,20 @@ function domanPickCompare(idx){
       ? "せいかい！ " + domanNumReading(correctNum) + "のほうが " + word + "ね"
       : "こっちが " + domanNumReading(correctNum) + "で " + word + "ね",
       {rate:0.95, pitch:1.02});
+  }
+  if (domanCompareAnswered >= 3 && !domanCompareRewardShown){
+    domanCompareRewardShown = true;
+    clearTimeout(doman.gameTimer);
+    awardActivity("doman:compare", DOMAN_MODES.compare.label,
+      DOMAN_MODES_EN.compare[0], {
+        delay:1700,
+        onAgain:function(){
+          domanCompareAnswered = 0; domanCompareRewardShown = false;
+          domanNewCompare(true);
+        },
+        onClose:function(){ domanNewCompare(true); }
+      });
+    return;
   }
   /* 自動で次の問題へ（つぎの問題ボタン・とめるでも操作できる） */
   doman.gameTimer = setTimeout(function(){
@@ -4421,6 +5665,11 @@ function domanPickKashan(n){
       g.feedback = domanT("あったね！ よく見てたね", "You found them! Great looking!");
       domanRenderKashan();
       domanSpeak(domanT("あったね！ よく見てたね", "You found them! Great looking!"), {rate:0.95, pitch:1.02});
+      awardActivity("doman:kashan", DOMAN_MODES.kashan.label,
+        DOMAN_MODES_EN.kashan[0], {
+          delay:1400,
+          onAgain:function(){ domanNewKashan(true); }
+        });
     } else {
       g.feedback = domanLang === "en" ? "Found one! " + (g.targets.length - g.picked.length) + " more to go." : "あった！ あと" + (g.targets.length - g.picked.length) + "枚あるよ";
       domanRenderKashan();
@@ -4876,6 +6125,7 @@ function domanReloadCurrent(autoplay){
 function domanSwitchMode(mode){
   stopDoman();
   doman.mode = mode;
+  domanCompareAnswered = 0; domanCompareRewardShown = false;
   if (mode === "quantity" && doman.range[0] === 0 && doman.range[1] === 100){
     /* 数量は大きい量を中心に */
     doman.range = [51, 100];
@@ -5046,6 +6296,11 @@ function domanPanelAction(action, value, kind){
       caption:"問題解決", answerText:domanEquationText(problem.eq)
     }], false);
     renderDomanPanel();
+    awardActivity("doman:problem", DOMAN_MODES.problem.label,
+      DOMAN_MODES_EN.problem[0], {
+        delay:1900,
+        onAgain:function(){ domanNewProblem(); renderDomanPanel(); }
+      });
   }
   else if (action === "num-style"){
     doman.numStyle = value;
