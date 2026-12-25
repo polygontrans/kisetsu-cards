@@ -450,6 +450,115 @@
   }
   .set-main{text-align:left; display:flex; flex-direction:column; gap:5px; width:100%; padding-right:40px;}
   .set-card .fav-btn{position:absolute; top:10px; right:10px; z-index:2;}
+
+  /* ===== ドーマン式ドッツ ===== */
+  .doman-entrance{width:100%; display:flex; align-items:center; gap:16px; text-align:left;
+    background:#ffffff; color:#2c3a42; border:3px solid #e05252; border-radius:28px;
+    padding:16px 18px; margin:0 0 14px; box-shadow:0 7px 0 rgba(224,82,82,.28), var(--shadow);}
+  .doman-entrance:active{transform:translateY(3px); box-shadow:0 3px 0 rgba(224,82,82,.28), var(--shadow);}
+  .doman-entrance .de-preview{position:relative; flex:none; width:86px; height:86px; background:#fff;
+    border:2px solid #f0d7d7; border-radius:16px; overflow:hidden;}
+  .doman-entrance .de-preview i{position:absolute; border-radius:50%; background:#e02323; transform:translate(-50%,-50%);}
+  .doman-entrance .de-body{flex:1; min-width:0;}
+  .doman-entrance .de-ttl{display:block; font-size:clamp(24px,6vw,34px); font-weight:800; line-height:1.25; color:#b91c1c;}
+  .doman-entrance .de-sub{display:block; margin-top:4px; font-size:15px; font-weight:800; line-height:1.55; color:#5d7a6e;}
+  .doman-entrance .de-today{display:inline-block; margin-top:8px; padding:5px 12px; border-radius:999px;
+    background:#fff1f1; color:#b91c1c; font-size:13.5px; font-weight:800; line-height:1.4;}
+  .doman-entrance .de-arrow{flex:none; width:48px; height:48px; border-radius:50%; display:grid; place-items:center;
+    background:#e02323; color:#fff; font-size:24px; font-weight:800;}
+  @media (max-width:480px){
+    .doman-entrance{gap:12px; padding:14px; border-radius:24px;}
+    .doman-entrance .de-preview{width:68px; height:68px;}
+    .doman-entrance .de-arrow{display:none;}
+  }
+  .doman-head{text-align:center; margin:2px 0 12px;}
+  .doman-head h2{margin:0; font-size:clamp(28px,7vw,40px); line-height:1.25; font-weight:800;}
+  .doman-head p{margin:6px 0 0; color:var(--sub); font-weight:800; line-height:1.6;}
+  .doman-stage-wrap{max-width:560px; margin:0 auto;}
+  .doman-stage{min-height:120px;}
+  .doman-card{background:#ffffff; color:#222; border:2px solid #eadede; border-radius:24px;
+    width:min(100%,520px); aspect-ratio:1/1; margin:0 auto; position:relative; overflow:hidden;
+    display:grid; place-items:center; box-shadow:var(--shadow); user-select:none;}
+  .doman-card.wide{aspect-ratio:4/3;}
+  .doman-dots{position:absolute; inset:0; background:#ffffff;}
+  .doman-dots i{position:absolute; display:block; border-radius:50%; background:#e02323; transform:translate(-50%,-50%);}
+  .visual.doman-visual{background:#ffffff !important; border:2px solid #eadede;}
+  .doman-symbol{font-size:clamp(110px,30vw,190px); font-weight:800; line-height:1; color:#222;}
+  .doman-number{font-weight:800; line-height:1; color:#e02323; font-size:clamp(130px,36vw,230px);}
+  .doman-number.small-black{color:#222; font-size:clamp(64px,18vw,110px);}
+  .doman-word{font-weight:800; line-height:1.3; color:#e02323; text-align:center; padding:18px;
+    font-size:clamp(54px,15vw,104px); word-break:break-all;}
+  .doman-word.len5{font-size:clamp(44px,12vw,84px);}
+  .doman-word.len7{font-size:clamp(36px,10vw,68px);}
+  .doman-word.small-black{color:#222; font-size:clamp(34px,9vw,58px);}
+  .doman-word.small-black.len5{font-size:clamp(30px,8vw,50px);}
+  .doman-word.small-black.len7{font-size:clamp(26px,7vw,42px);}
+  .doman-sentence{font-weight:800; line-height:1.55; color:#e02323; text-align:center; padding:24px;
+    font-size:clamp(34px,9vw,58px); word-break:break-all;}
+  .doman-sentence.small-black{color:#222; font-size:clamp(26px,7vw,42px);}
+  .doman-pair{display:grid; grid-template-columns:1fr 1fr; gap:12px; width:min(100%,560px); margin:0 auto;}
+  .doman-pair .doman-card{width:100%;}
+  .doman-book-art{font-size:clamp(72px,20vw,128px); line-height:1.2; text-align:center; padding-top:8px;}
+  .doman-book-text{font-weight:800; line-height:1.6; color:#e02323; text-align:center; padding:8px 24px 24px;
+    font-size:clamp(30px,8vw,48px); word-break:break-all;}
+  .doman-book-text.small-black{color:#222; font-size:clamp(24px,6.5vw,38px);}
+  .doman-knowledge{background:var(--panel); border:2px solid var(--line); border-radius:26px;
+    box-shadow:var(--shadow); padding:14px; text-align:center; max-width:520px; margin:0 auto;}
+  .doman-knowledge .visual{max-width:420px; margin:0 auto;}
+  .doman-knowledge .k-name{font-size:clamp(32px,8vw,48px); font-weight:800; line-height:1.3; margin-top:10px; word-break:break-all;}
+  .doman-knowledge .k-en{color:var(--sub); font-weight:800; margin-top:2px;}
+  .doman-knowledge .k-fact{margin:12px auto 2px; max-width:460px; background:var(--bg); border:2px solid var(--line);
+    border-radius:16px; padding:12px 14px; font-weight:800; line-height:1.65; font-size:17px;}
+  .doman-caption{text-align:center; color:var(--sub); font-weight:800; line-height:1.6; margin:12px 6px 0; min-height:26px;}
+  .doman-caption .parent-answer{display:inline-block; background:#fff1f1; color:#b91c1c; border:1.5px solid #f3c2c2;
+    border-radius:999px; padding:2px 12px; margin-left:6px;}
+  .doman-controls{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:12px auto 4px; max-width:560px;}
+  .doman-nav{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin:18px 0 14px;}
+  @media (max-width:560px){ .doman-nav{grid-template-columns:repeat(2,1fr);} }
+  .doman-nav button{min-height:58px; border-radius:18px; padding:10px 8px; background:var(--panel);
+    border:2.5px solid var(--line); font-weight:800; font-size:16.5px; line-height:1.35; color:var(--ink);}
+  .doman-nav button small{display:block; color:var(--sub); font-size:12.5px; font-weight:700; margin-top:2px;}
+  .doman-nav button[aria-pressed="true"]{border-color:#e05252; box-shadow:0 0 0 2px #e05252; background:#fff7f7; color:#7f1d1d;}
+  @media (prefers-color-scheme: dark){
+    .doman-nav button[aria-pressed="true"]{background:#3d2328; color:#fecaca;}
+  }
+  .doman-panel{background:var(--panel); border:2px solid var(--line); border-radius:24px;
+    padding:16px; box-shadow:var(--shadow); margin-bottom:18px;}
+  .doman-panel h3{margin:0 0 8px; font-size:22px; line-height:1.35;}
+  .doman-panel p{margin:6px 0; color:var(--sub); font-weight:700; line-height:1.7;}
+  .doman-panel .row{margin-top:10px;}
+  .doman-start{min-height:58px; padding:10px 28px; border-radius:999px; background:#e02323; color:#fff;
+    font-size:19px; font-weight:800; box-shadow:0 5px 0 #991b1b;}
+  .doman-start:active{transform:translateY(3px); box-shadow:0 2px 0 #991b1b;}
+  .doman-cat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:12px;}
+  @media (max-width:560px){ .doman-cat-grid{grid-template-columns:repeat(2,1fr);} }
+  .doman-cat{min-height:62px; border-radius:18px; padding:10px 8px; background:var(--bg);
+    border:2.5px solid var(--line); font-weight:800; font-size:17px; line-height:1.35; color:var(--ink);}
+  .doman-cat small{display:block; color:var(--sub); font-size:12.5px; font-weight:700; margin-top:2px;}
+  .doman-cat[aria-pressed="true"]{border-color:#e05252; box-shadow:0 0 0 2px #e05252;}
+  .doman-choices{display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:560px; margin:14px auto 0;}
+  .doman-choice{padding:0; background:none; border-radius:24px; width:100%;}
+  .doman-choice .doman-card{width:100%;}
+  .doman-choice.right .doman-card{border-color:#2e9e62; box-shadow:0 0 0 4px rgba(46,158,98,.45), var(--shadow);}
+  .doman-choice .choice-label{display:block; margin-top:7px; font-weight:800; color:var(--sub);}
+  .doman-guide-list{display:grid; gap:9px; margin:12px 0;}
+  .doman-guide-list li{line-height:1.7; font-weight:700;}
+  .doman-check-row{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    background:var(--bg); border:2px solid var(--line); border-radius:16px; padding:12px 14px; margin-top:9px;}
+  .doman-check-row .ck-name{font-weight:800; font-size:17px;}
+  .doman-check-btns{display:flex; gap:7px;}
+  .doman-check-btns button{width:48px; height:48px; border-radius:50%; border:2.5px solid var(--line);
+    background:var(--panel); font-weight:800; font-size:17px; color:var(--sub);}
+  .doman-check-btns button[aria-pressed="true"]{background:#2e9e62; border-color:#2e9e62; color:#fff;}
+  .doman-field{display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-top:10px; font-weight:800;}
+  .doman-field input{min-height:48px; border:2px solid var(--line); border-radius:12px; padding:7px 12px;
+    font-size:16px; font-family:inherit; background:var(--panel); color:var(--ink);}
+  .doman-field input[type="number"]{width:96px;}
+  .doman-progress{height:16px; border-radius:999px; background:var(--bg); border:2px solid var(--line); overflow:hidden; margin-top:10px;}
+  .doman-progress i{display:block; height:100%; background:#e05252; border-radius:999px;}
+  .doman-seg{display:flex; gap:4px; background:var(--bg); border-radius:12px; padding:3px; flex-wrap:wrap;}
+  .doman-seg button{min-height:42px; padding:6px 13px; border-radius:9px; font-weight:800; font-size:15px; color:var(--sub);}
+  .doman-seg button[aria-pressed="true"]{background:var(--panel); color:var(--ink); box-shadow:0 2px 8px rgba(0,0,0,.12);}
 </style>
 </head>
 <body>
@@ -547,6 +656,16 @@
         <small id="today5Sub">おまかせ再生</small>
       </button>
     </div>
+
+    <button type="button" class="doman-entrance" id="domanEntrance" aria-label="ドーマン式ドッツを開く。大きい量51から100、ドッツで数式、問題解決、数字、ことば、知識カード">
+      <span class="de-preview" id="domanPreview" aria-hidden="true"></span>
+      <span class="de-body">
+        <span class="de-ttl">ドーマン式ドッツ</span>
+        <span class="de-sub">大きい量 51〜100 ・ ドッツで数式 ・ 問題解決<br>数字 ・ ことば ・ 知識カード</span>
+        <span class="de-today" id="domanEntranceToday">今日のドッツ：大きい量5枚＋数式3式</span>
+      </span>
+      <span class="de-arrow" aria-hidden="true">▶</span>
+    </button>
 
     <div class="portal-grid" id="portalGrid">
       <button type="button" class="portal tone-mint" data-portal="kokugo">
@@ -733,6 +852,30 @@
     <div id="soundBody"></div>
   </section>
 
+  <!-- ドーマン式ドッツ -->
+  <section id="view-doman" class="hidden no-print">
+    <button type="button" class="back-btn" data-back="home">‹ もりへ</button>
+    <div class="doman-head">
+      <h2>ドーマン式ドッツ</h2>
+      <p id="domanHeadSub">白いカードに、赤いドッツだけ。短く、楽しく、さっと見せよう。</p>
+    </div>
+    <div class="doman-stage-wrap" id="domanStageWrap">
+      <div class="doman-stage" id="domanStage" aria-live="off"></div>
+      <p class="doman-caption" id="domanCaption"></p>
+      <div class="doman-controls">
+        <button type="button" class="nav-btn" id="domanPrev" aria-label="前のカード">◀</button>
+        <button type="button" class="play-btn" id="domanPlay" style="background:#e02323;">▶ さいせい</button>
+        <div class="count" id="domanCount"></div>
+        <button type="button" class="nav-btn" id="domanNext" aria-label="次のカード">▶</button>
+      </div>
+      <div class="center" style="margin-top:8px;">
+        <button type="button" class="small-btn" id="domanSpeak">もう一度きく</button>
+      </div>
+    </div>
+    <div class="doman-nav" id="domanNav" role="group" aria-label="ドーマン教材の段階を選ぶ"></div>
+    <div id="domanPanel"></div>
+  </section>
+
   <!-- 印刷用 -->
   <section id="view-print" class="hidden">
     <div class="no-print">
@@ -790,7 +933,7 @@ function S(id, subject, young, elem, age, icon, cards, type){
   S("m-num10","math","かず 1〜10","数 1〜10","both","1",numCards(1,10));
   S("m-num20","math","かず 11〜20","数 11〜20","both","11",numCards(11,20));
   var dots=[]; for (var d=1;d<=10;d++) dots.push(C(kanaNum[d], kanjiNum[d]+"（"+d+"）", enNum[d], String(d), d+"こ"));
-  S("m-dots","math","ドッツ 1〜10","ドッツ 1〜10","young","●",dots,"dots");
+  S("m-dots","math","ドッツ 1〜10","ドッツ 1〜10","young","🔴",dots,"dots");
   var ten=[]; for (var i=0;i<=10;i++) ten.push(C(i+"と"+(10-i)+"で10", i+"＋"+(10-i)+"＝10", i+" and "+(10-i)+" make 10", i+"+"+(10-i), "あわせて10"));
   S("m-ten","math","10のごうせい","10の合成","both","10",ten);
   S("m-colors","math","いろ","色","both","🎨",CL(
@@ -1158,11 +1301,9 @@ function visualHTML(set, card, px){
   }
   var inner = "";
   if (set.type === "dots"){
-    var n = parseInt(card.glyph, 10) || 1;
-    var cols = n <= 3 ? n : (n <= 6 ? 3 : 4);
-    var dots = "";
-    for (var i=0;i<n;i++) dots += '<i style="background:'+set.color+'"></i>';
-    inner = '<div class="dots" style="grid-template-columns:repeat('+cols+',1fr); width:'+Math.min(78, 26+cols*15)+'%; height:auto;">'+dots+'</div>';
+    var n = parseInt(card.glyph, 10) || 0;
+    return '<div class="visual doman-visual" role="img" aria-label="赤いドッツのカード">'
+      + domanDotsHTML(n, 7000 + n * 101) + '</div>';
   } else if (set.type === "clock"){
     inner = clockSVG(parseInt(card.glyph,10)||12, set.color);
   } else if (set.type === "shape"){
@@ -1254,13 +1395,13 @@ function stopSpeech(){
 
 /* ---------- 画面切り替え ---------- */
 function showView(name){
-  ["home","library","set","print","story","sound"].forEach(function(v){
+  ["home","library","set","print","story","sound","doman"].forEach(function(v){
     $("view-"+v).classList.toggle("hidden", v !== name);
   });
   window.scrollTo({top:0});
 }
-function goHome(){ clearQueue(); stopStorySpeech(); stopPlay(); clearTimeout(gameTimer); stopSpeech(); renderHome(); showView("home"); }
-function goLibrary(){ clearQueue(); stopStorySpeech(); stopPlay(); clearTimeout(gameTimer); stopSpeech(); renderLibrary(); showView("library"); }
+function goHome(){ clearQueue(); stopStorySpeech(); stopPlay(); clearTimeout(gameTimer); stopSpeech(); if (typeof stopDoman === "function") stopDoman(); renderHome(); showView("home"); }
+function goLibrary(){ clearQueue(); stopStorySpeech(); stopPlay(); clearTimeout(gameTimer); stopSpeech(); if (typeof stopDoman === "function") stopDoman(); renderLibrary(); showView("library"); }
 
 document.querySelectorAll("[data-back]").forEach(function(b){
   b.addEventListener("click", function(){ goHome(); });
@@ -2357,13 +2498,15 @@ function showCard(announce){
   var card = deck[pos];
   if (!card || !currentSet) return;
   $("cardVisual").innerHTML = visualHTML(currentSet, card, 130);
+  var isDots = currentSet.type === "dots";
   $("cardTag").textContent = card.tag || subjectName(currentSet.subject);
-  $("cardName").textContent = textOn ? displayName(card) : "";
-  $("cardName").classList.toggle("hidden", !textOn);
+  $("cardTag").classList.toggle("hidden", isDots);
+  $("cardName").textContent = textOn && !isDots ? displayName(card) : "";
+  $("cardName").classList.toggle("hidden", !textOn || isDots);
   var sub = currentSet.subject === "english" ? card.sub : card.en;
   if (card.sub && currentSet.subject !== "english" && card.sub !== card.en) sub = card.en + "・" + card.sub;
-  $("cardEn").textContent = textOn ? sub : "";
-  $("cardEn").classList.toggle("hidden", !textOn);
+  $("cardEn").textContent = textOn && !isDots ? sub : "";
+  $("cardEn").classList.toggle("hidden", !textOn || isDots);
   $("count").textContent = (pos + 1) + " / " + deck.length;
   var box = $("flashCard");
   box.classList.remove("pop");
@@ -2524,7 +2667,1216 @@ $("ageSeg").addEventListener("click", function(e){
     showFlash(false);
   }
   if (!$("view-print").classList.contains("hidden") && currentSet) openPrint(currentSet.id);
+  if (!$("view-doman").classList.contains("hidden")){ renderDomanNav(); renderDomanPanel(); }
 });
+
+
+/* ================= ドーマン式ドッツ =================
+   ドッツは白いカードに赤いドッツだけ。数字・文字・飾りはカード面に入れない。
+   配置はランダムで、重ならない。数量が増えたらドッツを小さくする。 */
+function domanSeeded(seed){
+  var a = (seed >>> 0) || 1;
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function domanDotDiameter(n){
+  if (n <= 1) return 25;
+  if (n <= 2) return 21;
+  if (n <= 3) return 19;
+  if (n <= 5) return 16.5;
+  if (n <= 10) return 13;
+  if (n <= 20) return 10;
+  if (n <= 35) return 8.4;
+  if (n <= 50) return 7;
+  if (n <= 75) return 5.9;
+  if (n <= 100) return 5.1;
+  if (n <= 150) return 4.3;
+  return 3.7;
+}
+var domanDotCache = {};
+function domanDotPositions(n, seed){
+  n = Math.max(0, Math.floor(n));
+  if (n === 0) return {diam:0, points:[]};
+  var key = n + ":" + seed;
+  if (domanDotCache[key]) return domanDotCache[key];
+  var diam = domanDotDiameter(n);
+  for (var attempt = 0; attempt < 14; attempt++){
+    var rnd = domanSeeded(seed * 1000003 + n * 9176 + attempt * 131);
+    var r = diam / 2, lo = r + 0.8, hi = 100 - r - 0.8;
+    var minDist = diam * 1.09;
+    var points = [], ok = true;
+    for (var i = 0; i < n; i++){
+      var best = null, bestScore = -1;
+      var candidates = n > 60 ? 34 : 26;
+      for (var c = 0; c < candidates; c++){
+        var x = lo + rnd() * (hi - lo), y = lo + rnd() * (hi - lo);
+        var nearest = 1e9;
+        for (var j = 0; j < points.length; j++){
+          var dx = x - points[j][0], dy = y - points[j][1];
+          var d = Math.sqrt(dx*dx + dy*dy);
+          if (d < nearest) nearest = d;
+        }
+        if (nearest > bestScore){ bestScore = nearest; best = [x, y]; }
+        if (bestScore >= minDist * 1.55) break;
+      }
+      if (!best || bestScore < minDist){ ok = false; break; }
+      points.push(best);
+    }
+    if (ok && points.length === n){
+      var result = {diam:diam, points:points};
+      domanDotCache[key] = result;
+      return result;
+    }
+    diam *= 0.94;
+  }
+  /* ここには来ない想定。来ても数量と非重なりを守るため、ゆらぎ付き配置に落とす */
+  var cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
+  var cell = 92 / Math.max(cols, rows);
+  var fbDiam = Math.min(domanDotDiameter(n), cell * 0.78);
+  var fbRnd = domanSeeded(seed * 7919 + n);
+  var cells = [];
+  for (var gy = 0; gy < rows; gy++) for (var gx = 0; gx < cols; gx++) cells.push([gx, gy]);
+  cells = shuffled(cells).slice(0, n);
+  var fbPoints = cells.map(function(cellPos){
+    var jitter = cell * 0.1;
+    return [4 + (cellPos[0] + 0.5) * cell + (fbRnd() * 2 - 1) * jitter,
+            4 + (cellPos[1] + 0.5) * cell + (fbRnd() * 2 - 1) * jitter];
+  });
+  var fb = {diam:fbDiam, points:fbPoints};
+  domanDotCache[key] = fb;
+  return fb;
+}
+function domanDotsHTML(n, seed){
+  var layout = domanDotPositions(n, seed || 1);
+  var dots = layout.points.map(function(p){
+    return '<i style="left:' + p[0].toFixed(2) + '%;top:' + p[1].toFixed(2)
+      + '%;width:' + layout.diam.toFixed(2) + '%;height:' + layout.diam.toFixed(2) + '%"></i>';
+  }).join("");
+  return '<div class="doman-dots" data-dot-count="' + n + '" role="img" aria-label="赤いドッツのカード">' + dots + '</div>';
+}
+function domanDotsCardHTML(n, seed){
+  return '<div class="doman-card">' + domanDotsHTML(n, seed) + '</div>';
+}
+function domanNumReading(n){
+  var ones = ["ぜろ","いち","に","さん","よん","ご","ろく","なな","はち","きゅう"];
+  if (n < 10) return ones[n];
+  if (n < 100){
+    var tens = Math.floor(n / 10), rest = n % 10;
+    return (tens === 1 ? "じゅう" : ones[tens] + "じゅう") + (rest ? ones[rest] : "");
+  }
+  if (n === 100) return "ひゃく";
+  var hundreds = Math.floor(n / 100), rem = n % 100;
+  var h = hundreds === 1 ? "ひゃく" : hundreds === 3 ? "さんびゃく"
+        : hundreds === 6 ? "ろっぴゃく" : hundreds === 8 ? "はっぴゃく"
+        : ones[hundreds] + "ひゃく";
+  return h + (rem ? domanNumReading(rem) : "");
+}
+
+/* ---------- ことば（全体語） ---------- */
+var DOMAN_WORDS = [
+  {id:"family", label:"家族", words:"おとうさん おかあさん おにいちゃん おねえちゃん おとうと いもうと おじいちゃん おばあちゃん あかちゃん かぞく ともだち せんせい"},
+  {id:"body", label:"体", words:"あたま かお め みみ はな くち かみ くび かた うで て ゆび おなか せなか あし ひざ つめ は した ほっぺ"},
+  {id:"home", label:"家の中", words:"いえ へや ドア まど ベッド いす つくえ テーブル キッチン おふろ トイレ にわ かぎ ランプ とけい ほん テレビ でんわ かばん くつ"},
+  {id:"food", label:"食べ物", words:"ごはん パン たまご ぎゅうにゅう おちゃ みず りんご みかん バナナ いちご ぶどう もも すいか メロン レモン にんじん トマト きゅうり なす かぼちゃ じゃがいも たまねぎ さかな おにく スープ"},
+  {id:"animals", label:"動物", words:"いぬ ねこ うさぎ くま ぞう きりん ライオン とら さる うま うし ぶた ひつじ やぎ パンダ コアラ しか とり さかな かめ"},
+  {id:"actions", label:"動き", words:"はしる あるく とぶ およぐ うたう おどる よむ かく たべる のむ ねる おきる わらう なく たたく すわる たつ みる きく あそぶ"},
+  {id:"colors", label:"色", words:"あか あお きいろ みどり ピンク オレンジ むらさき ちゃいろ しろ くろ はいいろ きんいろ"},
+  {id:"clothes", label:"服・持ち物", words:"シャツ ズボン スカート ワンピース ぼうし くつ くつした てぶくろ マフラー コート パジャマ かばん めがね とけい"},
+  {id:"nature", label:"自然", words:"そら くも あめ ゆき かぜ にじ たいよう つき ほし やま かわ うみ もり はな き はっぱ"},
+  {id:"feelings", label:"気持ち", words:"うれしい かなしい たのしい こわい びっくり はずかしい くやしい さみしい あんしん どきどき わくわく ほっとする"},
+  {id:"school", label:"園・学校", words:"がっこう ようちえん ほん えんぴつ けしゴム ノート かばん いす つくえ はさみ のり クレヨン とけい せんせい ともだち"},
+  {id:"vehicles", label:"乗り物", words:"くるま バス でんしゃ しんかんせん じてんしゃ バイク ひこうき ヘリコプター ふね ヨット しょうぼうしゃ パトカー きゅうきゅうしゃ トラック ロケット"}
+];
+DOMAN_WORDS.forEach(function(c){ c.list = c.words.split(" "); });
+var DOMAN_WORD_TOTAL = DOMAN_WORDS.reduce(function(n,c){ return n + c.list.length; }, 0);
+var DOMAN_COMBOS = [
+  "あかい りんご","あおい そら","きいろい バナナ","みどりの はっぱ","おおきい ぞう",
+  "ちいさい ねこ","ながい きりんの くび","まるい つき","あまい いちご","つめたい ゆき",
+  "あたたかい スープ","はやい しんかんせん","たかい やま","ひろい うみ","ふわふわの くも",
+  "きらきらの ほし","あかい くるま","しろい うさぎ","くろい ねこ","ピンクの さくら",
+  "おいしい パン","たのしい うた","うれしい かお","げんきな いぬ","ねむい あかちゃん",
+  "あたらしい くつ","だいすきな ほん","やさしい せんせい","つよい ライオン","かわいい パンダ"
+];
+var DOMAN_SENTENCES = [
+  "ねこが ねています。","いぬが はしります。","とりが うたいます。","さかなが およぎます。",
+  "あめが ふっています。","ゆきが つもりました。","はなが さきました。","つきが でました。",
+  "わたしは パンを たべます。","ぼくは みずを のみます。","おかあさんが わらいました。",
+  "おとうさんが ほんを よみます。","きつねが もりを あるきます。","うさぎが とびました。",
+  "でんしゃが きました。","ひこうきが そらを とびます。","ほしが きらきら ひかります。",
+  "にじが そらに かかりました。","かぜが はっぱを ゆらします。","あかちゃんが ねむっています。",
+  "みんなで うたを うたいました。","きょうは たのしい ひです。","あしたも あそぼうね。",
+  "だいすきだよ、ありがとう。"
+];
+var DOMAN_BOOKS = [
+  {title:"どんぐりと りす", pages:[
+    {art:"🌰🍂", text:"どんぐりが ころころ。"},
+    {art:"🐿️🌰", text:"りすが みつけました。"},
+    {art:"🌱☀️", text:"つちに うめました。"},
+    {art:"🌳🦊", text:"おおきな きに なりました。"},
+    {art:"🌰🌰🌰", text:"どんぐりが いっぱい！"}]},
+  {title:"あめあがりの にじ", pages:[
+    {art:"🌧️🐸", text:"あめが ざあざあ。"},
+    {art:"🐌🍃", text:"かたつむりが あるきます。"},
+    {art:"☀️🌈", text:"そらに にじが かかりました。"},
+    {art:"🦊🌈", text:"きつねが わらいました。"},
+    {art:"🌙⭐", text:"よるは ほしが きらきら。"}]},
+  {title:"ほしの ランプ", pages:[
+    {art:"🌙🦉", text:"よるの もりは まっくら。"},
+    {art:"⭐✨", text:"ほしが ぴかっと ひかりました。"},
+    {art:"🐰⭐", text:"うさぎが みちを みつけました。"},
+    {art:"🏠🦊", text:"みんな おうちに かえりました。"},
+    {art:"💤🌙", text:"おやすみなさい。"}]}
+];
+
+/* ---------- 百科事典ビット（知識カード） ---------- */
+var DOMAN_FACTS = {
+  "いぬ":"鼻がとてもよくきき、人の言葉をたくさん覚えられます。",
+  "ねこ":"ひげで、狭いところを通れるかどうかを感じます。",
+  "ぞう":"陸でいちばん大きな動物で、鼻は手のように使えます。",
+  "きりん":"首が長く、高い木の葉を食べられます。",
+  "ライオン":"群れで暮らす、大きなネコのなかまです。",
+  "とら":"体のしま模様は、1頭ずつ違います。",
+  "くま":"冬に長く眠る種類がいます。",
+  "うさぎ":"耳が長く、小さな音もよく聞こえます。",
+  "さる":"手の指で、物を器用につかめます。",
+  "うま":"立ったまま眠ることもできます。",
+  "うし":"胃が4つあり、草をよく消化します。",
+  "ぶた":"鼻がよくきき、土の中の食べ物も見つけます。",
+  "ひつじ":"ふわふわの毛は、セーターの材料になります。",
+  "やぎ":"急な岩場でも上手に登れます。",
+  "パンダ":"主食は竹で、1日にたくさん食べます。",
+  "コアラ":"ユーカリの葉を食べて、長く眠ります。",
+  "カンガルー":"おなかの袋で赤ちゃんを育てます。",
+  "しか":"オスの角は、毎年生え変わります。",
+  "すずめ":"人の近くで暮らす、小さな鳥です。",
+  "はと":"遠くからでも、巣の場所を覚えて帰れます。",
+  "からす":"道具を使うほど、賢い鳥です。",
+  "ふくろう":"首を大きく回して、後ろも見られます。",
+  "ペンギン":"飛べませんが、海を速く泳げます。",
+  "にわとり":"朝に鳴いて、卵を産みます。",
+  "あひる":"水かきのある足で、上手に泳ぎます。",
+  "はくちょう":"首が長く、水の上を優雅に泳ぎます。",
+  "わし":"目がとてもよく、遠くの獲物も見つけます。",
+  "フラミンゴ":"食べ物の中の色素で、体がピンクになります。",
+  "くじゃく":"オスの尾羽は、大きく広がって美しい模様になります。",
+  "つばめ":"春に日本へ来て、秋に暖かい国へ渡ります。",
+  "りんご":"花が咲いたあと、実が赤く育ちます。",
+  "みかん":"冬に食べることが多い、甘酸っぱい果物です。",
+  "バナナ":"黄色くなると甘くなります。",
+  "いちご":"表面の小さな粒が、本当の種です。",
+  "ぶどう":"たくさんの実が、房になって実ります。",
+  "もも":"表面に細かい毛があり、甘い香りがします。",
+  "すいか":"ほとんどが水分で、夏にぴったりです。",
+  "メロン":"表面の網目模様が特徴です。",
+  "レモン":"酸っぱくて、ビタミンCが豊富です。",
+  "にんじん":"土の中で育つ、オレンジ色の根です。",
+  "トマト":"赤くなると甘みが増します。",
+  "きゅうり":"ほとんどが水分で、シャキシャキします。",
+  "なす":"紫色の皮がつやつやしています。",
+  "とうもろこし":"粒が列になって、たくさん並んでいます。",
+  "かぼちゃ":"皮が固く、長く保存できます。",
+  "じゃがいも":"土の中で育つ茎の部分を食べます。",
+  "たまねぎ":"切ると目がしみる成分が出ます。",
+  "ブロッコリー":"小さなつぼみが集まってできています。",
+  "くるま":"エンジンやモーターでタイヤを回して走ります。",
+  "バス":"たくさんの人を乗せて、決まった道を走ります。",
+  "でんしゃ":"電気の力で、線路の上を走ります。",
+  "しんかんせん":"日本で生まれた、とても速い電車です。",
+  "じてんしゃ":"ペダルをこぐ力で進みます。",
+  "バイク":"エンジンで走る、二輪の乗り物です。",
+  "ひこうき":"翼に空気の力を受けて飛びます。",
+  "ヘリコプター":"回る羽で、まっすぐ上がれます。",
+  "ふね":"水に浮いて、人や荷物を運びます。",
+  "ヨット":"風を帆に受けて進みます。",
+  "しょうぼうしゃ":"火事のとき、水やはしごで助けます。",
+  "パトカー":"警察官が乗り、町を守ります。",
+  "きゅうきゅうしゃ":"病気やけがの人を病院へ運びます。",
+  "トラック":"荷物をたくさん運ぶ車です。",
+  "ロケット":"宇宙へ行くための乗り物です。",
+  "きかんしゃ":"昔は蒸気の力で走っていました。",
+  "ピアノ":"鍵盤を押すと、中の弦が鳴ります。",
+  "ギター":"弦をはじいて音を出します。",
+  "バイオリン":"弓で弦をこすって音を出します。",
+  "たいこ":"皮をたたくと、大きな音がします。",
+  "トランペット":"唇を震わせて音を出します。",
+  "フルート":"横に持って吹く、銀色の楽器です。",
+  "ハーモニカ":"吹いたり吸ったりして音を出します。",
+  "カスタネット":"2枚を合わせて、パチパチ鳴らします。",
+  "すず":"振ると、中の玉が当たって鳴ります。",
+  "タンバリン":"振ったりたたいたりして鳴らします。",
+  "もっきん":"木の板をたたいて音を出します。",
+  "ラッパ":"息を吹き込んで音を出します。",
+  "にほん":"島がたくさん集まった国です。",
+  "アメリカ":"50の州からできている国です。",
+  "イギリス":"島国で、首都はロンドンです。",
+  "フランス":"首都パリにエッフェル塔があります。",
+  "ドイツ":"車や機械作りが盛んな国です。",
+  "イタリア":"長靴のような形をした国です。",
+  "スペイン":"フラメンコで有名な国です。",
+  "カナダ":"とても広く、湖がたくさんあります。",
+  "オーストラリア":"カンガルーが暮らす国です。",
+  "ちゅうごく":"人口がとても多い国です。",
+  "かんこく":"日本の西にある、近い国です。",
+  "インド":"カレーが生まれた国です。",
+  "タイ":"象が大切にされている国です。",
+  "ブラジル":"アマゾンの大きな森があります。",
+  "メキシコ":"サボテンやタコスで有名です。",
+  "エジプト":"ピラミッドがある国です。",
+  "ケニア":"サバンナに野生動物が暮らします。",
+  "トルコ":"アジアとヨーロッパにまたがる国です。",
+  "オランダ":"チューリップと風車で有名です。",
+  "スイス":"アルプスの山々がある国です。",
+  "がっこう":"勉強したり、友達と遊んだりする場所です。",
+  "ようちえん":"小さい子どもが遊んで学ぶ場所です。",
+  "びょういん":"病気やけがを治してもらう場所です。",
+  "こうえん":"木や遊具があり、みんなで遊べます。",
+  "としょかん":"本を借りて読める場所です。",
+  "ゆうびんきょく":"手紙や荷物を送る場所です。",
+  "しょうぼうしょ":"消防車が待っている場所です。",
+  "こうばん":"警察官が町を見守る場所です。",
+  "スーパー":"食べ物や日用品を買うお店です。",
+  "パンや":"焼きたてのパンを売るお店です。",
+  "えき":"電車に乗ったり降りたりする場所です。",
+  "はし":"川や谷の向こうへ渡るための道です。",
+  "じんじゃ":"神様をお祭りする場所です。",
+  "おてら":"仏様をお祭りする場所です。",
+  "こうじょう":"機械で物をたくさん作る場所です。",
+  "はたけ":"野菜や果物を育てる場所です。",
+  "たいよう":"地球に光と熱を届ける星です。",
+  "つき":"地球の周りを回り、形が変わって見えます。",
+  "ほし":"夜空で光って見える、天体です。",
+  "ちきゅう":"私たちが暮らす、水の惑星です。",
+  "かせい":"赤く見える惑星です。",
+  "もくせい":"太陽系でいちばん大きな惑星です。",
+  "どせい":"大きな輪がある惑星です。",
+  "ぎんが":"星がたくさん集まった集まりです。",
+  "うちゅうひこうし":"宇宙で仕事をする人です。",
+  "ぼうえんきょう":"遠くの星を大きく見る道具です。",
+  "りゅうせい":"宇宙の粒が光って、流れ星になります。",
+  "にっしょく":"月が太陽を隠すときに起こります。",
+  "げっしょく":"地球の影に月が入るときに起こります。"
+};
+var DOMAN_KNOWLEDGE_EXTRA = {
+  art:{label:"絵画", cards:[
+    {name:"モナ・リザ", en:"Mona Lisa", glyph:"🖼️", fact:"レオナルド・ダ・ヴィンチが描いた、微笑む女性の絵です。"},
+    {name:"ひまわり", en:"Sunflowers", glyph:"🌻", fact:"ゴッホが描いた、黄色いひまわりの絵です。"},
+    {name:"星月夜", en:"The Starry Night", glyph:"🌌", fact:"ゴッホが描いた、渦巻く夜空の絵です。"},
+    {name:"神奈川沖浪裏", en:"The Great Wave", glyph:"🌊", fact:"葛飾北斎の、大きな波と富士山の版画です。"},
+    {name:"睡蓮", en:"Water Lilies", glyph:"🪷", fact:"モネが描いた、池の睡蓮の絵です。"},
+    {name:"真珠の耳飾りの少女", en:"Girl with a Pearl Earring", glyph:"🖼️", fact:"フェルメールが描いた、振り向く少女の絵です。"},
+    {name:"ゲルニカ", en:"Guernica", glyph:"🖼️", fact:"ピカソが平和を願って描いた大きな絵です。"},
+    {name:"叫び", en:"The Scream", glyph:"😱", fact:"ムンクが描いた、不安な気持ちの絵です。"},
+    {name:"接吻", en:"The Kiss", glyph:"💛", fact:"クリムトが描いた、金色の模様の絵です。"},
+    {name:"落穂拾い", en:"The Gleaners", glyph:"🌾", fact:"ミレーが描いた、畑で働く人々の絵です。"}
+  ]},
+  buildings:{label:"建物・世界遺産", cards:[
+    {name:"東京タワー", en:"Tokyo Tower", glyph:"🗼", fact:"東京にある、赤と白の高い塔です。"},
+    {name:"東京スカイツリー", en:"Tokyo Skytree", glyph:"🗼", fact:"世界でいちばん高い塔のひとつです。"},
+    {name:"エッフェル塔", en:"Eiffel Tower", glyph:"🗼", fact:"パリにある鉄の塔です。"},
+    {name:"自由の女神", en:"Statue of Liberty", glyph:"🗽", fact:"ニューヨークの港に立つ大きな像です。"},
+    {name:"ピラミッド", en:"Pyramids", glyph:"🔺", fact:"古代エジプトの王様のお墓です。"},
+    {name:"万里の長城", en:"Great Wall", glyph:"🧱", fact:"中国にある、とても長い壁です。"},
+    {name:"タージマハル", en:"Taj Mahal", glyph:"🕌", fact:"インドにある、白い大理石の建物です。"},
+    {name:"ビッグベン", en:"Big Ben", glyph:"🕰️", fact:"ロンドンにある時計塔です。"},
+    {name:"シドニーのオペラハウス", en:"Sydney Opera House", glyph:"🎭", fact:"帆のような屋根の音楽ホールです。"},
+    {name:"金閣寺", en:"Kinkaku-ji", glyph:"🏯", fact:"京都にある、金色に輝くお寺です。"},
+    {name:"姫路城", en:"Himeji Castle", glyph:"🏯", fact:"白い壁が美しい、世界遺産のお城です。"},
+    {name:"サグラダ・ファミリア", en:"Sagrada Familia", glyph:"⛪", fact:"スペインで長く作り続けられている教会です。"}
+  ]}
+};
+var DOMAN_KNOWLEDGE = [
+  {id:"animals", label:"動物", set:"r-animals"},
+  {id:"birds", label:"鳥", set:"r-birds"},
+  {id:"sea", label:"魚・海の生き物", set:"r-sea"},
+  {id:"insects", label:"虫", set:"r-insects"},
+  {id:"plants", label:"植物・花", set:"r-plants"},
+  {id:"fruitveg", label:"果物・野菜", set:"r-vegfruit"},
+  {id:"vehicles", label:"乗り物", set:"s-vehicles"},
+  {id:"instruments", label:"楽器", set:"o-instruments"},
+  {id:"countries", label:"国・国旗", set:"s-world"},
+  {id:"town", label:"建物・町", set:"s-town"},
+  {id:"space", label:"星・宇宙", set:"r-space"},
+  {id:"body", label:"体の中", set:"r-body"},
+  {id:"jobs", label:"仕事", set:"s-jobs"},
+  {id:"history", label:"歴史人物", set:"s-history"},
+  {id:"pref", label:"都道府県", set:"s-pref"},
+  {id:"art", label:"絵画", extra:"art"},
+  {id:"buildings", label:"建物・世界遺産", extra:"buildings"}
+];
+function domanKnowledgeCards(cat){
+  if (cat.extra){
+    return DOMAN_KNOWLEDGE_EXTRA[cat.extra].cards.map(function(c){
+      return {name:c.name, en:c.en, glyph:c.glyph, fact:c.fact, set:null, card:null};
+    });
+  }
+  var set = setById(cat.set);
+  if (!set) return [];
+  return set.cards.map(function(card){
+    var name = displayName(card);
+    var fact = DOMAN_FACTS[card.ja] || DOMAN_FACTS[name];
+    if (!fact && card.sub && card.sub !== card.en && !/こ$/.test(card.sub)) fact = card.sub + "。";
+    if (!fact) fact = name + "は「" + cat.label + "」のなかまです。英語では " + card.en + " と言います。";
+    return {name:name, en:card.en, glyph:card.glyph, fact:fact, set:set, card:card};
+  });
+}
+
+/* ---------- ドーマン教材の状態と再生 ---------- */
+var doman = {
+  mode:"today", frames:[], pos:0, playing:false, token:0,
+  showAnswer:false, speed:1000,
+  range:[51,100], eqLevel:"big", eqOps:["+","-","×","÷"],
+  wordStyle:"red", wordKind:"words", wordCat:"family", bookIndex:0,
+  numStyle:"red", knowledgeCat:"animals", showFact:true,
+  todayQuantities:[], todayEquations:[], lastEquations:[], problem:null
+};
+function domanRandInt(min, max){ return min + Math.floor(Math.random() * (max - min + 1)); }
+function domanSampleRange(min, max, count){
+  var pool = [];
+  for (var n = min; n <= max; n++) pool.push(n);
+  return shuffled(pool).slice(0, Math.min(count, pool.length));
+}
+function domanSpeak(text){
+  if (!("speechSynthesis" in window) || !text) return Promise.resolve();
+  return new Promise(function(resolve){
+    try {
+      speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "ja-JP";
+      u.rate = text.length <= 8 ? 1.15 : 1.0;
+      var done = false;
+      function finish(){ if (!done){ done = true; resolve(); } }
+      u.onend = finish; u.onerror = finish;
+      speechSynthesis.speak(u);
+      setTimeout(finish, 4500);
+    } catch(e){ resolve(); }
+  });
+}
+function domanWait(ms, token){
+  return new Promise(function(resolve){
+    var started = Date.now();
+    (function check(){
+      if (token !== doman.token || Date.now() - started >= ms) resolve();
+      else setTimeout(check, Math.min(25, ms - (Date.now() - started)));
+    })();
+  });
+}
+function stopDoman(){
+  doman.playing = false;
+  doman.token++;
+  clearTimeout(doman.timer);
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  var btn = $("domanPlay");
+  if (btn) btn.textContent = "▶ さいせい";
+}
+function domanFrameHTML(frame){
+  if (frame.kind === "dots") return domanDotsCardHTML(frame.n, frame.seed);
+  if (frame.kind === "symbol")
+    return '<div class="doman-card"><span class="doman-symbol">' + esc(frame.symbol) + '</span></div>';
+  if (frame.kind === "number")
+    return '<div class="doman-card"><span class="doman-number' + (frame.style === "black" ? " small-black" : "")
+      + '">' + frame.n + '</span></div>';
+  if (frame.kind === "pair")
+    return '<div class="doman-pair">' + domanDotsCardHTML(frame.n, frame.seed)
+      + '<div class="doman-card"><span class="doman-number' + (frame.style === "black" ? " small-black" : "")
+      + '">' + frame.n + '</span></div></div>';
+  if (frame.kind === "word"){
+    var len = Array.from(frame.text.replace(/ /g, "")).length;
+    var cls = "doman-word" + (frame.style === "black" ? " small-black" : "")
+      + (len >= 7 ? " len7" : len >= 5 ? " len5" : "");
+    return '<div class="doman-card wide"><span class="' + cls + '">' + esc(frame.text) + '</span></div>';
+  }
+  if (frame.kind === "sentence")
+    return '<div class="doman-card wide"><span class="doman-sentence'
+      + (frame.style === "black" ? " small-black" : "") + '">' + esc(frame.text) + '</span></div>';
+  if (frame.kind === "book")
+    return '<div class="doman-card wide"><div><div class="doman-book-art" aria-hidden="true">' + esc(frame.art)
+      + '</div><div class="doman-book-text' + (frame.style === "black" ? " small-black" : "")
+      + '">' + esc(frame.text) + '</div></div></div>';
+  if (frame.kind === "knowledge"){
+    var item = frame.item;
+    var visual = item.set && item.card ? visualHTML(item.set, item.card, 130)
+      : '<div class="visual" style="background:#f3e8d8" role="img" aria-label="' + esc(item.name)
+        + '"><div class="blob"><span class="glyph" style="font-size:110px">' + esc(item.glyph) + '</span></div></div>';
+    return '<div class="doman-knowledge">' + visual
+      + '<div class="k-name">' + esc(item.name) + '</div>'
+      + '<div class="k-en">' + esc(item.en) + '</div>'
+      + (doman.showFact ? '<div class="k-fact">' + esc(item.fact) + '</div>' : '')
+      + '</div>';
+  }
+  return '<div class="doman-card"></div>';
+}
+function domanShowFrame(announce){
+  var frame = doman.frames[doman.pos];
+  if (!frame){
+    $("domanStage").innerHTML = domanDotsCardHTML(0, 1);
+    $("domanCaption").textContent = "";
+    $("domanCount").textContent = "";
+    return;
+  }
+  $("domanStage").innerHTML = domanFrameHTML(frame);
+  var caption = frame.caption || "";
+  if (doman.showAnswer && frame.answerText)
+    caption += '<span class="parent-answer">親用：' + esc(frame.answerText) + '</span>';
+  $("domanCaption").innerHTML = caption;
+  $("domanCount").textContent = (doman.pos + 1) + " / " + doman.frames.length;
+  if (announce && frame.speak) domanSpeak(frame.speak);
+}
+function domanSetFrames(frames, autoplay){
+  stopDoman();
+  doman.frames = frames;
+  doman.pos = 0;
+  domanShowFrame(false);
+  if (autoplay) domanPlayFrames();
+}
+function domanPlayFrames(){
+  if (!doman.frames.length) return;
+  stopDoman();
+  doman.playing = true;
+  var token = ++doman.token;
+  $("domanPlay").textContent = "■ とめる";
+  (function loop(){
+    if (!doman.playing || token !== doman.token) return;
+    var frame = doman.frames[doman.pos];
+    if (!frame){ stopDoman(); return; }
+    domanShowFrame(false);
+    if (frame.speak) domanSpeak(frame.speak);
+    var duration = frame.duration || doman.speed;
+    doman.timer = setTimeout(function(){
+      if (!doman.playing || token !== doman.token) return;
+      if (doman.pos >= doman.frames.length - 1){
+        doman.playing = false;
+        $("domanPlay").textContent = "▶ もういちど";
+        if (frame.onDone) frame.onDone();
+        return;
+      }
+      doman.pos++;
+      loop();
+    }, duration);
+  })();
+}
+function domanQuantityFrames(numbers, caption){
+  return numbers.map(function(n, i){
+    return {kind:"dots", n:n, seed:domanRandInt(1, 999999), speak:domanNumReading(n),
+      duration:doman.speed, caption:caption || "ドッツを さっと みよう",
+      answerText:String(n)};
+  });
+}
+
+/* ---------- 数式の生成 ---------- */
+function domanMakeEquation(op, level){
+  var a, b, ans;
+  if (level === "small"){
+    if (op === "+"){ a = domanRandInt(1, 12); b = domanRandInt(1, Math.min(12, 20 - a)); ans = a + b; }
+    else if (op === "-"){ a = domanRandInt(3, 20); b = domanRandInt(1, a); ans = a - b; }
+    else if (op === "×"){ a = domanRandInt(2, 5); b = domanRandInt(2, 5); ans = a * b; }
+    else { b = domanRandInt(2, 5); ans = domanRandInt(1, 5); a = b * ans; }
+    return {parts:[a, op, b], answer:ans};
+  }
+  if (level === "advanced" && Math.random() < 0.55){
+    /* 2段階の式 */
+    var kind = domanRandInt(0, 2);
+    if (kind === 0){
+      a = domanRandInt(18, 80); b = domanRandInt(6, 45); var c = domanRandInt(3, Math.min(40, a + b));
+      return {parts:[a, "+", b, "-", c], answer:a + b - c};
+    }
+    if (kind === 1){
+      a = domanRandInt(4, 12); b = domanRandInt(3, 9); c = domanRandInt(3, 35);
+      return {parts:[a, "×", b, "+", c], answer:a * b + c};
+    }
+    a = domanRandInt(45, 100); b = domanRandInt(8, 40); c = domanRandInt(3, 30);
+    return {parts:[a, "-", b, "+", c], answer:a - b + c};
+  }
+  if (level === "advanced"){
+    if (op === "+"){ a = domanRandInt(55, 99); b = domanRandInt(20, 80); ans = a + b; }
+    else if (op === "-"){ a = domanRandInt(70, 160); b = domanRandInt(15, a - 5); ans = a - b; }
+    else if (op === "×"){ a = domanRandInt(11, 16); b = domanRandInt(7, 12); ans = a * b; }
+    else { b = domanRandInt(6, 12); ans = domanRandInt(11, 16); a = b * ans; }
+    return {parts:[a, op, b], answer:ans};
+  }
+  /* big: 大きい数、答えは0〜100 */
+  if (op === "+"){ a = domanRandInt(24, 88); b = domanRandInt(6, 100 - a); ans = a + b; }
+  else if (op === "-"){ a = domanRandInt(45, 100); b = domanRandInt(7, a); ans = a - b; }
+  else if (op === "×"){
+    do { a = domanRandInt(6, 12); b = domanRandInt(4, 9); ans = a * b; } while (ans > 100);
+  } else {
+    b = domanRandInt(4, 12); ans = domanRandInt(4, Math.floor(100 / b)); a = b * ans;
+  }
+  return {parts:[a, op, b], answer:ans};
+}
+function domanMakeEquations(count, level, ops){
+  var chosenOps = shuffled(ops && ops.length ? ops : ["+","-","×","÷"]);
+  var equations = [], seen = {};
+  var guard = 0;
+  while (equations.length < count && guard++ < 200){
+    var op = chosenOps[equations.length % chosenOps.length];
+    var eq = domanMakeEquation(op, level);
+    var key = eq.parts.join(" ");
+    if (seen[key]) continue;
+    seen[key] = true;
+    equations.push(eq);
+  }
+  return equations;
+}
+function domanEquationText(eq){
+  return eq.parts.join(" ") + " ＝ " + eq.answer;
+}
+function domanSymbolReading(symbol){
+  return {"+":"たす","-":"ひく","×":"かける","÷":"わる","＝":"は"}[symbol] || symbol;
+}
+function domanEquationFrames(equations, representation, captionPrefix){
+  var frames = [];
+  equations.forEach(function(eq, eqIndex){
+    var sequence = eq.parts.concat(["＝", eq.answer]);
+    sequence.forEach(function(part, partIndex){
+      var isAnswer = partIndex === sequence.length - 1;
+      var caption = (captionPrefix || "数式") + "　" + (eqIndex + 1) + " / " + equations.length + "式";
+      if (typeof part === "number"){
+        if (representation === "dots"){
+          frames.push({kind:"dots", n:part, seed:domanRandInt(1, 999999),
+            speak:domanNumReading(part), duration:isAnswer ? Math.max(doman.speed, 1300) : doman.speed,
+            caption:caption, answerText:domanEquationText(eq)});
+        } else {
+          frames.push({kind:"number", n:part, style:doman.numStyle === "black" ? "black" : "red",
+            speak:domanNumReading(part), duration:isAnswer ? Math.max(doman.speed, 1300) : doman.speed,
+            caption:caption, answerText:domanEquationText(eq)});
+        }
+      } else {
+        frames.push({kind:"symbol", symbol:part, speak:domanSymbolReading(part),
+          duration:650, caption:caption, answerText:domanEquationText(eq)});
+      }
+    });
+  });
+  return frames;
+}
+
+/* ---------- 段階ごとの教材づくり ---------- */
+function domanLoadToday(autoplay, regenerate){
+  if (regenerate || !doman.todayQuantities.length){
+    doman.todayQuantities = domanSampleRange(51, 100, 5);
+    doman.todayEquations = domanMakeEquations(3, doman.eqLevel, doman.eqOps);
+  }
+  doman.lastEquations = doman.todayEquations;
+  var frames = domanQuantityFrames(doman.todayQuantities, "今日のドッツ　大きい量")
+    .concat(domanEquationFrames(doman.todayEquations, "dots", "今日のドッツ　数式"));
+  domanSetFrames(frames, autoplay);
+}
+function domanLoadQuantity(autoplay, how){
+  var numbers;
+  if (how === "seq"){
+    numbers = [];
+    for (var n = doman.range[0]; n <= doman.range[1]; n++) numbers.push(n);
+  } else if (how === "shuffle"){
+    numbers = domanSampleRange(doman.range[0], doman.range[1], doman.range[1] - doman.range[0] + 1);
+  } else {
+    numbers = domanSampleRange(doman.range[0], doman.range[1], 5);
+  }
+  domanSetFrames(domanQuantityFrames(numbers, "量の認識　" + doman.range[0] + "〜" + doman.range[1]), autoplay);
+}
+function domanLoadEqDots(autoplay, regenerate){
+  if (regenerate || !doman.lastEquations.length)
+    doman.lastEquations = domanMakeEquations(3, doman.eqLevel, doman.eqOps);
+  domanSetFrames(domanEquationFrames(doman.lastEquations, "dots", "ドッツで数式"), autoplay);
+}
+function domanLoadEqNum(autoplay, regenerate){
+  if (regenerate || !doman.lastEquations.length)
+    doman.lastEquations = domanMakeEquations(3, doman.eqLevel, doman.eqOps);
+  domanSetFrames(domanEquationFrames(doman.lastEquations, "number", "数字で数式"), autoplay);
+}
+function domanNewProblem(){
+  var eq = domanMakeEquations(1, doman.eqLevel, doman.eqOps)[0];
+  var deltas = shuffled([-12,-9,-7,-5,-3,3,5,7,9,12]);
+  var distractor = null;
+  for (var i = 0; i < deltas.length; i++){
+    var cand = eq.answer + deltas[i];
+    if (cand >= 0 && cand !== eq.answer && (doman.eqLevel === "advanced" || cand <= 100)){
+      distractor = cand; break;
+    }
+  }
+  if (distractor === null) distractor = eq.answer + 4;
+  doman.problem = {eq:eq, choices:shuffled([eq.answer, distractor]), answered:false, message:""};
+  var sequence = eq.parts.concat(["＝"]);
+  var frames = sequence.map(function(part){
+    if (typeof part === "number"){
+      return {kind:"dots", n:part, seed:domanRandInt(1, 999999), speak:domanNumReading(part),
+        duration:doman.speed, caption:"こたえは どっちかな？", answerText:domanEquationText(eq)};
+    }
+    return {kind:"symbol", symbol:part, speak:domanSymbolReading(part), duration:650,
+      caption:"こたえは どっちかな？", answerText:domanEquationText(eq)};
+  });
+  domanSetFrames(frames, false);
+}
+function domanLoadNumbers(autoplay, how){
+  var numbers;
+  if (how === "seq"){
+    numbers = [];
+    for (var n = doman.range[0]; n <= doman.range[1]; n++) numbers.push(n);
+  } else if (how === "shuffle"){
+    numbers = domanSampleRange(doman.range[0], doman.range[1], doman.range[1] - doman.range[0] + 1);
+  } else {
+    numbers = domanSampleRange(doman.range[0], doman.range[1], 5);
+  }
+  var frames = numbers.map(function(n){
+    if (doman.numStyle === "pair"){
+      return {kind:"pair", n:n, seed:domanRandInt(1, 999999), style:"red",
+        speak:domanNumReading(n), duration:doman.speed,
+        caption:"ドッツと数字を結びつけよう", answerText:String(n)};
+    }
+    return {kind:"number", n:n, style:doman.numStyle === "black" ? "black" : "red",
+      speak:domanNumReading(n), duration:doman.speed,
+      caption:"数字の認識", answerText:String(n)};
+  });
+  domanSetFrames(frames, autoplay);
+}
+function domanLoadWords(autoplay){
+  var frames = [];
+  if (doman.wordKind === "combos"){
+    frames = shuffled(DOMAN_COMBOS).slice(0, 5).map(function(text){
+      return {kind:"word", text:text, style:doman.wordStyle, speak:text.replace(/ /g, ""),
+        duration:Math.max(doman.speed, 1300), caption:"2語の組み合わせ", answerText:text};
+    });
+  } else if (doman.wordKind === "sentences"){
+    frames = shuffled(DOMAN_SENTENCES).slice(0, 5).map(function(text){
+      return {kind:"sentence", text:text, style:doman.wordStyle, speak:text,
+        duration:2200, caption:"短い文", answerText:text};
+    });
+  } else if (doman.wordKind === "book"){
+    var book = DOMAN_BOOKS[doman.bookIndex];
+    frames = book.pages.map(function(page){
+      return {kind:"book", art:page.art, text:page.text, style:doman.wordStyle, speak:page.text,
+        duration:2400, caption:"小さな絵本「" + book.title + "」", answerText:page.text};
+    });
+  } else {
+    var words;
+    if (doman.wordCat === "all"){
+      var all = [];
+      DOMAN_WORDS.forEach(function(c){ all = all.concat(c.list); });
+      words = shuffled(all).slice(0, 5);
+    } else {
+      var cat = DOMAN_WORDS.filter(function(c){ return c.id === doman.wordCat; })[0] || DOMAN_WORDS[0];
+      words = shuffled(cat.list).slice(0, 5);
+    }
+    frames = words.map(function(word){
+      return {kind:"word", text:word, style:doman.wordStyle, speak:word,
+        duration:doman.speed, caption:"ことば　5枚1セット", answerText:word};
+    });
+  }
+  domanSetFrames(frames, autoplay);
+}
+function domanLoadKnowledge(autoplay){
+  var cat = DOMAN_KNOWLEDGE.filter(function(c){ return c.id === doman.knowledgeCat; })[0] || DOMAN_KNOWLEDGE[0];
+  var items = shuffled(domanKnowledgeCards(cat)).slice(0, 5);
+  var frames = items.map(function(item){
+    return {kind:"knowledge", item:item, speak:item.name + "。" + (doman.showFact ? item.fact : ""),
+      duration:2600, caption:"知識カード　" + cat.label, answerText:item.name};
+  });
+  domanSetFrames(frames, autoplay);
+}
+
+/* ---------- 記録と参考スケジュール ---------- */
+function domanDateKey(date){
+  return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0")
+    + "-" + String(date.getDate()).padStart(2, "0");
+}
+function domanTodayChecks(){
+  var all = loadJSON("asobiCards.domanChecks", {});
+  return all[domanDateKey(new Date())] || {dots:0, words:0, knowledge:0};
+}
+function domanSetCheck(kind, value){
+  var all = loadJSON("asobiCards.domanChecks", {});
+  var key = domanDateKey(new Date());
+  if (!all[key]) all[key] = {dots:0, words:0, knowledge:0};
+  all[key][kind] = all[key][kind] === value ? value - 1 : value;
+  saveJSON("asobiCards.domanChecks", all);
+}
+function domanScheduleDay(){
+  var start = loadJSON("asobiCards.domanStart", "");
+  if (!start) return 1;
+  var startDate = new Date(start + "T00:00:00");
+  var today = new Date(); today.setHours(0,0,0,0);
+  var diff = Math.floor((today - startDate) / 86400000) + 1;
+  return Math.max(1, diff);
+}
+function domanScheduleSets(day){
+  function range(a, b){ var out = []; for (var n = a; n <= b; n++) out.push(n); return out; }
+  if (day <= 1) return [range(1, 5)];
+  if (day <= 5) return [range(1, 5), range(6, 10)];
+  if (day >= 51) return [range(91, 95), range(96, 100)];
+  var low = 2 * day - 9;
+  return [range(low, low + 4), range(low + 5, low + 9)];
+}
+function domanScheduleHigh(day){
+  if (day <= 1) return 5;
+  if (day <= 5) return 10;
+  return Math.min(100, 2 * day);
+}
+
+/* ---------- ドーマンページの表示 ---------- */
+var DOMAN_MODES = {
+  today:{label:"今日のドッツ", sub:"大きい量5枚＋数式3式"},
+  quantity:{label:"量の認識", sub:"51〜100中心・0〜100"},
+  eqDots:{label:"ドッツで数式", sub:"＋ − × ÷"},
+  problem:{label:"問題解決", sub:"答えを2枚から選ぶ"},
+  numbers:{label:"数字の認識", sub:"0〜100"},
+  eqNum:{label:"数字で数式", sub:"＋ − × ÷"},
+  words:{label:"ことば・読み", sub:"全体語・文・絵本"},
+  knowledge:{label:"知識カード", sub:"百科事典ビット"},
+  guide:{label:"ガイド・記録", sub:"進め方と今日の回数"}
+};
+function domanModeOrder(){
+  return ageMode === "elementary"
+    ? ["today","eqDots","problem","numbers","eqNum","quantity","words","knowledge","guide"]
+    : ["today","quantity","eqDots","problem","numbers","eqNum","words","knowledge","guide"];
+}
+function renderDomanNav(){
+  $("domanNav").innerHTML = domanModeOrder().map(function(key){
+    var mode = DOMAN_MODES[key];
+    return '<button type="button" data-doman-mode="' + key + '" aria-pressed="'
+      + (doman.mode === key ? "true" : "false") + '">' + esc(mode.label)
+      + '<small>' + esc(mode.sub) + '</small></button>';
+  }).join("");
+  $("domanNav").querySelectorAll("[data-doman-mode]").forEach(function(b){
+    b.addEventListener("click", function(){ domanSwitchMode(b.dataset.domanMode); });
+  });
+}
+function domanSegHTML(action, options, current){
+  return '<div class="doman-seg" role="group">' + options.map(function(opt){
+    return '<button type="button" data-action="' + action + '" data-value="' + esc(opt[0])
+      + '" aria-pressed="' + (String(current) === String(opt[0]) ? "true" : "false") + '">'
+      + esc(opt[1]) + '</button>';
+  }).join("") + '</div>';
+}
+function domanAnswerToggleHTML(){
+  return '<div class="row"><button type="button" class="chip" data-action="answer-toggle" aria-pressed="'
+    + (doman.showAnswer ? "true" : "false") + '">親用に答えを表示：'
+    + (doman.showAnswer ? "あり" : "なし") + '</button>'
+    + '<span style="color:var(--sub);font-weight:700;">初期は非表示。子どもに見せる面はドッツだけです。</span></div>';
+}
+function domanSpeedHTML(){
+  return '<div class="row"><span style="font-weight:800;color:var(--sub);">1枚の速さ</span>'
+    + domanSegHTML("speed", [["700","0.7秒"],["1000","1秒"],["1500","1.5秒"]], doman.speed) + '</div>';
+}
+function domanLevelHTML(){
+  return '<div class="row"><span style="font-weight:800;color:var(--sub);">段階</span>'
+    + domanSegHTML("level", [["small","小さい数"],["big","大きい数"],["advanced","発展（2段階・100超え）"]], doman.eqLevel)
+    + '</div>';
+}
+function domanOpsHTML(){
+  return '<div class="row"><span style="font-weight:800;color:var(--sub);">記号</span>'
+    + ["+","-","×","÷"].map(function(op){
+        var label = {"+":"＋ たし算","-":"− ひき算","×":"× かけ算","÷":"÷ わり算"}[op];
+        return '<button type="button" class="chip" data-action="op" data-value="' + op
+          + '" aria-pressed="' + (doman.eqOps.indexOf(op) !== -1 ? "true" : "false") + '">'
+          + label + '</button>';
+      }).join("") + '</div>';
+}
+function domanRangeHTML(options){
+  return '<div class="row">' + options.map(function(opt){
+    var on = doman.range[0] === opt[0] && doman.range[1] === opt[1];
+    return '<button type="button" class="chip" data-action="range" data-value="' + opt[0] + "-" + opt[1]
+      + '" aria-pressed="' + (on ? "true" : "false") + '">' + opt[0] + "〜" + opt[1] + '</button>';
+  }).join("") + '</div>';
+}
+function domanPanelHTML(){
+  var checks = domanTodayChecks();
+  if (doman.mode === "today"){
+    return '<div class="doman-panel"><h3>今日のドッツ</h3>'
+      + '<p>100までの量が分かっている今の力に合わせて、<b>大きい量（51〜100）5枚</b>と、'
+      + '<b>ドッツの数式3式</b>を続けて見せます。1枚約1秒、短く楽しく。</p>'
+      + '<div class="row"><button type="button" class="doman-start" data-action="start">▶ 今日のドッツを再生</button>'
+      + '<button type="button" class="small-btn" data-action="regenerate-today">別の組み合わせ</button></div>'
+      + domanLevelHTML() + domanOpsHTML() + domanAnswerToggleHTML()
+      + '<p>今日の記録：ドッツ ' + checks.dots + '回 ・ ことば ' + checks.words
+      + '回 ・ 知識 ' + checks.knowledge + '回（ガイド・記録でチェックできます）</p></div>';
+  }
+  if (doman.mode === "quantity"){
+    return '<div class="doman-panel"><h3>量の認識 0〜100</h3>'
+      + '<p>白い正方形カードに赤いドッツだけ。0は白いカードです。'
+      + '中心は大きい量51〜100のランダム再生、復習として0〜100も選べます。5枚1セットが基本です。</p>'
+      + domanRangeHTML([[51,100],[0,100],[71,100],[21,50],[11,20],[0,10]])
+      + '<div class="row"><button type="button" class="doman-start" data-action="quantity-five">▶ 5枚ランダム再生</button>'
+      + '<button type="button" class="small-btn" data-action="quantity-shuffle">範囲を全部シャッフル</button>'
+      + '<button type="button" class="small-btn" data-action="quantity-seq">順番に全部</button></div>'
+      + domanSpeedHTML() + domanAnswerToggleHTML() + '</div>';
+  }
+  if (doman.mode === "eqDots"){
+    return '<div class="doman-panel"><h3>ドッツで数式</h3>'
+      + '<p>ドッツカード → 記号 → ドッツカード → イコール → 答えのドッツカード、の順に大きく見せて読み上げます。'
+      + '1回3式、毎回違う式です。発展では2段階の式や、答えが100を超える式も出ます。</p>'
+      + domanLevelHTML() + domanOpsHTML()
+      + '<div class="row"><button type="button" class="doman-start" data-action="start">▶ 3式を再生</button>'
+      + '<button type="button" class="small-btn" data-action="eq-regenerate">新しい3式</button>'
+      + '<button type="button" class="small-btn" data-action="eq-to-number">同じ式を数字で見る</button></div>'
+      + domanSpeedHTML() + domanAnswerToggleHTML() + '</div>';
+  }
+  if (doman.mode === "problem"){
+    var problem = doman.problem;
+    var choices = problem ? '<div class="doman-choices">' + problem.choices.map(function(n){
+        var right = problem.answered && n === problem.eq.answer;
+        return '<button type="button" class="doman-choice' + (right ? " right" : "")
+          + '" data-action="problem-choice" data-value="' + n
+          + '" aria-label="答えのドッツカードを選ぶ">' + domanDotsCardHTML(n, 5000 + n * 37 + problem.eq.answer)
+          + (doman.showAnswer ? '<span class="choice-label">親用：' + n + '</span>' : '')
+          + '</button>';
+      }).join("") + '</div>' : "";
+    return '<div class="doman-panel"><h3>問題解決</h3>'
+      + '<p>テストではありません。式を見たあと、答えのドッツカードを2枚から選ぶ機会を作ります。'
+      + '選んだら、正解を明るく見せます。点数も失敗表示もありません。</p>'
+      + domanLevelHTML() + domanOpsHTML()
+      + '<div class="row"><button type="button" class="doman-start" data-action="start">▶ 式を再生</button>'
+      + '<button type="button" class="small-btn" data-action="problem-new">新しい式</button></div>'
+      + (problem && problem.message ? '<p style="font-size:20px;color:var(--ink);">' + esc(problem.message) + '</p>' : '')
+      + choices + domanAnswerToggleHTML() + '</div>';
+  }
+  if (doman.mode === "numbers"){
+    return '<div class="doman-panel"><h3>数字の認識 0〜100</h3>'
+      + '<p>白地に大きな赤い数字から、慣れたら黒い小さい数字へ。'
+      + 'ドッツと数字を並べて結びつけるカードもあります。</p>'
+      + '<div class="row"><span style="font-weight:800;color:var(--sub);">表示</span>'
+      + domanSegHTML("num-style", [["red","大きな赤い数字"],["black","小さい黒い数字"],["pair","ドッツ＋数字"]], doman.numStyle)
+      + '</div>'
+      + domanRangeHTML([[0,100],[51,100],[0,20],[21,50]])
+      + '<div class="row"><button type="button" class="doman-start" data-action="number-five">▶ 5枚ランダム再生</button>'
+      + '<button type="button" class="small-btn" data-action="number-shuffle">範囲を全部シャッフル</button>'
+      + '<button type="button" class="small-btn" data-action="number-seq">順番に全部</button></div>'
+      + domanSpeedHTML() + '</div>';
+  }
+  if (doman.mode === "eqNum"){
+    return '<div class="doman-panel"><h3>数字で数式</h3>'
+      + '<p>数字カードで、たし算・ひき算・かけ算・わり算を見せます。'
+      + 'ドッツ版と同じ式を行き来できます。</p>'
+      + domanLevelHTML() + domanOpsHTML()
+      + '<div class="row"><button type="button" class="doman-start" data-action="start">▶ 3式を再生</button>'
+      + '<button type="button" class="small-btn" data-action="eq-regenerate">新しい3式</button>'
+      + '<button type="button" class="small-btn" data-action="eq-to-dots">同じ式をドッツで見る</button></div>'
+      + domanSpeedHTML() + domanAnswerToggleHTML() + '</div>';
+  }
+  if (doman.mode === "words"){
+    var catButtons = '<div class="doman-cat-grid">'
+      + '<button type="button" class="doman-cat" data-action="word-cat" data-value="all" aria-pressed="'
+      + (doman.wordCat === "all" ? "true" : "false") + '">全部から<small>' + DOMAN_WORD_TOTAL + '語</small></button>'
+      + DOMAN_WORDS.map(function(cat){
+          return '<button type="button" class="doman-cat" data-action="word-cat" data-value="' + cat.id
+            + '" aria-pressed="' + (doman.wordCat === cat.id ? "true" : "false") + '">'
+            + esc(cat.label) + '<small>' + cat.list.length + '語</small></button>';
+        }).join("") + '</div>';
+    var bookButtons = '<div class="row">' + DOMAN_BOOKS.map(function(book, i){
+      return '<button type="button" class="chip" data-action="book" data-value="' + i
+        + '" aria-pressed="' + (doman.bookIndex === i ? "true" : "false") + '">'
+        + esc(book.title) + '</button>';
+    }).join("") + '</div>';
+    return '<div class="doman-panel"><h3>ことば・読み（全体語）</h3>'
+      + '<p>白地に大きな赤い文字の単語カードを、5枚1セットで速く見せて読み上げます。'
+      + '全' + DOMAN_WORD_TOTAL + '語。慣れたら小さい黒い文字へ。2語・短い文・小さな絵本へ進めます。</p>'
+      + '<div class="row"><span style="font-weight:800;color:var(--sub);">段階</span>'
+      + domanSegHTML("word-kind", [["words","単語"],["combos","2語の組み合わせ"],["sentences","短い文"],["book","小さな絵本"]], doman.wordKind)
+      + '</div>'
+      + '<div class="row"><span style="font-weight:800;color:var(--sub);">文字</span>'
+      + domanSegHTML("word-style", [["red","大きな赤い文字"],["black","小さい黒い文字"]], doman.wordStyle)
+      + '</div>'
+      + (doman.wordKind === "words" ? catButtons : "")
+      + (doman.wordKind === "book" ? bookButtons : "")
+      + '<div class="row"><button type="button" class="doman-start" data-action="words-start">▶ 再生</button>'
+      + '<button type="button" class="small-btn" data-action="words-new">新しい5枚</button></div>'
+      + domanSpeedHTML() + '</div>';
+  }
+  if (doman.mode === "knowledge"){
+    var total = DOMAN_KNOWLEDGE.reduce(function(n, cat){ return n + domanKnowledgeCards(cat).length; }, 0);
+    return '<div class="doman-panel"><h3>知識カード（百科事典ビット）</h3>'
+      + '<p>カテゴリごとに正確な名前で見せ、下に短い事実を1つ付けます。全' + total + '枚、5枚1セットです。</p>'
+      + '<div class="doman-cat-grid">' + DOMAN_KNOWLEDGE.map(function(cat){
+          return '<button type="button" class="doman-cat" data-action="knowledge-cat" data-value="' + cat.id
+            + '" aria-pressed="' + (doman.knowledgeCat === cat.id ? "true" : "false") + '">'
+            + esc(cat.label) + '<small>' + domanKnowledgeCards(cat).length + '枚</small></button>';
+        }).join("") + '</div>'
+      + '<div class="row"><button type="button" class="doman-start" data-action="knowledge-start">▶ 5枚を再生</button>'
+      + '<button type="button" class="small-btn" data-action="knowledge-new">新しい5枚</button>'
+      + '<button type="button" class="chip" data-action="fact-toggle" aria-pressed="'
+      + (doman.showFact ? "true" : "false") + '">事実：' + (doman.showFact ? "表示" : "非表示") + '</button></div>'
+      + '</div>';
+  }
+  /* guide */
+  var day = domanScheduleDay();
+  var sets = domanScheduleSets(day);
+  var startValue = loadJSON("asobiCards.domanStart", "") || domanDateKey(new Date());
+  var checkRow = function(kind, label){
+    return '<div class="doman-check-row"><span class="ck-name">' + label + '</span>'
+      + '<span class="doman-check-btns">' + [1,2,3].map(function(n){
+          return '<button type="button" data-action="check" data-kind="' + kind + '" data-value="' + n
+            + '" aria-pressed="' + (checks[kind] >= n ? "true" : "false") + '" aria-label="'
+            + label + n + '回目">' + n + '</button>';
+        }).join("") + '</span></div>';
+  };
+  return '<div class="doman-panel"><h3>1日の進め方ガイド</h3>'
+    + '<ul class="doman-guide-list">'
+    + '<li><b>短く・楽しく。</b>1回は数十秒で終わらせ、子どもがもっと見たいところで止めます。</li>'
+    + '<li><b>1日数回。</b>ドッツ・ことば・知識を、それぞれ1日3回までが目安です。</li>'
+    + '<li><b>テストしない。</b>答えを聞き出さず、見せて読み上げるだけ。問題解決も選ぶ機会を作るだけです。</li>'
+    + '<li><b>古いカードを引退させて、新しいカードを入れます。</b>慣れたものは卒業させ、少し新しいものを混ぜます。</li>'
+    + '<li>100までの量が分かっている今は、<b>大きい量51〜100・ドッツの数式・問題解決・数字の段階</b>が中心です。</li>'
+    + '</ul>'
+    + '<h3 style="margin-top:18px;">今日やった回数</h3>'
+    + checkRow("dots", "ドッツ") + checkRow("words", "ことば") + checkRow("knowledge", "知識")
+    + '<h3 style="margin-top:22px;">参考：1日目からの進め方</h3>'
+    + '<p>初心者向けの参考スケジュールです。1日目は1〜5、2日目に6〜10を追加し、各セットを1日3回。'
+    + '6日目以降は古い2枚を引退させて新しい2枚を追加し、100まで進みます。</p>'
+    + '<div class="doman-field"><label for="domanStartDate">開始日</label>'
+    + '<input type="date" id="domanStartDate" aria-label="開始日" value="' + esc(startValue) + '">'
+    + '<label for="domanDayInput">何日目</label>'
+    + '<input type="number" id="domanDayInput" aria-label="何日目" min="1" max="999" value="' + day + '"></div>'
+    + '<p><b>' + day + '日目</b>の参考2セット：'
+    + sets.map(function(set){ return set[0] + "〜" + set[set.length - 1]; }).join(" と ")
+    + (day >= 51 ? "（100まで到達。復習用です）" : "") + '</p>'
+    + '<div class="doman-progress" aria-hidden="true"><i style="width:' + domanScheduleHigh(day) + '%"></i></div>'
+    + '<p>100までの進み具合：' + domanScheduleHigh(day) + ' / 100</p>'
+    + '<div class="row"><button type="button" class="small-btn" data-action="schedule-play">参考セットを再生</button></div>'
+    + '</div>';
+}
+function renderDomanPanel(){
+  var panel = $("domanPanel");
+  panel.innerHTML = domanPanelHTML();
+  panel.onclick = function(e){
+    var btn = e.target.closest("[data-action]");
+    if (!btn) return;
+    domanPanelAction(btn.dataset.action, btn.dataset.value, btn.dataset.kind);
+  };
+  var dateInput = $("domanStartDate"), dayInput = $("domanDayInput");
+  if (dateInput) dateInput.onchange = function(){
+    if (dateInput.value) saveJSON("asobiCards.domanStart", dateInput.value);
+    renderDomanPanel();
+  };
+  if (dayInput) dayInput.onchange = function(){
+    var day = Math.max(1, parseInt(dayInput.value, 10) || 1);
+    var start = new Date();
+    start.setDate(start.getDate() - (day - 1));
+    saveJSON("asobiCards.domanStart", domanDateKey(start));
+    renderDomanPanel();
+  };
+}
+function domanReloadCurrent(autoplay){
+  if (doman.mode === "today") domanLoadToday(autoplay, false);
+  else if (doman.mode === "quantity") domanLoadQuantity(autoplay, "five");
+  else if (doman.mode === "eqDots") domanLoadEqDots(autoplay, false);
+  else if (doman.mode === "problem"){ if (!doman.problem) domanNewProblem(); }
+  else if (doman.mode === "numbers") domanLoadNumbers(autoplay, "five");
+  else if (doman.mode === "eqNum") domanLoadEqNum(autoplay, false);
+  else if (doman.mode === "words") domanLoadWords(autoplay);
+  else if (doman.mode === "knowledge") domanLoadKnowledge(autoplay);
+}
+function domanSwitchMode(mode){
+  stopDoman();
+  doman.mode = mode;
+  if (mode === "quantity" && doman.range[0] === 0 && doman.range[1] === 100){
+    /* 数量は大きい量を中心に */
+    doman.range = [51, 100];
+  }
+  if (mode === "numbers") doman.range = [0, 100];
+  if (mode === "quantity") doman.range = [51, 100];
+  renderDomanNav();
+  $("domanStageWrap").classList.toggle("hidden", mode === "guide");
+  if (mode === "today") domanLoadToday(false, false);
+  else if (mode === "quantity") domanLoadQuantity(false, "five");
+  else if (mode === "eqDots") domanLoadEqDots(false, true);
+  else if (mode === "problem") domanNewProblem();
+  else if (mode === "numbers") domanLoadNumbers(false, "five");
+  else if (mode === "eqNum") domanLoadEqNum(false, true);
+  else if (mode === "words") domanLoadWords(false);
+  else if (mode === "knowledge") domanLoadKnowledge(false);
+  renderDomanPanel();
+  window.scrollTo({top:0});
+}
+function domanPanelAction(action, value, kind){
+  if (action === "start"){ doman.pos = 0; domanPlayFrames(); }
+  else if (action === "regenerate-today"){ domanLoadToday(true, true); }
+  else if (action === "quantity-five") domanLoadQuantity(true, "five");
+  else if (action === "quantity-shuffle") domanLoadQuantity(true, "shuffle");
+  else if (action === "quantity-seq") domanLoadQuantity(true, "seq");
+  else if (action === "number-five") domanLoadNumbers(true, "five");
+  else if (action === "number-shuffle") domanLoadNumbers(true, "shuffle");
+  else if (action === "number-seq") domanLoadNumbers(true, "seq");
+  else if (action === "range"){
+    var parts = value.split("-");
+    doman.range = [parseInt(parts[0], 10), parseInt(parts[1], 10)];
+    if (doman.mode === "numbers") domanLoadNumbers(false, "five");
+    else domanLoadQuantity(false, "five");
+    renderDomanPanel();
+  }
+  else if (action === "answer-toggle"){
+    doman.showAnswer = !doman.showAnswer;
+    domanShowFrame(false);
+    renderDomanPanel();
+  }
+  else if (action === "speed"){
+    doman.speed = parseInt(value, 10);
+    doman.frames.forEach(function(frame){
+      if (frame.kind === "dots" || frame.kind === "word" || frame.kind === "number" || frame.kind === "pair")
+        frame.duration = doman.speed;
+    });
+    renderDomanPanel();
+  }
+  else if (action === "level"){
+    doman.eqLevel = value;
+    if (doman.mode === "today"){ doman.todayEquations = domanMakeEquations(3, doman.eqLevel, doman.eqOps); domanLoadToday(false, false); }
+    else if (doman.mode === "eqDots") domanLoadEqDots(false, true);
+    else if (doman.mode === "eqNum") domanLoadEqNum(false, true);
+    else if (doman.mode === "problem") domanNewProblem();
+    renderDomanPanel();
+  }
+  else if (action === "op"){
+    if (doman.eqOps.indexOf(value) !== -1){
+      if (doman.eqOps.length > 1) doman.eqOps = doman.eqOps.filter(function(op){ return op !== value; });
+    } else doman.eqOps.push(value);
+    if (doman.mode === "today"){ doman.todayEquations = domanMakeEquations(3, doman.eqLevel, doman.eqOps); domanLoadToday(false, false); }
+    else if (doman.mode === "eqDots") domanLoadEqDots(false, true);
+    else if (doman.mode === "eqNum") domanLoadEqNum(false, true);
+    else if (doman.mode === "problem") domanNewProblem();
+    renderDomanPanel();
+  }
+  else if (action === "eq-regenerate"){
+    if (doman.mode === "eqNum") domanLoadEqNum(true, true);
+    else domanLoadEqDots(true, true);
+  }
+  else if (action === "eq-to-number"){ doman.mode = "eqNum"; renderDomanNav(); domanLoadEqNum(true, false); renderDomanPanel(); }
+  else if (action === "eq-to-dots"){ doman.mode = "eqDots"; renderDomanNav(); domanLoadEqDots(true, false); renderDomanPanel(); }
+  else if (action === "problem-new"){ domanNewProblem(); renderDomanPanel(); }
+  else if (action === "problem-choice"){
+    var problem = doman.problem;
+    if (!problem || problem.answered) return;
+    var picked = parseInt(value, 10);
+    problem.answered = true;
+    problem.message = picked === problem.eq.answer
+      ? "そう！ " + domanNumReading(problem.eq.answer) + "だよ。"
+      : "こっちが " + domanNumReading(problem.eq.answer) + "だよ。";
+    domanSetFrames([{
+      kind:"dots", n:problem.eq.answer, seed:domanRandInt(1, 999999),
+      speak:problem.message, duration:1600,
+      caption:"問題解決", answerText:domanEquationText(problem.eq)
+    }], false);
+    domanShowFrame(true);
+    renderDomanPanel();
+  }
+  else if (action === "num-style"){
+    doman.numStyle = value;
+    var currentNumbers = doman.frames.map(function(f){ return f.n; }).filter(function(n){ return typeof n === "number"; });
+    if (currentNumbers.length){
+      var keepPos = doman.pos;
+      domanSetFrames(currentNumbers.map(function(n){
+        if (doman.numStyle === "pair"){
+          return {kind:"pair", n:n, seed:domanRandInt(1, 999999), style:"red",
+            speak:domanNumReading(n), duration:doman.speed,
+            caption:"ドッツと数字を結びつけよう", answerText:String(n)};
+        }
+        return {kind:"number", n:n, style:doman.numStyle === "black" ? "black" : "red",
+          speak:domanNumReading(n), duration:doman.speed, caption:"数字の認識", answerText:String(n)};
+      }), false);
+      doman.pos = Math.min(keepPos, doman.frames.length - 1);
+      domanShowFrame(false);
+    } else domanLoadNumbers(false, "five");
+    renderDomanPanel();
+  }
+  else if (action === "word-kind"){ doman.wordKind = value; domanLoadWords(false); renderDomanPanel(); }
+  else if (action === "word-style"){
+    doman.wordStyle = value;
+    doman.frames.forEach(function(frame){ frame.style = value; });
+    domanShowFrame(false);
+    renderDomanPanel();
+  }
+  else if (action === "word-cat"){ doman.wordCat = value; domanLoadWords(false); renderDomanPanel(); }
+  else if (action === "book"){ doman.bookIndex = parseInt(value, 10); domanLoadWords(false); renderDomanPanel(); }
+  else if (action === "words-start"){ doman.pos = 0; domanPlayFrames(); }
+  else if (action === "words-new"){ domanLoadWords(true); }
+  else if (action === "knowledge-cat"){ doman.knowledgeCat = value; domanLoadKnowledge(false); renderDomanPanel(); }
+  else if (action === "knowledge-start"){ doman.pos = 0; domanPlayFrames(); }
+  else if (action === "knowledge-new"){ domanLoadKnowledge(true); }
+  else if (action === "fact-toggle"){
+    doman.showFact = !doman.showFact;
+    doman.frames.forEach(function(frame){
+      if (frame.kind === "knowledge")
+        frame.speak = frame.item.name + "。" + (doman.showFact ? frame.item.fact : "");
+    });
+    domanShowFrame(false);
+    renderDomanPanel();
+  }
+  else if (action === "check"){
+    domanSetCheck(kind, parseInt(value, 10));
+    renderDomanPanel();
+    updateDomanEntrance();
+  }
+  else if (action === "schedule-play"){
+    var sets = domanScheduleSets(domanScheduleDay());
+    var frames = [];
+    sets.forEach(function(set, i){
+      frames = frames.concat(domanQuantityFrames(shuffled(set), "参考セット " + (i + 1)));
+    });
+    doman.mode = "quantity";
+    doman.range = [sets[0][0], sets[sets.length - 1][sets[sets.length - 1].length - 1]];
+    renderDomanNav();
+    $("domanStageWrap").classList.remove("hidden");
+    domanSetFrames(frames, true);
+    renderDomanPanel();
+    window.scrollTo({top:0});
+  }
+}
+function updateDomanEntrance(){
+  var preview = $("domanPreview");
+  if (preview && !preview.children.length){
+    var layout = domanDotPositions(37, 20261225);
+    preview.innerHTML = layout.points.map(function(p){
+      return '<i style="left:' + p[0].toFixed(1) + '%;top:' + p[1].toFixed(1)
+        + '%;width:' + layout.diam.toFixed(1) + '%;height:' + layout.diam.toFixed(1) + '%"></i>';
+    }).join("");
+  }
+  var label = $("domanEntranceToday");
+  if (label){
+    var checks = domanTodayChecks();
+    label.textContent = "今日のドッツ：大きい量5枚＋数式3式"
+      + (checks.dots ? "（今日 " + checks.dots + "回やったよ）" : "");
+  }
+}
+function openDoman(){
+  clearQueue(); stopStorySpeech(); stopPlay(); clearTimeout(gameTimer); stopSpeech();
+  renderDomanNav();
+  $("domanStageWrap").classList.toggle("hidden", doman.mode === "guide");
+  domanReloadCurrent(false);
+  renderDomanPanel();
+  showView("doman");
+}
+$("domanEntrance").addEventListener("click", openDoman);
+$("domanPlay").addEventListener("click", function(){
+  if (doman.playing) stopDoman();
+  else {
+    if (doman.pos >= doman.frames.length - 1) doman.pos = 0;
+    domanPlayFrames();
+  }
+});
+$("domanPrev").addEventListener("click", function(){
+  stopDoman();
+  if (doman.frames.length){
+    doman.pos = (doman.pos - 1 + doman.frames.length) % doman.frames.length;
+    domanShowFrame(true);
+  }
+});
+$("domanNext").addEventListener("click", function(){
+  stopDoman();
+  if (doman.frames.length){
+    doman.pos = (doman.pos + 1) % doman.frames.length;
+    domanShowFrame(true);
+  }
+});
+$("domanSpeak").addEventListener("click", function(){
+  var frame = doman.frames[doman.pos];
+  if (frame && frame.speak) domanSpeak(frame.speak);
+});
+$("domanStage").addEventListener("click", function(){
+  if (!doman.playing && doman.frames.length){
+    doman.pos = (doman.pos + 1) % doman.frames.length;
+    domanShowFrame(true);
+  }
+});
+updateDomanEntrance();
 
 /* 初期表示 */
 updateAgeLabels();
