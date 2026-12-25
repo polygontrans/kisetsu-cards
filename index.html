@@ -559,6 +559,36 @@
   .doman-seg{display:flex; gap:4px; background:var(--bg); border-radius:12px; padding:3px; flex-wrap:wrap;}
   .doman-seg button{min-height:42px; padding:6px 13px; border-radius:9px; font-weight:800; font-size:15px; color:var(--sub);}
   .doman-seg button[aria-pressed="true"]{background:var(--panel); color:var(--ink); box-shadow:0 2px 8px rgba(0,0,0,.12);}
+
+  /* ===== ドッツゲーム（どっちがおおきい／おめめでカシャン） ===== */
+  .doman-game-q{text-align:center; font-size:clamp(30px,8.5vw,46px); font-weight:800; line-height:1.3;
+    margin:2px 0 14px; color:var(--ink);}
+  .doman-game-q .q-big{color:#b91c1c;}
+  .doman-game-grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px; width:min(100%,560px); margin:0 auto;}
+  .doman-game-grid4{display:grid; grid-template-columns:1fr 1fr; gap:12px; width:min(100%,560px); margin:0 auto;}
+  .doman-game-show{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; width:min(100%,560px); margin:0 auto;}
+  .doman-game-show .show-cell{flex:0 1 calc(50% - 6px); min-width:0;}
+  .doman-game-show.count1 .show-cell{flex-basis:min(78%,340px);}
+  .doman-game-choice{padding:0; background:none; border-radius:24px; width:100%; position:relative;
+    -webkit-tap-highlight-color:transparent;}
+  .doman-game-choice .doman-card{width:100%; transition:box-shadow .25s ease, opacity .25s ease, transform .25s ease;}
+  .doman-game-choice:active .doman-card{transform:scale(.98);}
+  .doman-game-choice.right .doman-card{border-color:#2e9e62;
+    box-shadow:0 0 0 5px rgba(46,158,98,.55), 0 0 34px rgba(46,158,98,.45), var(--shadow);
+    transform:scale(1.02);}
+  .doman-game-choice.dim .doman-card{opacity:.45;}
+  .doman-game-choice .found-badge{position:absolute; top:8px; right:8px; z-index:2; width:40px; height:40px;
+    border-radius:50%; background:#2e9e62; color:#fff; display:grid; place-items:center;
+    font-size:24px; font-weight:800; box-shadow:0 3px 8px rgba(0,0,0,.25);}
+  .doman-game-choice .choice-label{display:block; margin-top:7px; font-weight:800; color:var(--sub); text-align:center;}
+  .doman-game-feedback{text-align:center; font-size:clamp(22px,6vw,30px); font-weight:800; line-height:1.45;
+    margin:16px 4px 0; min-height:1.45em; color:var(--ink);}
+  .doman-game-actions{display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin-top:14px;}
+  .doman-game-actions .doman-start{min-height:52px; font-size:17px; padding:8px 22px;}
+  @media (prefers-reduced-motion: reduce){
+    .doman-game-choice .doman-card{transition:none;}
+    .doman-game-choice.right .doman-card{transform:none;}
+  }
 </style>
 </head>
 <body>
@@ -657,11 +687,11 @@
       </button>
     </div>
 
-    <button type="button" class="doman-entrance" id="domanEntrance" aria-label="ドーマン式ドッツを開く。大きい量51から100、ドッツでたしざん・ひきざん、ドッツで数式、問題解決、数字、ことば、知識カード">
+    <button type="button" class="doman-entrance" id="domanEntrance" aria-label="ドーマン式ドッツを開く。大きい量51から100、ドッツでたしざん・ひきざん、どっちがおおきい、おめめでカシャン、ドッツで数式、問題解決、数字、ことば、知識カード">
       <span class="de-preview" id="domanPreview" aria-hidden="true"></span>
       <span class="de-body">
         <span class="de-ttl">ドーマン式ドッツ</span>
-        <span class="de-sub">大きい量 51〜100 ・ ドッツで たしざん・ひきざん<br>ドッツで数式 ・ 問題解決 ・ 数字 ・ ことば ・ 知識カード</span>
+        <span class="de-sub">大きい量 51〜100 ・ ドッツで たしざん・ひきざん<br>どっちが おおきい？ ・ おめめでカシャン ・ 数式 ・ ことば</span>
         <span class="de-today" id="domanEntranceToday">今日のドッツ：大きい量5枚＋数式3式</span>
       </span>
       <span class="de-arrow" aria-hidden="true">▶</span>
@@ -862,13 +892,13 @@
     <div class="doman-stage-wrap" id="domanStageWrap">
       <div class="doman-stage" id="domanStage" aria-live="off"></div>
       <p class="doman-caption" id="domanCaption"></p>
-      <div class="doman-controls">
+      <div class="doman-controls" id="domanControls">
         <button type="button" class="nav-btn" id="domanPrev" aria-label="前のカード">◀</button>
         <button type="button" class="play-btn" id="domanPlay" style="background:#e02323;">▶ さいせい</button>
         <div class="count" id="domanCount"></div>
         <button type="button" class="nav-btn" id="domanNext" aria-label="次のカード">▶</button>
       </div>
-      <div class="center" style="margin-top:8px;">
+      <div class="center" id="domanSpeakWrap" style="margin-top:8px;">
         <button type="button" class="small-btn" id="domanSpeak">もう一度きく</button>
       </div>
     </div>
@@ -3032,8 +3062,11 @@ var doman = {
   wordStyle:"red", wordKind:"words", wordCat:"family", bookIndex:0,
   numStyle:"red", knowledgeCat:"animals", showFact:true,
   todayQuantities:[], todayEquations:[], lastEquations:[], problem:null,
-  basicLevel:"5", basicOps:"mix", basicRepeat:true, basicEquations:[]
+  basicLevel:"5", basicOps:"mix", basicRepeat:true, basicEquations:[],
+  compareLevel:"easy", compare:null, compareAskStreak:0, lastCompareAsk:"",
+  kashanCount:2, kashanMs:2000, kashan:null, gameTimer:null
 };
+function domanIsGameMode(){ return doman.mode === "compare" || doman.mode === "kashan"; }
 function domanRandInt(min, max){ return min + Math.floor(Math.random() * (max - min + 1)); }
 function domanSampleRange(min, max, count){
   var pool = [];
@@ -3077,6 +3110,7 @@ function stopDoman(){
   doman.playing = false;
   doman.token++;
   clearTimeout(doman.timer);
+  clearTimeout(doman.gameTimer);
   if ("speechSynthesis" in window) speechSynthesis.cancel();
   var btn = $("domanPlay");
   if (btn) btn.textContent = "▶ さいせい";
@@ -3468,6 +3502,271 @@ function domanLoadKnowledge(autoplay){
   domanSetFrames(frames, autoplay);
 }
 
+/* ---------- ドッツゲーム1：どっちが おおきい？ ちいさい？（1〜100） ---------- */
+function domanComparePair(){
+  var a, b, guard = 0;
+  do {
+    guard++;
+    if (doman.compareLevel === "close"){
+      a = domanRandInt(25, 99);
+      var diff = domanRandInt(1, 5);
+      b = Math.random() < 0.5 ? a + diff : a - diff;
+    } else if (doman.compareLevel === "normal"){
+      a = domanRandInt(8, 92);
+      diff = domanRandInt(8, 28);
+      b = Math.random() < 0.5 ? a + diff : a - diff;
+    } else {
+      /* かんたん：差が大きく、割合もはっきり違う組み合わせ */
+      a = domanRandInt(4, 60);
+      b = domanRandInt(Math.min(100, Math.max(a + 25, Math.round(a * 1.7))), 100);
+      if (Math.random() < 0.5){ var tmp = a; a = b; b = tmp; }
+    }
+  } while ((b < 1 || b > 100 || a === b) && guard < 200);
+  if (b < 1 || b > 100 || a === b){ a = 32; b = 78; }
+  return [a, b];
+}
+function domanCompareQuestionText(){
+  return doman.compare && doman.compare.ask === "small" ? "どっちが ちいさい？" : "どっちが おおきい？";
+}
+function domanNewCompare(announce){
+  clearTimeout(doman.gameTimer);
+  var pair = domanComparePair();
+  var ask = Math.random() < 0.5 ? "big" : "small";
+  if (ask === doman.lastCompareAsk && doman.compareAskStreak >= 2)
+    ask = ask === "big" ? "small" : "big";
+  doman.compareAskStreak = ask === doman.lastCompareAsk ? doman.compareAskStreak + 1 : 1;
+  doman.lastCompareAsk = ask;
+  doman.compare = {
+    nums:pair, seeds:[domanRandInt(1, 999999), domanRandInt(1, 999999)],
+    ask:ask, answered:false, picked:-1, stopped:false, feedback:""
+  };
+  domanRenderCompare();
+  if (announce) domanSpeak(domanCompareQuestionText(), {rate:0.95, pitch:1.12});
+}
+function domanRenderCompare(){
+  var g = doman.compare;
+  if (!g) return;
+  var correctIdx = g.ask === "big"
+    ? (g.nums[0] > g.nums[1] ? 0 : 1)
+    : (g.nums[0] < g.nums[1] ? 0 : 1);
+  var cards = g.nums.map(function(n, i){
+    var cls = "doman-game-choice";
+    if (g.answered && i === correctIdx) cls += " right";
+    else if (g.answered) cls += " dim";
+    return '<button type="button" class="' + cls + '" data-game="compare-pick" data-value="' + i
+      + '" aria-label="' + (i === 0 ? "左" : "右") + 'のドッツカードを選ぶ">'
+      + domanDotsCardHTML(n, g.seeds[i])
+      + (doman.showAnswer ? '<span class="choice-label">親用：' + n + '</span>' : '')
+      + '</button>';
+  }).join("");
+  var word = g.ask === "big" ? "おおきい" : "ちいさい";
+  $("domanStage").innerHTML =
+    '<p class="doman-game-q">どっちが <span class="q-big">' + word + '</span>？</p>'
+    + '<div class="doman-game-grid2">' + cards + '</div>'
+    + '<p class="doman-game-feedback" role="status">' + esc(g.feedback) + '</p>'
+    + '<div class="doman-game-actions">'
+    + '<button type="button" class="small-btn" data-game="compare-speak">もう一度きく</button>'
+    + '<button type="button" class="doman-start" data-game="compare-next">つぎの問題 ▶</button>'
+    + '<button type="button" class="small-btn" data-game="compare-stop">■ とめる</button>'
+    + '</div>';
+  $("domanCaption").textContent = "どっちが おおきい？ ちいさい？　数は1〜100、カードをタップしてね";
+  $("domanCount").textContent = "";
+  domanWireGameButtons();
+}
+function domanPickCompare(idx){
+  var g = doman.compare;
+  if (!g || g.answered) return;
+  clearTimeout(doman.gameTimer);
+  var correctIdx = g.ask === "big"
+    ? (g.nums[0] > g.nums[1] ? 0 : 1)
+    : (g.nums[0] < g.nums[1] ? 0 : 1);
+  var correctNum = g.nums[correctIdx];
+  var word = g.ask === "big" ? "おおきい" : "ちいさい";
+  g.answered = true;
+  g.picked = idx;
+  g.stopped = false;
+  g.feedback = idx === correctIdx
+    ? "せいかい！ " + correctNum + "のほうが " + word + "ね"
+    : "こっちが " + correctNum + "で " + word + "ね";
+  domanRenderCompare();
+  domanSpeak(idx === correctIdx
+    ? "せいかい！ " + domanNumReading(correctNum) + "のほうが " + word + "ね"
+    : "こっちが " + domanNumReading(correctNum) + "で " + word + "ね",
+    {rate:0.95, pitch:1.12});
+  /* 自動で次の問題へ（つぎの問題ボタン・とめるでも操作できる） */
+  doman.gameTimer = setTimeout(function(){
+    if (doman.mode === "compare" && doman.compare === g && !g.stopped)
+      domanNewCompare(true);
+  }, 3600);
+}
+
+/* ---------- ドッツゲーム2：おめめでカシャン ---------- */
+function domanNewKashan(announce){
+  clearTimeout(doman.gameTimer);
+  var count = doman.kashanCount;
+  var targets = domanSampleRange(1, 100, count);
+  var distractors = [];
+  while (distractors.length < 4 - count){
+    var cand = domanRandInt(1, 100);
+    if (targets.indexOf(cand) === -1 && distractors.indexOf(cand) === -1)
+      distractors.push(cand);
+  }
+  var seeds = {};
+  targets.concat(distractors).forEach(function(n){ seeds[n] = domanRandInt(1, 999999); });
+  doman.kashan = {
+    targets:targets, choices:shuffled(targets.concat(distractors)), seeds:seeds,
+    picked:[], phase:"show", feedback:"おめめで カシャン！ よく見てね"
+  };
+  domanRenderKashan();
+  if (announce) domanSpeak("おめめで カシャン！ よく見てね", {rate:0.95, pitch:1.12});
+  domanKashanScheduleHide();
+}
+function domanKashanScheduleHide(){
+  clearTimeout(doman.gameTimer);
+  var g = doman.kashan;
+  doman.gameTimer = setTimeout(function(){
+    if (doman.mode === "kashan" && doman.kashan === g
+        && (g.phase === "show" || g.phase === "reshow"))
+      domanKashanChoose(true);
+  }, doman.kashanMs);
+}
+function domanKashanChoose(announce){
+  var g = doman.kashan;
+  if (!g) return;
+  clearTimeout(doman.gameTimer);
+  g.phase = "choose";
+  g.feedback = "どれが あったかな？" + (g.targets.length > 1 ? " " + g.targets.length + "枚あるよ" : "");
+  domanRenderKashan();
+  if (announce) domanSpeak("どれが あったかな？", {rate:0.95, pitch:1.12});
+}
+function domanKashanReshow(announce){
+  var g = doman.kashan;
+  if (!g) return;
+  g.phase = "reshow";
+  g.feedback = "もう一度、よく見てね。おめめで カシャン！";
+  domanRenderKashan();
+  if (announce) domanSpeak("もう一度、よく見てね。おめめで カシャン！", {rate:0.95, pitch:1.12});
+  domanKashanScheduleHide();
+}
+function domanRenderKashan(){
+  var g = doman.kashan;
+  if (!g) return;
+  var html = "";
+  if (g.phase === "idle"){
+    html = '<p class="doman-game-q">おめめでカシャン</p>'
+      + '<p class="doman-game-feedback" role="status">とめたよ。はじめるときは ボタンを押してね</p>'
+      + '<div class="doman-game-actions">'
+      + '<button type="button" class="doman-start" data-game="kashan-next">▶ はじめる</button></div>';
+  } else if (g.phase === "show" || g.phase === "reshow"){
+    html = '<p class="doman-game-q">おめめで <span class="q-big">カシャン！</span></p>'
+      + '<div class="doman-game-show count' + g.targets.length + '">'
+      + g.targets.map(function(n){
+          return '<div class="show-cell">' + domanDotsCardHTML(n, g.seeds[n])
+            + (doman.showAnswer
+                ? '<span class="choice-label" style="display:block;margin-top:7px;font-weight:800;color:var(--sub);text-align:center;">親用：' + n + '</span>'
+                : '')
+            + '</div>';
+        }).join("")
+      + '</div>'
+      + '<p class="doman-game-feedback" role="status">' + esc(g.feedback) + '</p>'
+      + '<div class="doman-game-actions">'
+      + '<button type="button" class="doman-start" data-game="kashan-hide">かくして ▶</button>'
+      + '<button type="button" class="small-btn" data-game="kashan-stop">■ とめる</button>'
+      + '</div>';
+  } else {
+    var done = g.phase === "done";
+    html = '<p class="doman-game-q">どれが <span class="q-big">あったかな？</span></p>'
+      + '<div class="doman-game-grid4">'
+      + g.choices.map(function(n, i){
+          var found = g.picked.indexOf(n) !== -1;
+          var cls = "doman-game-choice" + (found ? " right" : (done ? " dim" : ""));
+          return '<button type="button" class="' + cls + '" data-game="kashan-pick" data-value="' + n
+            + '" aria-label="ドッツカード' + (i + 1) + 'を選ぶ">'
+            + (found ? '<span class="found-badge" aria-hidden="true">✓</span>' : '')
+            + domanDotsCardHTML(n, g.seeds[n])
+            + (doman.showAnswer ? '<span class="choice-label">親用：' + n + '</span>' : '')
+            + '</button>';
+        }).join("")
+      + '</div>'
+      + '<p class="doman-game-feedback" role="status">' + esc(g.feedback) + '</p>'
+      + '<div class="doman-game-actions">'
+      + (done
+          ? '<button type="button" class="doman-start" data-game="kashan-next">もう一度あそぶ ▶</button>'
+          : '<button type="button" class="small-btn" data-game="kashan-speak">もう一度きく</button>'
+            + '<button type="button" class="small-btn" data-game="kashan-reshow">もう一度見る</button>'
+            + '<button type="button" class="doman-start" data-game="kashan-next">つぎの問題 ▶</button>')
+      + '<button type="button" class="small-btn" data-game="kashan-stop">■ とめる</button>'
+      + '</div>';
+  }
+  $("domanStage").innerHTML = html;
+  $("domanCaption").textContent = "おめめでカシャン　数は1〜100";
+  $("domanCount").textContent = "";
+  domanWireGameButtons();
+}
+function domanPickKashan(n){
+  var g = doman.kashan;
+  if (!g || g.phase !== "choose") return;
+  if (g.picked.indexOf(n) !== -1) return;
+  if (g.targets.indexOf(n) !== -1){
+    g.picked.push(n);
+    if (g.picked.length >= g.targets.length){
+      g.phase = "done";
+      g.feedback = "あったね！ よく見てたね";
+      domanRenderKashan();
+      domanSpeak("あったね！ よく見てたね", {rate:0.95, pitch:1.15});
+    } else {
+      g.feedback = "あった！ あと" + (g.targets.length - g.picked.length) + "枚あるよ";
+      domanRenderKashan();
+      domanSpeak("あった！ あと" + domanNumReading(g.targets.length - g.picked.length) + "枚あるよ",
+        {rate:0.95, pitch:1.12});
+    }
+  } else {
+    /* 責めずに、もう一度見せてから選び直す */
+    g.feedback = "だいじょうぶ。もう一度、見てみよう";
+    domanRenderKashan();
+    domanSpeak("だいじょうぶ。もう一度、見てみよう", {rate:0.95, pitch:1.12});
+    clearTimeout(doman.gameTimer);
+    doman.gameTimer = setTimeout(function(){
+      if (doman.mode === "kashan" && doman.kashan === g && g.phase === "choose")
+        domanKashanReshow(true);
+    }, 1500);
+  }
+}
+function domanWireGameButtons(){
+  $("domanStage").querySelectorAll("[data-game]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var act = btn.dataset.game;
+      if (act === "compare-pick") domanPickCompare(parseInt(btn.dataset.value, 10));
+      else if (act === "compare-speak") domanSpeak(domanCompareQuestionText(), {rate:0.95, pitch:1.12});
+      else if (act === "compare-next") domanNewCompare(true);
+      else if (act === "compare-stop"){
+        clearTimeout(doman.gameTimer);
+        if ("speechSynthesis" in window) speechSynthesis.cancel();
+        if (doman.compare){
+          doman.compare.stopped = true;
+          doman.compare.feedback = "とめたよ。つぎの問題で またあそべるよ";
+          domanRenderCompare();
+        }
+      }
+      else if (act === "kashan-pick") domanPickKashan(parseInt(btn.dataset.value, 10));
+      else if (act === "kashan-speak") domanSpeak("どれが あったかな？", {rate:0.95, pitch:1.12});
+      else if (act === "kashan-hide") domanKashanChoose(true);
+      else if (act === "kashan-reshow") domanKashanReshow(true);
+      else if (act === "kashan-next") domanNewKashan(true);
+      else if (act === "kashan-stop"){
+        clearTimeout(doman.gameTimer);
+        if ("speechSynthesis" in window) speechSynthesis.cancel();
+        if (doman.kashan){ doman.kashan.phase = "idle"; domanRenderKashan(); }
+      }
+    });
+  });
+}
+function domanUpdateStageChrome(){
+  var game = domanIsGameMode();
+  $("domanControls").classList.toggle("hidden", game);
+  $("domanSpeakWrap").classList.toggle("hidden", game);
+}
+
 /* ---------- 記録と参考スケジュール ---------- */
 function domanDateKey(date){
   return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0")
@@ -3510,6 +3809,8 @@ function domanScheduleHigh(day){
 var DOMAN_MODES = {
   today:{label:"今日のドッツ", sub:"大きい量5枚＋数式3式"},
   basic:{label:"ドッツで たしざん・ひきざん", sub:"小さい数から・音声つき"},
+  compare:{label:"どっちが おおきい？ ちいさい？", sub:"2枚くらべる・1〜100・音声つき"},
+  kashan:{label:"おめめでカシャン", sub:"見ておぼえる・4枚から選ぶ"},
   quantity:{label:"量の認識", sub:"51〜100中心・0〜100"},
   eqDots:{label:"ドッツで数式", sub:"＋ − × ÷"},
   problem:{label:"問題解決", sub:"答えを2枚から選ぶ"},
@@ -3521,8 +3822,8 @@ var DOMAN_MODES = {
 };
 function domanModeOrder(){
   return ageMode === "elementary"
-    ? ["today","basic","eqDots","problem","numbers","eqNum","quantity","words","knowledge","guide"]
-    : ["today","basic","quantity","eqDots","problem","numbers","eqNum","words","knowledge","guide"];
+    ? ["today","basic","compare","kashan","eqDots","problem","numbers","eqNum","quantity","words","knowledge","guide"]
+    : ["today","basic","compare","kashan","quantity","eqDots","problem","numbers","eqNum","words","knowledge","guide"];
 }
 function renderDomanNav(){
   $("domanNav").innerHTML = domanModeOrder().map(function(key){
@@ -3604,6 +3905,36 @@ function domanPanelHTML(){
       + domanBasicControlsHTML()
       + '<div class="row"><button type="button" class="doman-start" data-action="start">▶ 3式を再生</button>'
       + '<button type="button" class="small-btn" data-action="basic-regenerate">新しい3式</button></div>'
+      + domanAnswerToggleHTML() + '</div>';
+  }
+  if (doman.mode === "compare"){
+    return '<div class="doman-panel"><h3>どっちが おおきい？ ちいさい？</h3>'
+      + '<p>白いカードに赤いドッツだけのカードを2枚並べます。数は1〜100で、数字は出ません。'
+      + '「どっちが おおきい？」「どっちが ちいさい？」をランダムに、音声でも聞きます。'
+      + 'カードをタップして答えると、正しい方を明るく見せてほめます。点数も失敗表示もありません。'
+      + '答えたあとは自動で次の問題へ進みます（ボタンでも進めます）。</p>'
+      + '<div class="row"><span style="font-weight:800;color:var(--sub);">段階</span>'
+      + domanSegHTML("compare-level", [["easy","かんたん（差が大きい）"],["normal","ふつう"],["close","ちかい数"]], doman.compareLevel)
+      + '</div>'
+      + '<div class="row"><button type="button" class="doman-start" data-action="compare-start">▶ はじめる</button>'
+      + '<button type="button" class="small-btn" data-action="compare-next">つぎの問題</button>'
+      + '<button type="button" class="small-btn" data-action="game-stop">■ とめる</button></div>'
+      + domanAnswerToggleHTML() + '</div>';
+  }
+  if (doman.mode === "kashan"){
+    return '<div class="doman-panel"><h3>おめめでカシャン</h3>'
+      + '<p>まずドッツカードを見せて「おめめで カシャン！ よく見てね」と言います。'
+      + 'そのあと4枚のカードから、さっきあったカードを全部選びます。数は1〜100、数字は出ません。'
+      + '違うカードを選んでも大丈夫。もう一度見せてから、選び直せます。</p>'
+      + '<div class="row"><span style="font-weight:800;color:var(--sub);">見せる枚数</span>'
+      + domanSegHTML("kashan-count", [["1","1枚"],["2","2枚"],["3","3枚"]], doman.kashanCount)
+      + '</div>'
+      + '<div class="row"><span style="font-weight:800;color:var(--sub);">見せる時間</span>'
+      + domanSegHTML("kashan-time", [["1000","1秒"],["2000","2秒"],["3000","3秒"]], doman.kashanMs)
+      + '</div>'
+      + '<div class="row"><button type="button" class="doman-start" data-action="kashan-start">▶ はじめる</button>'
+      + '<button type="button" class="small-btn" data-action="kashan-next">つぎの問題</button>'
+      + '<button type="button" class="small-btn" data-action="game-stop">■ とめる</button></div>'
       + domanAnswerToggleHTML() + '</div>';
   }
   if (doman.mode === "quantity"){
@@ -3732,6 +4063,7 @@ function domanPanelHTML(){
     + '<li><b>古いカードを引退させて、新しいカードを入れます。</b>慣れたものは卒業させ、少し新しいものを混ぜます。</li>'
     + '<li>100までの量が分かっている今は、<b>大きい量51〜100・ドッツの数式・問題解決・数字の段階</b>が中心です。</li>'
     + '<li>たし算・ひき算は<b>「ドッツで たしざん・ひきざん」</b>で小さい数から。ドッツを見せながら「さん たす ご は、はち」と読み上げます。</li>'
+    + '<li>あそびは<b>「どっちが おおきい？ ちいさい？」</b>（2枚くらべる）と<b>「おめめでカシャン」</b>（見ておぼえて4枚から選ぶ）。どちらも数は1〜100で、音声で質問します。</li>'
     + '</ul>'
     + '<h3 style="margin-top:18px;">今日やった回数</h3>'
     + checkRow("dots", "ドッツ") + checkRow("words", "ことば") + checkRow("knowledge", "知識")
@@ -3772,7 +4104,16 @@ function renderDomanPanel(){
   };
 }
 function domanReloadCurrent(autoplay){
-  if (doman.mode === "today") domanLoadToday(autoplay, false);
+  domanUpdateStageChrome();
+  if (doman.mode === "compare"){
+    if (doman.compare) domanRenderCompare(); else domanNewCompare(false);
+  }
+  else if (doman.mode === "kashan"){
+    if (doman.kashan && doman.kashan.phase !== "show" && doman.kashan.phase !== "reshow")
+      domanRenderKashan();
+    else domanNewKashan(false);
+  }
+  else if (doman.mode === "today") domanLoadToday(autoplay, false);
   else if (doman.mode === "basic") domanLoadBasic(autoplay, false);
   else if (doman.mode === "quantity") domanLoadQuantity(autoplay, "five");
   else if (doman.mode === "eqDots") domanLoadEqDots(autoplay, false);
@@ -3793,7 +4134,10 @@ function domanSwitchMode(mode){
   if (mode === "quantity") doman.range = [51, 100];
   renderDomanNav();
   $("domanStageWrap").classList.toggle("hidden", mode === "guide");
-  if (mode === "today") domanLoadToday(false, false);
+  domanUpdateStageChrome();
+  if (mode === "compare") domanNewCompare(true);
+  else if (mode === "kashan") domanNewKashan(true);
+  else if (mode === "today") domanLoadToday(false, false);
   else if (mode === "basic") domanLoadBasic(false, true);
   else if (mode === "quantity") domanLoadQuantity(false, "five");
   else if (mode === "eqDots") domanLoadEqDots(false, true);
@@ -3806,7 +4150,36 @@ function domanSwitchMode(mode){
   window.scrollTo({top:0});
 }
 function domanPanelAction(action, value, kind){
-  if (action === "start"){ doman.pos = 0; domanPlayFrames(); }
+  if (action === "compare-level"){
+    doman.compareLevel = value;
+    domanNewCompare(true);
+    renderDomanPanel();
+  }
+  else if (action === "compare-start" || action === "compare-next") domanNewCompare(true);
+  else if (action === "kashan-count"){
+    doman.kashanCount = parseInt(value, 10) || 2;
+    domanNewKashan(true);
+    renderDomanPanel();
+  }
+  else if (action === "kashan-time"){
+    doman.kashanMs = parseInt(value, 10) || 2000;
+    domanNewKashan(true);
+    renderDomanPanel();
+  }
+  else if (action === "kashan-start" || action === "kashan-next") domanNewKashan(true);
+  else if (action === "game-stop"){
+    clearTimeout(doman.gameTimer);
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    if (doman.mode === "compare" && doman.compare){
+      doman.compare.stopped = true;
+      doman.compare.feedback = "とめたよ。つぎの問題で またあそべるよ";
+      domanRenderCompare();
+    } else if (doman.mode === "kashan" && doman.kashan){
+      doman.kashan.phase = "idle";
+      domanRenderKashan();
+    }
+  }
+  else if (action === "start"){ doman.pos = 0; domanPlayFrames(); }
   else if (action === "regenerate-today"){ domanLoadToday(true, true); }
   else if (action === "quantity-five") domanLoadQuantity(true, "five");
   else if (action === "quantity-shuffle") domanLoadQuantity(true, "shuffle");
@@ -3823,7 +4196,9 @@ function domanPanelAction(action, value, kind){
   }
   else if (action === "answer-toggle"){
     doman.showAnswer = !doman.showAnswer;
-    domanShowFrame(false);
+    if (doman.mode === "compare") domanRenderCompare();
+    else if (doman.mode === "kashan") domanRenderKashan();
+    else domanShowFrame(false);
     renderDomanPanel();
   }
   else if (action === "speed"){
@@ -3943,6 +4318,7 @@ function domanPanelAction(action, value, kind){
     doman.mode = "quantity";
     doman.range = [sets[0][0], sets[sets.length - 1][sets[sets.length - 1].length - 1]];
     renderDomanNav();
+    domanUpdateStageChrome();
     $("domanStageWrap").classList.remove("hidden");
     domanSetFrames(frames, true);
     renderDomanPanel();
@@ -3996,12 +4372,15 @@ $("domanNext").addEventListener("click", function(){
   }
 });
 $("domanSpeak").addEventListener("click", function(){
+  if (doman.mode === "compare"){ domanSpeak(domanCompareQuestionText(), {rate:0.95, pitch:1.12}); return; }
+  if (doman.mode === "kashan"){ domanSpeak("どれが あったかな？", {rate:0.95, pitch:1.12}); return; }
   var frame = doman.frames[doman.pos];
   if (!frame) return;
   if (frame.eqSpeak) domanSpeak(frame.eqSpeak, {rate:0.82, pitch:1.15});
   else if (frame.speak) domanSpeak(frame.speak, frame);
 });
 $("domanStage").addEventListener("click", function(){
+  if (domanIsGameMode()) return;
   if (!doman.playing && doman.frames.length){
     doman.pos = (doman.pos + 1) % doman.frames.length;
     domanShowFrame(true);
