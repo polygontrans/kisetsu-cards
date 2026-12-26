@@ -1034,13 +1034,18 @@
   }
 
   /* ===== 上部メニュー（1段目バー・大きな入口・小さな入口・設定） ===== */
-  .top-bar{position:sticky; top:8px; z-index:30; display:flex; align-items:stretch; gap:7px;
+  .top-bar{position:sticky; top:8px; z-index:30; display:grid; align-items:stretch; gap:7px;
+    grid-template-columns:auto minmax(0,1fr) auto auto auto;
+    grid-template-areas:"lang spacer sticker collection gear" "profiles profiles profiles profiles profiles";
     padding:8px; margin-bottom:12px; border-radius:22px; background:var(--panel);
     border:2px solid var(--line); box-shadow:0 10px 26px rgba(44,80,100,.16);}
-  .top-bar .lang-switch{margin:0; flex:none;}
+  .top-bar .lang-switch{margin:0; flex:none; grid-area:lang;}
+  #topStickerBtn{grid-area:sticker;}
+  #topCollectionBtn{grid-area:collection;}
+  .top-gear{grid-area:gear;}
   .top-bar .lang-seg{flex:none; border-radius:15px; padding:3px;}
   .top-bar .lang-seg button{min-height:50px; padding:5px 14px; border-radius:12px; font-size:16.5px; white-space:nowrap;}
-  .top-spacer{flex:1 1 auto; min-width:0;}
+  .top-spacer{flex:1 1 auto; min-width:0; grid-area:spacer;}
   .top-reward-btn{flex:none; min-height:56px; padding:5px 12px; border-radius:16px; border:2px solid;
     display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
     font-size:14.5px; font-weight:800; line-height:1.25; white-space:nowrap;}
@@ -1052,14 +1057,57 @@
   .top-gear{flex:none; width:52px; min-height:56px; border-radius:16px; border:2px solid var(--line);
     background:var(--bg); color:var(--ink); font-size:26px; font-weight:800; display:grid; place-items:center;}
   .top-gear:active{transform:translateY(2px);}
+  /* だれがあそぶ？ 2人の切り替え */
+  .profile-switch{display:flex; gap:7px; grid-area:profiles; min-width:0;}
+  .profile-btn{flex:1 1 0; min-width:0; min-height:56px; padding:5px 8px; border-radius:16px;
+    border:2.5px solid var(--line); display:flex; align-items:center; justify-content:center; gap:7px;
+    font-weight:800; line-height:1.15; color:var(--sub); position:relative;}
+  .profile-btn[data-profile-slot="0"]{background:#eef7ee;}
+  .profile-btn[data-profile-slot="1"]{background:#fff0f5;}
+  .profile-btn[data-profile-slot="2"]{background:#f1eaff;}
+  .profile-btn .pf-icon{font-size:27px; line-height:1; flex:none;}
+  .profile-btn .pf-text{min-width:0; text-align:left;}
+  .profile-btn .pf-name{display:block; font-size:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .profile-btn .pf-state{display:block; font-size:10.5px; font-weight:800; white-space:nowrap;}
+  .profile-btn .pf-check{flex:none; width:24px; height:24px; border-radius:50%; background:#fff;
+    color:var(--accent); display:grid; place-items:center; font-size:15px; font-weight:800;}
+  .profile-btn.active[data-profile-slot="0"]{background:var(--accent); border-color:var(--accent); color:#fff;
+    box-shadow:0 4px 0 rgba(31,107,74,.45);}
+  .profile-btn.active[data-profile-slot="1"]{background:#d94f7c; border-color:#d94f7c; color:#fff;
+    box-shadow:0 4px 0 rgba(217,79,124,.45);}
+  .profile-btn.active[data-profile-slot="1"] .pf-check{color:#d94f7c;}
+  .profile-btn.active[data-profile-slot="2"]{background:#7c5cbf; border-color:#7c5cbf; color:#fff;
+    box-shadow:0 4px 0 rgba(124,92,191,.45);}
+  .profile-btn.active[data-profile-slot="2"] .pf-check{color:#7c5cbf;}
+  .profile-btn:active{transform:translateY(2px);}
+  @media (prefers-color-scheme: dark){
+    .profile-btn[data-profile-slot="0"]{background:#22392c;}
+    .profile-btn[data-profile-slot="1"]{background:#3d2733;}
+    .profile-btn[data-profile-slot="2"]{background:#312a45;}
+    .profile-btn.active[data-profile-slot="0"]{background:#2e7d52; border-color:#57b878; color:#fff;}
+    .profile-btn.active[data-profile-slot="1"]{background:#b03a63; border-color:#f28bb4; color:#fff;}
+    .profile-btn.active[data-profile-slot="2"]{background:#6446a3; border-color:#b79ced; color:#fff;}
+  }
   @media (prefers-color-scheme: dark){
     #topStickerBtn{background:#4d4023; color:#ffe9a8;}
     #topCollectionBtn{background:#4a2c38; color:#ffd3e2;}
   }
   @media (max-width:560px){
     .top-bar{display:grid; grid-template-columns:112px minmax(0,1fr) minmax(0,1fr) 42px;
+      grid-template-areas:"lang sticker collection gear" "profiles profiles profiles profiles";
       gap:5px; padding:6px; border-radius:19px; top:6px;}
     .top-spacer{display:none;}
+    .top-bar .lang-switch{grid-area:lang;}
+    #topStickerBtn{grid-area:sticker;}
+    #topCollectionBtn{grid-area:collection;}
+    .top-gear{grid-area:gear;}
+    .profile-switch{grid-area:profiles; min-width:0;}
+    .profile-btn{min-height:54px; border-radius:14px; padding:4px 4px; gap:5px;}
+    .profile-btn .pf-icon{font-size:22px;}
+    .profile-btn .pf-name{font-size:15px;}
+    .profile-btn .pf-state{font-size:9.5px;}
+    .profile-btn:not(.active) .pf-state{display:none;}
+    .profile-btn .pf-check{display:none;}
     .top-bar .lang-switch{min-width:0;}
     .top-bar .lang-seg{width:100%;}
     .top-bar .lang-seg button{min-height:47px; padding:4px 2px; font-size:13px; border-radius:11px; min-width:0;}
@@ -1084,6 +1132,10 @@
     .top-reward-btn{min-height:64px; padding:7px 20px; font-size:16.5px; border-radius:19px;}
     .top-reward-btn small{font-size:13px;}
     .top-gear{width:62px; min-height:64px; font-size:29px; border-radius:19px;}
+    .profile-btn{min-height:64px; border-radius:19px;}
+    .profile-btn .pf-icon{font-size:31px;}
+    .profile-btn .pf-name{font-size:19px;}
+    .profile-btn .pf-state{font-size:11.5px;}
   }
   .hero{min-height:212px;}
   @media (max-width:480px){ .hero{min-height:160px;} }
@@ -1127,7 +1179,7 @@
   }
   @media (min-width:1100px){ .quick-nav{grid-template-columns:repeat(9,1fr);} }
   #todayHeading,#rewardBookHeading,#collectionPanel{scroll-margin-top:96px;}
-  .settings-card{width:min(100%,540px); text-align:left; padding:24px 22px 20px;}
+  .settings-card{width:min(100%,540px); min-width:0; text-align:left; padding:24px 22px 20px;}
   .settings-card h2{margin:0 0 6px; text-align:center; font-size:27px; line-height:1.3;}
   .settings-card .set-row{padding:13px 0; border-bottom:2px dashed var(--line);}
   .settings-card .set-row:last-of-type{border-bottom:none;}
@@ -1146,6 +1198,26 @@
     .settings-card .danger-btn.armed{background:#b42318; color:#fff;}
   }
   .settings-close{width:100%; margin-top:16px;}
+  .profile-edit-list{display:grid; gap:12px; min-width:0;}
+  .profile-edit{border:2px solid var(--line); border-radius:16px; padding:12px; background:var(--bg); min-width:0;}
+  .profile-edit-head{display:flex; gap:9px; align-items:center; min-width:0;}
+  .profile-edit-icon{flex:none; width:50px; height:50px; border-radius:14px; background:var(--panel);
+    border:2px solid var(--line); display:grid; place-items:center; font-size:29px; line-height:1;}
+  .profile-name-input{flex:1 1 0; width:0; min-width:0; min-height:50px; border:2px solid var(--line);
+    border-radius:13px; padding:6px 12px; font:inherit; font-size:18px; font-weight:800;
+    color:var(--ink); background:var(--panel);}
+  .profile-current{flex:none; border-radius:999px; padding:5px 10px; background:var(--accent);
+    color:#fff; font-size:12px; font-weight:800; white-space:nowrap;}
+  .profile-icons{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin-top:10px;}
+  .profile-icon-btn{width:auto; min-width:0; height:48px; border-radius:14px; border:2px solid var(--line);
+    background:var(--panel); font-size:26px; line-height:1; display:grid; place-items:center;}
+  .profile-icon-btn[aria-pressed="true"]{border-color:var(--accent); background:#dff3e4;
+    box-shadow:inset 0 0 0 2px var(--accent);}
+  .settings-card .reset-seg{margin-bottom:10px;}
+  .settings-card .reset-seg button{font-size:14.5px; padding:6px 2px; white-space:nowrap;}
+  @media (prefers-color-scheme: dark){
+    .profile-icon-btn[aria-pressed="true"]{background:#274434;}
+  }
   .prep-stats{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;}
   .prep-stat{background:var(--bg); border:2px solid var(--line); border-radius:16px;
     padding:10px 8px; text-align:center; line-height:1.35;}
@@ -1173,6 +1245,7 @@
           <button type="button" data-langmode="en" aria-pressed="false">English</button>
         </div>
       </div>
+      <div class="profile-switch" id="profileSwitch" role="group" aria-label="だれが あそぶ？"></div>
       <span class="top-spacer" aria-hidden="true"></span>
       <button type="button" class="top-reward-btn" id="topStickerBtn" aria-label="シール帳">
         <span id="topStickerLabel">シール帳</span>
@@ -1239,7 +1312,7 @@
       <button type="button" class="portal tone-mint" data-portal="kokugo">
         <span class="p-ttl">あ 文字・ことば<br>新しい教材</span><span class="p-sub" id="portalKokugoSub"></span></button>
       <button type="button" class="portal tone-white" data-portal="prep">
-        <span class="p-ttl">教材の準備状況</span><span class="p-sub" id="portalPrepSub"></span></button>
+        <span class="p-ttl">やったきろく</span><span class="p-sub" id="portalPrepSub"></span></button>
       <button type="button" class="portal tone-cream" data-portal="math">
         <span class="p-ttl">さんすうの森</span><span class="p-sub">時計・お金・図形など</span></button>
       <button type="button" class="portal tone-mint" data-portal="math5">
@@ -1485,7 +1558,12 @@
     <div class="reward-card settings-card">
       <h2 id="settingsTitle">⚙ せってい</h2>
       <div class="set-row">
-        <span class="set-label" id="settingsPrepLabel">教材の準備状況</span>
+        <span class="set-label" id="settingsProfileLabel">あそぶ ひと</span>
+        <div id="settingsProfiles"></div>
+        <p class="set-note" id="settingsProfileNote">名前とアイコンを変えられます。シールや記録はそれぞれ別々に残ります</p>
+      </div>
+      <div class="set-row">
+        <span class="set-label" id="settingsPrepLabel">やったきろく</span>
         <div id="settingsPrep"></div>
       </div>
       <div class="set-row">
@@ -1536,11 +1614,17 @@
       </div>
       <div class="set-row">
         <span class="set-label" id="settingsResetLabel">記録のリセット</span>
+        <div class="seg reset-seg" id="settingsResetSeg" role="group" aria-label="記録を消す相手">
+          <button type="button" data-reset-target="p1" aria-pressed="true">はやと</button>
+          <button type="button" data-reset-target="p2" aria-pressed="false">みれい</button>
+          <button type="button" data-reset-target="p3" aria-pressed="false">ママ</button>
+          <button type="button" data-reset-target="both" aria-pressed="false">みんな</button>
+        </div>
         <div class="set-actions">
           <button type="button" class="small-btn danger-btn" id="settingsResetBtn">記録を消す</button>
           <span class="voice-msg" id="settingsResetMsg" role="status"></span>
         </div>
-        <p class="set-note" id="settingsResetNote">シール・コレクションカード・やったよ記録が消えます。お気に入りと言葉・年齢の設定は残ります</p>
+        <p class="set-note" id="settingsResetNote">選んだ人のシール・コレクションカード・やったよ記録・ドッツ記録が消えます。お気に入り・名前・アイコン・言葉・年齢は残ります</p>
       </div>
       <button type="button" class="big-btn settings-close" id="settingsCloseBtn">とじる</button>
     </div>
@@ -1948,14 +2032,132 @@ function loadJSON(key, fallback){
 function saveJSON(key, value){
   try { localStorage.setItem(key, JSON.stringify(value)); } catch(e){}
 }
-var favs = loadJSON("asobiCards.favs", []);
-var plays = loadJSON("asobiCards.plays", {});
-var historyLog = loadJSON("asobiCards.history", []);
+
+/* ---------- プロフィールと記録の分離（子ども2人＋ママ） ----------
+   記録はすべて「キー.プロフィールID」で保存する。
+   旧キー（分けていない頃の記録）は初回に1人目（はやと）へ引き継ぐ。 */
+var PROFILE_KEY = "asobiCards.profiles.v1";
+var PROFILE_ICONS = ["🦊", "🐰", "🐻", "🦉", "🐿️", "🦌", "🐸", "🐼"];
+var RECORD_BASE_KEYS = ["asobiCards.favs", "asobiCards.plays", "asobiCards.history",
+  "asobiCards.rewards.v1", "asobiCards.flowDone", "asobiCards.flowHistory",
+  "asobiCards.flowGameCursor", "asobiCards.domanChecks", "asobiCards.domanStart"];
+function defaultProfileState(){
+  return {active:"p1", profiles:[
+    {id:"p1", name:"はやと", icon:"🦊", age:"young"},
+    {id:"p2", name:"みれい", icon:"🐰", age:"young"},
+    {id:"p3", name:"ママ", icon:"🦉", age:"elementary"}
+  ]};
+}
+function normalizeProfileState(raw){
+  var d = defaultProfileState();
+  if (!raw || !Array.isArray(raw.profiles)) return d;
+  d.profiles = d.profiles.map(function(def, i){
+    var p = raw.profiles.filter(function(x){ return x && x.id === def.id; })[0]
+      || raw.profiles[i] || {};
+    var name = typeof p.name === "string" ? p.name.trim().slice(0, 10) : "";
+    return {
+      id:def.id,
+      name:name || def.name,
+      icon:PROFILE_ICONS.indexOf(p.icon) !== -1 ? p.icon : def.icon,
+      age:["young", "elementary"].indexOf(p.age) !== -1 ? p.age : def.age
+    };
+  });
+  d.active = d.profiles.some(function(p){ return p.id === raw.active; }) ? raw.active : "p1";
+  return d;
+}
+var profileStateRaw = loadJSON(PROFILE_KEY, null);
+var profileState = normalizeProfileState(profileStateRaw);
+var activeProfileId = profileState.active;
+function profileById(id){
+  return profileState.profiles.filter(function(p){ return p.id === id; })[0] || null;
+}
+function activeProfile(){ return profileById(activeProfileId) || profileState.profiles[0]; }
+function saveProfiles(){
+  profileState.active = activeProfileId;
+  saveJSON(PROFILE_KEY, profileState);
+}
+function profileKey(base, id){ return base + "." + (id || activeProfileId); }
+function migrateLegacyRecords(){
+  if (profileStateRaw) return;
+  RECORD_BASE_KEYS.forEach(function(base){
+    try {
+      var legacy = localStorage.getItem(base);
+      var dest = profileKey(base, "p1");
+      if (legacy !== null && localStorage.getItem(dest) === null)
+        localStorage.setItem(dest, legacy);
+    } catch(e){}
+  });
+  saveProfiles();
+}
+migrateLegacyRecords();
+ageMode = activeProfile().age || "young";
+speed = ageSpeeds[ageMode] || 1000;
+function loadProfileRecords(){
+  favs = loadJSON(profileKey("asobiCards.favs"), []);
+  if (!Array.isArray(favs)) favs = [];
+  plays = loadJSON(profileKey("asobiCards.plays"), {});
+  if (!plays || typeof plays !== "object" || Array.isArray(plays)) plays = {};
+  historyLog = loadJSON(profileKey("asobiCards.history"), []);
+  if (!Array.isArray(historyLog)) historyLog = [];
+  rewards = loadJSON(profileKey(REWARD_KEY), {stickers:[]});
+  if (!rewards || !Array.isArray(rewards.stickers)) rewards = {stickers:[]};
+  flowGameCursor = loadJSON(profileKey("asobiCards.flowGameCursor"), 0) || 0;
+  rewardMonthOffset = 0;
+  collectionMonthView = null;
+}
+function ageLabelText(){
+  return rt("ねんれい（" + activeProfile().name + "）",
+            "年齢（" + activeProfile().name + "）",
+            "Age (" + activeProfile().name + ")");
+}
+function renderProfileSwitch(){
+  var box = $("profileSwitch");
+  if (!box) return;
+  box.setAttribute("aria-label", rt("だれが あそぶ？", "誰が遊ぶ？", "Who is playing?"));
+  box.innerHTML = profileState.profiles.map(function(p, i){
+    var active = p.id === activeProfileId;
+    var state = active ? rt("あそんでるよ", "遊んでるよ", "Playing")
+                       : rt("タップで きりかえ", "タップで切り替え", "Tap to switch");
+    return '<button type="button" class="profile-btn' + (active ? " active" : "")
+      + '" data-profile-id="' + p.id + '" data-profile-slot="' + i
+      + '" aria-pressed="' + (active ? "true" : "false") + '" aria-label="'
+      + esc(p.name + rt(active ? "。いま あそんでるよ" : "。タップで きりかえる",
+                        active ? "。今遊んでるよ" : "。タップで切り替える",
+                        active ? ". Playing now" : ". Tap to switch")) + '">'
+      + '<span class="pf-icon" aria-hidden="true">' + esc(p.icon) + '</span>'
+      + '<span class="pf-text"><span class="pf-name">' + esc(p.name) + '</span>'
+      + '<small class="pf-state">' + esc(state) + '</small></span>'
+      + (active ? '<span class="pf-check" aria-hidden="true">✓</span>' : "")
+      + '</button>';
+  }).join("");
+}
+function switchProfile(id){
+  if (!profileById(id)) return;
+  if (id === activeProfileId){ renderProfileSwitch(); return; }
+  flowClear(); clearQueue(); stopStorySpeech(); stopPlay();
+  clearTimeout(gameTimer); stopSpeech();
+  if (typeof stopDoman === "function") stopDoman();
+  activeProfileId = id;
+  saveProfiles();
+  ageMode = activeProfile().age || "young";
+  speed = ageSpeeds[ageMode] || 1000;
+  loadProfileRecords();
+  renderSpeedSeg();
+  updateAgeLabels();
+  renderHome();
+  applyLangUI();
+  if (!$("view-library").classList.contains("hidden")) renderLibrary();
+  showView("home");
+}
+
+var favs = loadJSON(profileKey("asobiCards.favs"), []);
+var plays = loadJSON(profileKey("asobiCards.plays"), {});
+var historyLog = loadJSON(profileKey("asobiCards.history"), []);
 function isFav(id){ return favs.indexOf(id) !== -1; }
 function toggleFav(id){
   if (isFav(id)) favs = favs.filter(function(x){ return x !== id; });
   else favs.push(id);
-  saveJSON("asobiCards.favs", favs);
+  saveJSON(profileKey("asobiCards.favs"), favs);
 }
 function isPlayed(id){ return !!plays[id]; }
 function markPlayed(id){
@@ -1964,10 +2166,10 @@ function markPlayed(id){
   if (lastLog && lastLog.id === id && now - lastLog.at < 6000) return;
   if (!plays[id]) plays[id] = {count:0, last:now};
   plays[id].count++; plays[id].last = now;
-  saveJSON("asobiCards.plays", plays);
+  saveJSON(profileKey("asobiCards.plays"), plays);
   historyLog.push({id:id, at:now});
   if (historyLog.length > 200) historyLog = historyLog.slice(-200);
-  saveJSON("asobiCards.history", historyLog);
+  saveJSON(profileKey("asobiCards.history"), historyLog);
 }
 function todayPlayCount(){
   var d = new Date(); d.setHours(0,0,0,0);
@@ -1999,9 +2201,9 @@ function rt(youngText, elemText, enText){
   return lang === "en" ? enText : t(youngText, elemText);
 }
 var REWARD_KEY = "asobiCards.rewards.v1";
-var rewards = loadJSON(REWARD_KEY, {stickers:[]});
+var rewards = loadJSON(profileKey(REWARD_KEY), {stickers:[]});
 if (!rewards || !Array.isArray(rewards.stickers)) rewards = {stickers:[]};
-function saveRewards(){ saveJSON(REWARD_KEY, rewards); }
+function saveRewards(){ saveJSON(profileKey(REWARD_KEY), rewards); }
 function rewardDateKey(d){
   d = d || new Date();
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0")
@@ -2664,7 +2866,8 @@ function renderCollectionPanelHTML(){
       + '</span></span></button>'
     : "";
   return '<div class="reward-panel" id="collectionPanel"><h3>'
-    + rt("コレクションカード", "コレクションカード", "Collection Cards") + '</h3>'
+    + esc(activeProfile().icon + " " + activeProfile().name)
+    + rt("の コレクションカード", "のコレクションカード", "'s Collection Cards") + '</h3>'
     + '<p style="margin:0 0 12px;font-weight:800;color:var(--sub);line-height:1.65">'
     + rt("1にちに 6つ できると、そのつきの きせつカードが もらえるよ。12しゅるい ぜんぶ あつめると コンプリートの とくべつカード、そのあとは キラキラの とくべつカードが もらえるよ。カードを タップすると おはなしが きけるよ。",
          "1日に6つできると、その月の季節カードがもらえるよ。12種類全部集めるとコンプリートの特別カード、その後はキラキラの特別カードがもらえるよ。カードをタップするとお話が聞けるよ。",
@@ -3164,30 +3367,30 @@ document.addEventListener("keydown", function(e){
 var flowState = {active:false, auto:true, item:null, stages:[], stageIndex:-1,
   stageProgress:0, token:0, passive:false};
 var FLOW_GAMES = ["quiz", "memory", "order", "pair", "position"];
-var flowGameCursor = loadJSON("asobiCards.flowGameCursor", 0) || 0;
+var flowGameCursor = loadJSON(profileKey("asobiCards.flowGameCursor"), 0) || 0;
 function flowItemKey(item){
   if (!item) return "";
   return item.kind === "set" ? "set:" + item.id : "doman:" + item.mode;
 }
 function flowDoneTodayKeys(){
-  var d = loadJSON("asobiCards.flowDone", {});
+  var d = loadJSON(profileKey("asobiCards.flowDone"), {});
   return (d && d.date === rewardDateKey() && Array.isArray(d.keys)) ? d.keys : [];
 }
 function flowDoneToday(item){
   var key = flowItemKey(item);
   return flowDoneTodayKeys().indexOf(key) !== -1 || rewardDoneToday(key);
 }
-function flowHistory(){ return loadJSON("asobiCards.flowHistory", {}) || {}; }
+function flowHistory(){ return loadJSON(profileKey("asobiCards.flowHistory"), {}) || {}; }
 function flowMarkDone(key){
   var today = rewardDateKey();
-  var d = loadJSON("asobiCards.flowDone", {});
+  var d = loadJSON(profileKey("asobiCards.flowDone"), {});
   if (!d || d.date !== today || !Array.isArray(d.keys)) d = {date:today, keys:[]};
   if (d.keys.indexOf(key) === -1) d.keys.push(key);
-  saveJSON("asobiCards.flowDone", d);
+  saveJSON(profileKey("asobiCards.flowDone"), d);
   var h = flowHistory();
   if (!h[key]) h[key] = {count:0, last:0};
   h[key].count++; h[key].last = Date.now();
-  saveJSON("asobiCards.flowHistory", h);
+  saveJSON(profileKey("asobiCards.flowHistory"), h);
 }
 function flowDoneEver(key){
   if (flowHistory()[key]) return true;
@@ -3226,7 +3429,7 @@ function flowNextGames(count){
   for (var i = 0; i < count; i++)
     games.push(FLOW_GAMES[(flowGameCursor + i) % FLOW_GAMES.length]);
   flowGameCursor = (flowGameCursor + count) % (FLOW_GAMES.length * 20);
-  saveJSON("asobiCards.flowGameCursor", flowGameCursor);
+  saveJSON(profileKey("asobiCards.flowGameCursor"), flowGameCursor);
   return games;
 }
 function domanMappedSetId(mode){
@@ -3546,7 +3749,8 @@ function renderRewardHome(){
   box.innerHTML = '<div class="reward-home-in">'
     + '<div class="reward-home-txt">'
     +   '<div class="reward-home-ttl">'
-    +     rt("きょうのゲージ", "今日のゲージ", "Today's Gauge") + '</div>'
+    +     esc(activeProfile().icon + " " + activeProfile().name)
+    +     rt("の きょうのゲージ", "の今日のゲージ", "'s Gauge Today") + '</div>'
     +   '<div class="reward-home-sub">'
     +     rt("1セット おわると ほしが 1つ たまるよ。6つで きせつの コレクションカード！",
              "1セット終わると星が1つ貯まるよ。6つで季節のコレクションカード！",
@@ -3579,16 +3783,17 @@ function renderRewardHome(){
       : rt("あと" + (REWARD_GOAL - count) + "つ", "あと" + (REWARD_GOAL - count) + "つ",
            (REWARD_GOAL - count) + " to go");
     $("topStickerBtn").setAttribute("aria-label",
-      rt("シール帳。きょうの星 " + on + " / " + REWARD_GOAL,
-         "シール帳。今日の星 " + on + " / " + REWARD_GOAL,
-         "Sticker book. Today's stars " + on + " of " + REWARD_GOAL));
+      rt(activeProfile().name + "のシール帳。きょうの星 " + on + " / " + REWARD_GOAL,
+         activeProfile().name + "のシール帳。今日の星 " + on + " / " + REWARD_GOAL,
+         activeProfile().name + "'s sticker book. Today's stars " + on + " of " + REWARD_GOAL));
     var cardN = collectionRecords().length;
     $("topCollectionLabel").textContent = rt("コレクション", "コレクション", "Collection");
     $("topCollectionSub").textContent = rt("カード " + cardN + "まい", "カード " + cardN + "枚",
       cardN + (cardN === 1 ? " card" : " cards"));
     $("topCollectionBtn").setAttribute("aria-label",
-      rt("コレクションカード " + cardN + "まい", "コレクションカード " + cardN + "枚",
-         "Collection cards, " + cardN));
+      rt(activeProfile().name + "のコレクションカード " + cardN + "まい",
+         activeProfile().name + "のコレクションカード " + cardN + "枚",
+         activeProfile().name + "'s collection cards, " + cardN));
     $("settingsBtn").setAttribute("aria-label", rt("せってい", "設定", "Settings"));
   }
 }
@@ -3687,7 +3892,8 @@ function renderRewardBook(){
 
   box.innerHTML =
     '<div class="reward-book-head" id="rewardBookHeading">'
-    + '<h2>' + rt("シールちょう", "シール帳", "Sticker Book") + '</h2>'
+    + '<h2>' + esc(activeProfile().icon + " " + activeProfile().name)
+    + rt("の シールちょう", "のシール帳", "'s Sticker Book") + '</h2>'
     + '<span class="rb-count">'
     +   rt("ぜんぶで " + rewards.stickers.length + "まい・" + collectedKinds + "しゅるい あつまったよ",
            "全部で" + rewards.stickers.length + "枚・" + collectedKinds + "種類集まったよ",
@@ -4642,6 +4848,7 @@ function wireSetGrid(container){
   });
 }
 function renderHome(){
+  renderProfileSwitch();
   var playedCount = Object.keys(plays).filter(function(id){ return setById(id); }).length;
   $("stats").innerHTML =
     '<div class="stat"><b>'+SETS.length+'</b><span>'+t("セット","セット")+'</span></div>'
@@ -4763,7 +4970,7 @@ function renderHome(){
   $("searchBtn").textContent = t("さがす","探す");
   renderFilters($("homeFilters"), true);
 
-  $("recordHeading").textContent = t("やったよ きろく","やったよ記録");
+  $("recordHeading").textContent = activeProfile().icon + " " + activeProfile().name + t("の やったよ きろく","のやったよ記録");
   var totalPlays = Object.keys(plays).reduce(function(n,id){ return n + (plays[id].count||0); }, 0);
   $("recordSummary").innerHTML = playedCount
     ? '<b>'+playedCount+'</b> '+t("セットであそんだよ（ぜんぶで ","セットで遊んだよ（全部で ")+totalPlays+t("かい）","回）")
@@ -4792,10 +4999,10 @@ function renderHome(){
     $("allMenusHeading").innerHTML = "All Cards <small>" + SETS.length + " sets</small>";
     $("searchHeading").textContent = "Search";
     $("searchBtn").textContent = "Search";
-    $("recordHeading").textContent = "My Record";
-    $("favHeading").textContent = "Favorites";
+    $("recordHeading").textContent = activeProfile().name + "'s Record";
+    $("favHeading").textContent = activeProfile().name + "'s Favorites";
   } else {
-  $("favHeading").textContent = t("おきにいり","お気に入り");
+  $("favHeading").textContent = activeProfile().name + t("の おきにいり","のお気に入り");
   }
   var favSets = favs.map(setById).filter(Boolean);
   $("favGrid").innerHTML = favSets.slice(0,6).map(function(s){ return setCardHTML(s); }).join("");
@@ -4951,10 +5158,11 @@ var PLAY_CARDS = [
 function renderPortalExtras(){
   var todayN = todayPlayCount();
   $("heroToday").textContent = lang === "en"
-    ? (todayN ? "You played " + todayN + " times today!" : "Let's play today!")
+    ? (todayN ? activeProfile().icon + " " + activeProfile().name + " played " + todayN + " times today!"
+              : activeProfile().icon + " " + activeProfile().name + ", let's play today!")
     : todayN
-      ? t("きょうは " + todayN + "かい あそんだよ", "今日は" + todayN + "回あそんだよ")
-      : t("きょうも あそぼう", "今日もあそぼう");
+      ? activeProfile().icon + " " + activeProfile().name + t("は きょう " + todayN + "かい あそんだよ", "は今日" + todayN + "回あそんだよ")
+      : activeProfile().icon + " " + activeProfile().name + t("、きょうも あそぼう", "、今日もあそぼう");
   $("heroMeta").textContent = lang === "en"
     ? SETS.length + " sets · " + TOTAL_CARDS + " cards"
     : SETS.length + t("セット・","セット・") + TOTAL_CARDS + t("まい","枚");
@@ -4962,7 +5170,10 @@ function renderPortalExtras(){
   $("today5Sub").textContent = lt(t("おまかせ再生","おまかせ再生"), "Play for me");
   var kokugo = SETS.filter(function(s){ return s.subject === "kokugo"; });
   $("portalKokugoSub").textContent = kokugo.length + t("セット","セット");
-  $("portalPrepSub").textContent = SETS.length + t("セット・","セット・") + TOTAL_CARDS + t("まい じゅんびOK","枚 準備OK");
+  var playedSetsN = Object.keys(plays).filter(function(id){ return setById(id); }).length;
+  $("portalPrepSub").textContent = lang === "en"
+    ? activeProfile().name + " · " + playedSetsN + " / " + SETS.length + " sets"
+    : activeProfile().name + t("・やったセット ","・やったセット ") + playedSetsN + " / " + SETS.length;
   var recent = recentSetIds(9);
   $("portalRecordSub").textContent = rewards.stickers.length
     ? rt("シール " + rewards.stickers.length + "まい あつまったよ",
@@ -6333,13 +6544,13 @@ function applyLangUI(){
     ? "Big amounts 51-100 · Count 1 to 100<br>Plus and minus · Bigger or smaller?"
     : "大きい量 51〜100 ・ 1から100までカウント<br>ドッツで たしざん・ひきざん ・ どっちが おおきい？";
   var portals = {
-    kokugo:["Words and Letters",""], prep:["All Sets",""], math:["Math Forest","Clock, money, shapes"],
+    kokugo:["Words and Letters",""], prep:["My Record",""], math:["Math Forest","Clock, money, shapes"],
     math5:["▶ Math 5 Cards","Play for me"], search:["Search","Find and play"],
     record:["My Record",""], story:["Stories and Songs","Read, listen, copy"],
     sound:["Sound Quiz","Do Re Mi"], history:["Last Theme",""], history5:["▶ Last 5 Cards","Play for me"]
   };
   var portalsJa = {
-    kokugo:["あ 文字・ことば<br>新しい教材",null], prep:["教材の準備状況",null],
+    kokugo:["あ 文字・ことば<br>新しい教材",null], prep:["やったきろく",null],
     math:["さんすうの森","時計・お金・図形など"], math5:["▶ さんすう5まい","おまかせ再生"],
     search:["年齢・教科・検索","さがして あそぶ"], record:["きろく・ノート",null],
     story:["絵本・音読・手遊び","よんで・きいて・まねして"], sound:["おとあて","ドレミ・たかい ひくい"],
@@ -6353,7 +6564,7 @@ function applyLangUI(){
     if (sub && map[1] !== null && map[1] !== "") sub.textContent = map[1];
   });
   if (!playing) $("playBtn").textContent = en ? "▶ Play" : t("▶ じどうでめくる","▶ 自動でめくる");
-  $("ageLabel").textContent = en ? "Age" : t("ねんれい","年齢");
+  $("ageLabel").textContent = ageLabelText();
   var ageBtns = $("ageSeg").children;
   if (ageBtns[0]) ageBtns[0].textContent = en ? "Ages 3-6" : "3〜6さい";
   if (ageBtns[1]) ageBtns[1].textContent = en ? "Elementary" : "小学生";
@@ -6402,7 +6613,7 @@ function updateAgeLabels(){
   Array.prototype.forEach.call($("ageSeg").children, function(b){
     b.setAttribute("aria-pressed", b.dataset.age === ageMode ? "true" : "false");
   });
-  $("ageLabel").textContent = t("ねんれい","年齢");
+  $("ageLabel").textContent = ageLabelText();
   $("ageNote").textContent = t(
     "ひらがな中心・クイズは4択・おぼえる絵は3枚・ペアは4組・全"+SETS.length+"セット"+TOTAL_CARDS+"枚",
     "漢字表記・クイズは6択・覚える絵は6枚・ペアは8組・全"+SETS.length+"セット"+TOTAL_CARDS+"枚");
@@ -6427,6 +6638,8 @@ $("ageSeg").addEventListener("click", function(e){
   var btn = e.target.closest("button");
   if (!btn || btn.dataset.age === ageMode) return;
   ageMode = btn.dataset.age;
+  activeProfile().age = ageMode;
+  saveProfiles();
   flowClear(); clearQueue();
   stopPlay(); clearTimeout(gameTimer); stopSpeech();
   speed = ageSpeeds[ageMode];
@@ -6474,10 +6687,110 @@ $("quickNav").addEventListener("click", function(e){
   else if (k === "sound"){ flowClear(); clearQueue(); stopPlay(); stopSpeech(); renderSound(); showView("sound"); }
   else if (k === "story"){ flowClear(); clearQueue(); stopPlay(); stopSpeech(); renderStory(); showView("story"); }
 });
+$("profileSwitch").addEventListener("click", function(e){
+  var btn = e.target.closest("[data-profile-id]");
+  if (btn) switchProfile(btn.dataset.profileId);
+});
 $("todayMenuBtn").addEventListener("click", function(){ scrollToId("todayHeading"); });
 $("topStickerBtn").addEventListener("click", function(){ scrollToId("rewardBookHeading"); });
 $("topCollectionBtn").addEventListener("click", function(){ scrollToId("collectionPanel"); });
 
+var settingsResetTarget = null;
+function resetTargetName(){
+  if (settingsResetTarget === "both")
+    return rt("みんな", "みんな", "everyone");
+  var p = profileById(settingsResetTarget) || activeProfile();
+  return p.name;
+}
+function renderResetTargetSeg(){
+  if (["p1", "p2", "p3", "both"].indexOf(settingsResetTarget) === -1)
+    settingsResetTarget = activeProfileId;
+  var seg = $("settingsResetSeg");
+  if (!seg) return;
+  seg.setAttribute("aria-label", rt("記録を消す相手", "記録を消す相手", "Whose records to erase"));
+  Array.prototype.forEach.call(seg.children, function(b){
+    var target = b.dataset.resetTarget;
+    b.setAttribute("aria-pressed", target === settingsResetTarget ? "true" : "false");
+    if (target === "both") b.textContent = rt("みんな", "みんな", "Everyone");
+    else {
+      var p = profileById(target);
+      b.textContent = p ? p.icon + " " + p.name : target;
+    }
+  });
+}
+function resetButtonLabel(){
+  if (settingsResetTarget === "both")
+    return rt("みんなの記録を消す", "みんなの記録を消す", "Erase everyone's records");
+  var p = profileById(settingsResetTarget) || activeProfile();
+  return rt(p.name + "の記録を消す", p.name + "の記録を消す",
+            "Erase " + p.name + "'s records");
+}
+function renderSettingsProfiles(){
+  var box = $("settingsProfiles");
+  if (!box) return;
+  box.innerHTML = '<div class="profile-edit-list">' + profileState.profiles.map(function(p, i){
+    var icons = PROFILE_ICONS.map(function(icon){
+      return '<button type="button" class="profile-icon-btn" data-profile-icon="' + p.id
+        + '" data-icon="' + esc(icon) + '" aria-pressed="' + (p.icon === icon ? "true" : "false")
+        + '" aria-label="' + esc(p.name + rt("のアイコン " + icon, "のアイコン " + icon, " icon " + icon))
+        + '">' + esc(icon) + '</button>';
+    }).join("");
+    return '<div class="profile-edit">'
+      + '<div class="profile-edit-head">'
+      +   '<span class="profile-edit-icon" aria-hidden="true">' + esc(p.icon) + '</span>'
+      +   '<input type="text" class="profile-name-input" data-profile-name="' + p.id
+      +     '" value="' + esc(p.name) + '" maxlength="10" autocomplete="off" aria-label="'
+      +     esc(rt((i + 1) + "人目の名前", (i + 1) + "人目の名前", "Child " + (i + 1) + " name")) + '">'
+      +   (p.id === activeProfileId
+            ? '<span class="profile-current">' + rt("あそんでるよ", "遊んでるよ", "Playing") + '</span>' : "")
+      + '</div>'
+      + '<div class="profile-icons" role="group" aria-label="'
+      +   esc(p.name + rt("のアイコン", "のアイコン", " icon")) + '">' + icons + '</div>'
+      + '</div>';
+  }).join("") + '</div>';
+  box.querySelectorAll("[data-profile-name]").forEach(function(input){
+    input.addEventListener("input", function(){
+      var p = profileById(input.dataset.profileName);
+      var name = input.value.trim().slice(0, 10);
+      if (!p || !name) return;
+      p.name = name;
+      saveProfiles();
+      renderProfileSwitch();
+      renderResetTargetSeg();
+      renderSettingsLabels();
+    });
+    input.addEventListener("change", function(){
+      var p = profileById(input.dataset.profileName);
+      if (!p) return;
+      if (!input.value.trim()){
+        p.name = defaultProfileState().profiles.filter(function(d){ return d.id === p.id; })[0].name;
+        saveProfiles();
+      }
+      renderSettingsProfiles();
+      renderProfileSwitch();
+      renderResetTargetSeg();
+      renderSettingsLabels();
+      renderSettingsPrep();
+      renderHome();
+    });
+  });
+  box.querySelectorAll("[data-profile-icon]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var p = profileById(btn.dataset.profileIcon);
+      if (!p || p.icon === btn.dataset.icon) return;
+      var other = profileState.profiles.filter(function(x){
+        return x.id !== p.id && x.icon === btn.dataset.icon;
+      })[0];
+      if (other) other.icon = p.icon;
+      p.icon = btn.dataset.icon;
+      saveProfiles();
+      renderSettingsProfiles();
+      renderProfileSwitch();
+      renderResetTargetSeg();
+      renderHome();
+    });
+  });
+}
 function renderSettingsSegs(){
   var textSeg = $("settingsTextSeg");
   if (textSeg) Array.prototype.forEach.call(textSeg.children, function(b){
@@ -6491,7 +6804,17 @@ function renderSettingsSegs(){
 }
 function renderSettingsLabels(){
   $("settingsTitle").textContent = "⚙ " + rt("せってい", "設定", "Settings");
-  $("settingsPrepLabel").textContent = rt("教材の準備状況", "教材の準備状況", "Materials & Progress");
+  $("settingsProfileLabel").textContent = rt("あそぶ ひと", "遊ぶ人", "Who is playing");
+  $("settingsProfileNote").textContent = rt(
+    "名前とアイコンを変えられます。シールや記録はそれぞれ別々に残ります。年齢は今あそんでいる人ごとに保存されます",
+    "名前とアイコンを変えられます。シールや記録はそれぞれ別々に残ります。年齢は今遊んでいる人ごとに保存されます",
+    "Change names and icons here. Stickers and records are kept separately for each person. Age is saved for whoever is playing");
+  $("settingsPrepLabel").textContent = rt(
+    "やったきろく（" + activeProfile().name + "）",
+    "やったきろく（" + activeProfile().name + "）",
+    activeProfile().name + "'s Record");
+  $("ageLabel").textContent = ageLabelText();
+  renderResetTargetSeg();
   $("settingsTextLabel").textContent = rt("文字の表示", "文字の表示", "Show text");
   var tb = $("settingsTextSeg").children;
   if (tb[0]) tb[0].textContent = rt("あり", "あり", "On");
@@ -6519,11 +6842,11 @@ function renderSettingsLabels(){
     "Shows the current set (or today's cards) ready to cut out");
   $("settingsResetLabel").textContent = rt("記録のリセット", "記録のリセット", "Reset records");
   if (!$("settingsResetBtn").classList.contains("armed"))
-    $("settingsResetBtn").textContent = rt("記録を消す", "記録を消す", "Erase records");
+    $("settingsResetBtn").textContent = resetButtonLabel();
   $("settingsResetNote").textContent = rt(
-    "シール・コレクションカード・やったよ記録が消えます。お気に入りと言葉・年齢の設定は残ります",
-    "シール・コレクションカード・やったよ記録が消えます。お気に入りと言葉・年齢の設定は残ります",
-    "Stickers, collection cards and play records are erased. Favorites, language and age stay");
+    "選んだ人のシール・コレクションカード・やったよ記録・ドッツ記録が消えます。お気に入り・名前・アイコン・言葉・年齢は残ります",
+    "選んだ人のシール・コレクションカード・やったよ記録・ドッツ記録が消えます。お気に入り・名前・アイコン・言葉・年齢は残ります",
+    "The chosen person's stickers, collection cards, play records and dots records are erased. Favorites, names, icons, language and age stay");
   $("settingsCloseBtn").textContent = rt("とじる", "閉じる", "Close");
 }
 function prepBarHTML(name, done, total, color){
@@ -6565,7 +6888,7 @@ function renderSettingsPrep(){
   var dotsTotal = Object.keys(DOMAN_MODES).filter(function(k){ return k !== "guide"; }).length;
   var checks = (typeof domanTodayChecks === "function")
     ? domanTodayChecks() : {dots:0, words:0, knowledge:0};
-  var domanStart = loadJSON("asobiCards.domanStart", "");
+  var domanStart = loadJSON(profileKey("asobiCards.domanStart"), "");
   var todayStars = Math.min(rewardTodayCount(), REWARD_GOAL);
   var html = '<div class="prep-stats">'
     + '<div class="prep-stat"><b>' + SETS.length + rt("セット", "セット", " sets") + '</b><span>'
@@ -6615,7 +6938,12 @@ function renderSettingsPrep(){
   box.innerHTML = html;
 }
 function openSettings(){
+  settingsResetTarget = activeProfileId;
+  var rb0 = $("settingsResetBtn");
+  rb0.classList.remove("armed");
+  $("settingsResetMsg").textContent = "";
   renderSettingsLabels();
+  renderSettingsProfiles();
   renderSettingsSegs();
   renderSettingsPrep();
   $("settingsOverlay").classList.remove("hidden");
@@ -6663,30 +6991,43 @@ $("settingsPrintBtn").addEventListener("click", function(){
   printReturn = "home";
   openPrint(set.id);
 });
+$("settingsResetSeg").addEventListener("click", function(e){
+  var btn = e.target.closest("[data-reset-target]");
+  if (!btn) return;
+  settingsResetTarget = btn.dataset.resetTarget;
+  var rb = $("settingsResetBtn");
+  rb.classList.remove("armed");
+  $("settingsResetMsg").textContent = "";
+  renderResetTargetSeg();
+  renderSettingsLabels();
+});
 $("settingsResetBtn").addEventListener("click", function(){
   var btn = $("settingsResetBtn");
   if (!btn.classList.contains("armed")){
     btn.classList.add("armed");
-    btn.textContent = rt("ほんとうに消す？ もう一度おす", "本当に消す？もう一度押す", "Really erase? Tap again");
+    btn.textContent = rt(resetTargetName() + "の記録をほんとうに消す？ もう一度おす",
+                         resetTargetName() + "の記録を本当に消す？もう一度押す",
+                         "Really erase " + resetTargetName() + "'s records? Tap again");
     $("settingsResetMsg").textContent = "";
     return;
   }
-  plays = {};
-  historyLog = [];
-  rewards = {stickers:[]};
-  flowGameCursor = 0;
-  saveJSON("asobiCards.plays", plays);
-  saveJSON("asobiCards.history", historyLog);
-  saveRewards();
-  saveJSON("asobiCards.flowDone", {});
-  saveJSON("asobiCards.flowHistory", {});
-  saveJSON("asobiCards.flowGameCursor", 0);
-  saveJSON("asobiCards.domanChecks", {});
-  rewardMonthOffset = 0;
-  collectionMonthView = null;
+  var targets = settingsResetTarget === "both" ? ["p1", "p2", "p3"] : [settingsResetTarget];
+  targets.forEach(function(id){
+    saveJSON(profileKey("asobiCards.plays", id), {});
+    saveJSON(profileKey("asobiCards.history", id), []);
+    saveJSON(profileKey(REWARD_KEY, id), {stickers:[]});
+    saveJSON(profileKey("asobiCards.flowDone", id), {});
+    saveJSON(profileKey("asobiCards.flowHistory", id), {});
+    saveJSON(profileKey("asobiCards.flowGameCursor", id), 0);
+    saveJSON(profileKey("asobiCards.domanChecks", id), {});
+  });
+  if (targets.indexOf(activeProfileId) !== -1) loadProfileRecords();
   btn.classList.remove("armed");
   renderSettingsLabels();
-  $("settingsResetMsg").textContent = rt("記録を消しました", "記録を消しました", "Records erased");
+  $("settingsResetMsg").textContent = settingsResetTarget === "both"
+    ? rt("みんなの記録を消しました", "みんなの記録を消しました", "Everyone's records erased")
+    : rt(resetTargetName() + "の記録を消しました", resetTargetName() + "の記録を消しました",
+         resetTargetName() + "'s records erased");
   renderHome();
   renderSettingsPrep();
 });
@@ -7970,18 +8311,18 @@ function domanDateKey(date){
     + "-" + String(date.getDate()).padStart(2, "0");
 }
 function domanTodayChecks(){
-  var all = loadJSON("asobiCards.domanChecks", {});
+  var all = loadJSON(profileKey("asobiCards.domanChecks"), {});
   return all[domanDateKey(new Date())] || {dots:0, words:0, knowledge:0};
 }
 function domanSetCheck(kind, value){
-  var all = loadJSON("asobiCards.domanChecks", {});
+  var all = loadJSON(profileKey("asobiCards.domanChecks"), {});
   var key = domanDateKey(new Date());
   if (!all[key]) all[key] = {dots:0, words:0, knowledge:0};
   all[key][kind] = all[key][kind] === value ? value - 1 : value;
-  saveJSON("asobiCards.domanChecks", all);
+  saveJSON(profileKey("asobiCards.domanChecks"), all);
 }
 function domanScheduleDay(){
-  var start = loadJSON("asobiCards.domanStart", "");
+  var start = loadJSON(profileKey("asobiCards.domanStart"), "");
   if (!start) return 1;
   var startDate = new Date(start + "T00:00:00");
   var today = new Date(); today.setHours(0,0,0,0);
@@ -8286,7 +8627,7 @@ function domanPanelHTML(){
   /* guide */
   var day = domanScheduleDay();
   var sets = domanScheduleSets(day);
-  var startValue = loadJSON("asobiCards.domanStart", "") || domanDateKey(new Date());
+  var startValue = loadJSON(profileKey("asobiCards.domanStart"), "") || domanDateKey(new Date());
   var checkRow = function(kind, label){
     return '<div class="doman-check-row"><span class="ck-name">' + label + '</span>'
       + '<span class="doman-check-btns">' + [1,2,3].map(function(n){
@@ -8332,14 +8673,14 @@ function renderDomanPanel(){
   };
   var dateInput = $("domanStartDate"), dayInput = $("domanDayInput");
   if (dateInput) dateInput.onchange = function(){
-    if (dateInput.value) saveJSON("asobiCards.domanStart", dateInput.value);
+    if (dateInput.value) saveJSON(profileKey("asobiCards.domanStart"), dateInput.value);
     renderDomanPanel();
   };
   if (dayInput) dayInput.onchange = function(){
     var day = Math.max(1, parseInt(dayInput.value, 10) || 1);
     var start = new Date();
     start.setDate(start.getDate() - (day - 1));
-    saveJSON("asobiCards.domanStart", domanDateKey(start));
+    saveJSON(profileKey("asobiCards.domanStart"), domanDateKey(start));
     renderDomanPanel();
   };
 }
