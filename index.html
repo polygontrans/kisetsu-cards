@@ -841,6 +841,48 @@
   .reward-btn.primary{background:#1f6b4a; border-color:#1f6b4a; color:#fff; box-shadow:0 5px 0 #174f36;}
   .reward-btn.primary:active{transform:translateY(3px); box-shadow:0 2px 0 #174f36;}
   .reward-btn.ghost{border-color:transparent; background:transparent; color:var(--sub); min-height:48px; font-size:15px;}
+  .reward-btn.stop{color:#b42318; border-color:#f3c2c2; background:#fff5f5;}
+  .reward-countdown{height:8px; background:var(--line); border-radius:999px; overflow:hidden; margin-top:16px;}
+  .reward-countdown i{display:block; height:100%; background:#ffb703; transform-origin:left; animation:rewardCount linear forwards;}
+  @keyframes rewardCount{from{transform:scaleX(1);}to{transform:scaleX(0);}}
+  /* 自動の流れ（インプット＋アウトプット）: 常に見える「おしまい」バー */
+  .flow-bar{position:fixed; left:50%; transform:translateX(-50%); z-index:55;
+    bottom:calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    width:min(680px,calc(100% - 20px)); display:flex; align-items:center; gap:10px;
+    background:rgba(31,107,74,.97); color:#fff; border-radius:999px;
+    padding:8px 8px 8px 20px; box-shadow:0 14px 34px rgba(20,60,40,.35);}
+  .flow-bar .fb-txt{flex:1; min-width:0; font-weight:800; line-height:1.35; font-size:16px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .flow-bar .fb-sub{display:block; font-size:13px; font-weight:700; opacity:.88;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .flow-stop{flex:none; min-height:54px; padding:10px 24px; border-radius:999px;
+    background:#fff; color:#b42318; font-size:19px; font-weight:800;
+    box-shadow:0 4px 0 rgba(0,0,0,.18);}
+  .flow-stop:active{transform:translateY(3px); box-shadow:0 1px 0 rgba(0,0,0,.18);}
+  body.flow-open main{padding-bottom:118px;}
+  .flow-toast{position:fixed; inset:0; z-index:58; display:grid; place-items:center;
+    pointer-events:none; padding:20px;
+    padding-bottom:max(20px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));}
+  .flow-toast-in{background:var(--panel); color:var(--ink); border-radius:34px;
+    padding:26px 34px 22px; text-align:center; max-width:min(440px,92vw);
+    box-shadow:0 24px 60px rgba(0,0,0,.32); animation:rewardPop .4s cubic-bezier(.2,1.6,.4,1);}
+  .flow-toast .ft-big{font-size:clamp(34px,9vw,48px); font-weight:800; line-height:1.25;}
+  .flow-toast .ft-next{font-size:clamp(19px,5vw,24px); font-weight:800; color:var(--sub); margin-top:6px; line-height:1.45;}
+  .flow-toast .ft-dots{display:flex; gap:9px; justify-content:center; margin-top:16px;}
+  .flow-toast .ft-dots i{width:17px; height:17px; border-radius:50%; background:var(--line);}
+  .flow-toast .ft-dots i.done{background:var(--good);}
+  .flow-toast .ft-dots i.on{background:#ffb703; box-shadow:0 0 0 3px rgba(255,183,3,.35);}
+  @media (max-width:560px){
+    .flow-bar{padding:6px 6px 6px 14px; gap:8px;}
+    .flow-bar .fb-txt{font-size:14.5px;}
+    .flow-bar .fb-sub{font-size:12px;}
+    .flow-stop{min-height:48px; padding:8px 18px; font-size:17px;}
+    body.flow-open main{padding-bottom:104px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .flow-toast-in{animation:none;}
+    .reward-countdown{display:none;}
+  }
   .confetti{position:absolute; inset:0; overflow:hidden; pointer-events:none; border-radius:34px;}
   .confetti i{position:absolute; top:-14px; width:9px; height:15px; border-radius:3px; opacity:0;
     animation:confettiFall 1.9s ease-in forwards;}
@@ -1035,7 +1077,7 @@
       <button type="button" class="today-all-btn" id="todayAllBtn">
         <span aria-hidden="true">▶</span>
         <span id="todayAllLabel">ぜんぶ あそぶ</span>
-        <small id="todayAllSub">カード3つ つづけて再生</small>
+        <small id="todayAllSub">6つ つづけて・シール6まい</small>
       </button>
       <button type="button" class="today5-btn" id="today5Btn">
         <span class="tri" aria-hidden="true">▶</span>
@@ -1143,7 +1185,7 @@
     <div class="queue-banner hidden" id="queueBanner">
       <span class="q-txt" id="queueText"></span>
       <button type="button" id="queueNext">つぎのセットへ</button>
-      <button type="button" id="queueStop">■ ぜんぶ とめる</button>
+      <button type="button" id="queueStop">■ おしまい</button>
     </div>
     <div class="view-head">
       <h2 id="setTitle"></h2>
@@ -1282,6 +1324,14 @@
     </div>
     <div class="print-grid" id="printGrid"></div>
   </section>
+
+  <div class="flow-bar hidden no-print" id="flowBar" role="region" aria-label="自動で次へ進む流れ">
+    <div class="fb-txt"><span id="flowBarText"></span><span class="fb-sub" id="flowBarSub"></span></div>
+    <button type="button" class="flow-stop" id="flowStop">■ おしまい</button>
+  </div>
+  <div class="flow-toast hidden no-print" id="flowToast" aria-live="polite">
+    <div class="flow-toast-in" id="flowToastIn"></div>
+  </div>
 
   <div class="reward-overlay hidden no-print" id="rewardOverlay" role="dialog" aria-modal="true" aria-label="やったね">
     <div class="reward-card" id="rewardCard"></div>
@@ -2442,9 +2492,9 @@ function wireCollectionPanel(){
 }
 function speakCollectionCard(def){
   try {
-    speakText(stickerName(def) + (lang === "en" ? ". " : "。") + collectionDesc(def),
+    return speakText(stickerName(def) + (lang === "en" ? ". " : "。") + collectionDesc(def),
       lang === "en" ? "en-US" : "ja-JP", {rate:0.92, pitch:1.02, interrupt:true});
-  } catch(e){}
+  } catch(e){ return null; }
 }
 function openCollectionDetail(def){
   var overlay = $("collectionOverlay"), card = $("collectionCard");
@@ -2610,27 +2660,16 @@ function rewardGaugeText(count){
 }
 
 var rewardOpts = {};
+var rewardAutoToken = 0;
 var rewardAudioCtx = null;
 function rewardChime(special){
-  try {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!rewardAudioCtx) rewardAudioCtx = new AC();
-    if (rewardAudioCtx.state === "suspended") rewardAudioCtx.resume();
-    var notes = special === 2
-      ? [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568, 2093]
-      : special ? [523.25, 659.25, 783.99, 1046.5] : [659.25, 783.99, 1046.5];
-    notes.forEach(function(freq, i){
-      var t0 = rewardAudioCtx.currentTime + i * 0.14;
-      var osc = rewardAudioCtx.createOscillator(), gain = rewardAudioCtx.createGain();
-      osc.type = "sine"; osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.0001, t0);
-      gain.gain.exponentialRampToValueAtTime(0.22, t0 + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.55);
-      osc.connect(gain); gain.connect(rewardAudioCtx.destination);
-      osc.start(t0); osc.stop(t0 + 0.6);
-    });
-  } catch(e){}
+  var notes = special === 2
+    ? [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568, 2093]
+    : special ? [523.25, 659.25, 783.99, 1046.5] : [659.25, 783.99, 1046.5];
+  if (typeof playTones === "function")
+    playTones(notes.map(function(freq, i){
+      return {f:freq, start:i * 0.14, dur:0.55, vol:0.5};
+    }));
 }
 function rewardSpeak(special, result){
   try {
@@ -2649,13 +2688,14 @@ function rewardSpeak(special, result){
       {rate:0.95, pitch:1.08, interrupt:true});
     if (special && result && (result.completeCard || result.collectionCard) && p && p.then){
       var cc = result.completeCard || result.collectionCard;
-      p.then(function(){
+      return p.then(function(){
         var overlay = $("rewardOverlay");
         if (overlay && !overlay.classList.contains("hidden"))
-          speakCollectionCard(cc);
+          return speakCollectionCard(cc);
       });
     }
-  } catch(e){}
+    return p;
+  } catch(e){ return null; }
 }
 
 /* 1項目の完了。シールを渡して、お祝い画面を出す */
@@ -2809,20 +2849,22 @@ function showRewardOverlay(result, opts){
       + colors[i % colors.length] + ';animation-delay:' + (Math.random() * 0.5).toFixed(2)
       + 's;transform:rotate(' + Math.floor(Math.random() * 180) + 'deg)"></i>';
   }
+  var autoMs = (rewardOpts.onNext && rewardOpts.auto !== false)
+    ? (rewardOpts.autoMs || (grand ? 6500 : special ? 5000 : 2000)) : 0;
   var actions = "";
   if (rewardOpts.onNext){
     actions += '<button type="button" class="reward-btn primary" data-reward-action="next">'
-      + esc(rewardOpts.nextLabel || rt("つぎへ ▶", "次へ ▶", "Next ▶")) + '</button>';
+      + esc(rewardOpts.nextLabel || rt("つぎ！ ▶", "つぎ！ ▶", "Next! ▶")) + '</button>';
   }
   if (rewardOpts.onAgain){
     actions += '<button type="button" class="reward-btn' + (rewardOpts.onNext ? "" : " primary")
       + '" data-reward-action="again">'
-      + esc(rewardOpts.againLabel || rt("もういちど あそぶ", "もう一度遊ぶ", "Play again")) + '</button>';
+      + esc(rewardOpts.againLabel || rt("もういちど", "もう一度", "Again")) + '</button>';
   }
   actions += '<button type="button" class="reward-btn" data-reward-action="book">'
-    + rt("シールちょうを みる", "シール帳を見る", "Sticker book") + '</button>';
-  actions += '<button type="button" class="reward-btn ghost" data-reward-action="close">'
-    + rt("とじる", "閉じる", "Close") + '</button>';
+    + rt("シールちょう", "シール帳", "Sticker book") + '</button>';
+  actions += '<button type="button" class="reward-btn stop" data-reward-action="stop">'
+    + rt("■ おしまい", "■ おしまい", "■ Stop") + '</button>';
 
   card.classList.toggle("special", !!special);
   card.classList.toggle("grand", grand);
@@ -2844,7 +2886,11 @@ function showRewardOverlay(result, opts){
     + rt("きょう " + result.todayCount + "こ できたよ",
          "今日" + result.todayCount + "個できたよ",
          "You did " + result.todayCount + " today") + '</span></div>'
-    + '<div class="reward-actions">' + actions + '</div>';
+    + '<div class="reward-actions">' + actions + '</div>'
+    + (autoMs ? '<div class="reward-countdown" aria-hidden="true"><i style="animation-duration:'
+        + autoMs + 'ms"></i></div>'
+        + '<p class="reward-msg" style="font-size:14px;margin-top:8px;">'
+        + rt("じどうで つぎへ すすむよ", "自動で次へ進むよ", "Going to the next one…") + '</p>' : '');
   overlay.classList.remove("hidden");
   document.body.classList.add("reward-open");
   card.querySelectorAll("[data-reward-action]").forEach(function(btn){
@@ -2853,9 +2899,23 @@ function showRewardOverlay(result, opts){
   var primary = card.querySelector(".reward-btn.primary") || card.querySelector(".reward-btn");
   if (primary) primary.focus({preventScroll:true});
   rewardChime(grand ? 2 : special);
-  setTimeout(function(){ rewardSpeak(special, result); }, 380);
+  var myToken = ++rewardAutoToken;
+  setTimeout(function(){
+    if (myToken !== rewardAutoToken) return;
+    var speech = rewardSpeak(special, result);
+    if (!autoMs) return;
+    /* シール演出は短く（ふつう約2秒）。ただし読み上げが終わるまでは次へ進まない */
+    var speechWait = speech && speech.then
+      ? Promise.race([speech, waitMs(autoMs + 7000)]) : Promise.resolve();
+    Promise.all([waitMs(autoMs), speechWait]).then(function(){
+      if (myToken === rewardAutoToken
+          && !$("rewardOverlay").classList.contains("hidden"))
+        rewardAction("next");
+    });
+  }, 380);
 }
 function closeRewardOverlay(){
+  rewardAutoToken++;
   var overlay = $("rewardOverlay");
   if (overlay){
     overlay.classList.add("hidden");
@@ -2871,10 +2931,14 @@ function rewardAction(action){
   if (action === "next" && opts.onNext){ opts.onNext(); return; }
   if (action === "again" && opts.onAgain){ opts.onAgain(); return; }
   if (action === "book"){
+    if (typeof flowClear === "function") flowClear();
     if (typeof goHome === "function") goHome();
     setTimeout(function(){ scrollToId("rewardBookHeading"); }, 60);
     return;
   }
+  /* おしまい／外側タップ／Esc：自動の流れを止めて、今の画面にとどまる */
+  if (opts.onStop){ opts.onStop(); return; }
+  if (typeof flowStopAll === "function") flowStopAll();
   if (opts.onClose) opts.onClose();
 }
 document.addEventListener("click", function(e){
@@ -2885,6 +2949,386 @@ document.addEventListener("keydown", function(e){
   if (e.key === "Escape" && overlay && !overlay.classList.contains("hidden"))
     rewardAction("close");
 });
+
+
+/* ===== 自動の流れ：インプット＋アウトプット複数回＝ワンセット =====
+   フラッシュ／ドッツを見ただけではシールはもらえない。
+   見る・聞く（インプット）のあと、答える問題（アウトプット）を複数回やって
+   ワンセット完了でシール1枚・ゲージ1つ。シール演出のあとは自動で次へ。
+   答える場面では答えるまで待つ。「■ おしまい」は常に見えるバーに出す。 */
+var flowState = {active:false, auto:true, item:null, stages:[], stageIndex:-1,
+  stageProgress:0, token:0, passive:false};
+var FLOW_GAMES = ["quiz", "memory", "order", "pair", "position"];
+var flowGameCursor = loadJSON("asobiCards.flowGameCursor", 0) || 0;
+function flowItemKey(item){
+  if (!item) return "";
+  return item.kind === "set" ? "set:" + item.id : "doman:" + item.mode;
+}
+function flowDoneTodayKeys(){
+  var d = loadJSON("asobiCards.flowDone", {});
+  return (d && d.date === rewardDateKey() && Array.isArray(d.keys)) ? d.keys : [];
+}
+function flowDoneToday(item){
+  var key = flowItemKey(item);
+  return flowDoneTodayKeys().indexOf(key) !== -1 || rewardDoneToday(key);
+}
+function flowHistory(){ return loadJSON("asobiCards.flowHistory", {}) || {}; }
+function flowMarkDone(key){
+  var today = rewardDateKey();
+  var d = loadJSON("asobiCards.flowDone", {});
+  if (!d || d.date !== today || !Array.isArray(d.keys)) d = {date:today, keys:[]};
+  if (d.keys.indexOf(key) === -1) d.keys.push(key);
+  saveJSON("asobiCards.flowDone", d);
+  var h = flowHistory();
+  if (!h[key]) h[key] = {count:0, last:0};
+  h[key].count++; h[key].last = Date.now();
+  saveJSON("asobiCards.flowHistory", h);
+}
+function flowDoneEver(key){
+  if (flowHistory()[key]) return true;
+  return rewards.stickers.some(function(s){ return s.activityKey === key && !s.special; });
+}
+function flowGameLabel(game){
+  var g = GAMES.filter(function(x){ return x.key === game; })[0];
+  if (!g) return game;
+  if (lang === "en" && typeof GAME_EN !== "undefined" && GAME_EN[game])
+    return GAME_EN[game].label;
+  return ageMode === "elementary" ? g.elem : g.young;
+}
+function flowDomanLabel(mode){
+  if (lang === "en" && typeof DOMAN_MODES_EN !== "undefined" && DOMAN_MODES_EN[mode])
+    return DOMAN_MODES_EN[mode][0];
+  if (typeof DOMAN_MODES !== "undefined" && DOMAN_MODES[mode]) return DOMAN_MODES[mode].label;
+  return mode;
+}
+function flowItemLabel(item){
+  if (!item) return "";
+  if (item.kind === "set"){
+    var set = setById(item.id);
+    return set ? setTitle(set) : item.id;
+  }
+  return flowDomanLabel(item.mode);
+}
+function flowStageLabel(stage){
+  if (!stage) return "";
+  if (stage.type === "flash")
+    return lt(t("みる・きく", "見る・聞く"), "Look & listen");
+  if (stage.type === "game") return flowGameLabel(stage.game);
+  return flowDomanLabel(stage.mode);
+}
+function flowNextGames(count){
+  var games = [];
+  for (var i = 0; i < count; i++)
+    games.push(FLOW_GAMES[(flowGameCursor + i) % FLOW_GAMES.length]);
+  flowGameCursor = (flowGameCursor + count) % (FLOW_GAMES.length * 20);
+  saveJSON("asobiCards.flowGameCursor", flowGameCursor);
+  return games;
+}
+function domanMappedSetId(mode){
+  if (mode === "words"){
+    var map = {family:"s-family", body:"k-bodywords", home:"e-home", food:"e-food",
+      animals:"r-animals", actions:"e-actions", colors:"m-colors", clothes:"e-home",
+      nature:"r-nature", feelings:"k-feelingwords", school:"e-school",
+      vehicles:"s-vehicles", all:"r-animals"};
+    var id = map[(typeof doman !== "undefined" && doman.wordCat) || "all"] || "r-animals";
+    return setById(id) ? id : "r-animals";
+  }
+  if (mode === "knowledge" && typeof DOMAN_KNOWLEDGE !== "undefined"){
+    var cat = DOMAN_KNOWLEDGE.filter(function(c){
+      return c.id === doman.knowledgeCat;
+    })[0];
+    if (cat && cat.set && setById(cat.set)) return cat.set;
+  }
+  return "r-animals";
+}
+/* ワンセットの段階づくり。アウトプットは複数回（ゲーム3つ／答える問題を複数） */
+function flowPlanForItem(item){
+  if (item.kind === "set"){
+    var games = flowNextGames(3);
+    return [{type:"flash", setId:item.id}].concat(games.map(function(g){
+      return {type:"game", setId:item.id, game:g};
+    }));
+  }
+  var mode = item.mode;
+  function d(m, need){ return {type:"doman", mode:m, need:need || 1}; }
+  if (mode === "quantity") return [d("quantity"), d("compare", 3), d("kashan", 1)];
+  if (mode === "numbers")  return [d("numbers"), d("kashan", 2), d("compare", 3)];
+  if (mode === "count")    return [d("count"), d("compare", 3)];
+  if (mode === "today")    return [d("today"), d("compare", 3), d("problem", 2)];
+  if (mode === "basic")    return [d("basic"), d("problem", 3), d("kashan", 1)];
+  if (mode === "eqDots")   return [d("eqDots"), d("problem", 3), d("compare", 3)];
+  if (mode === "eqNum")    return [d("eqNum"), d("problem", 3), d("kashan", 1)];
+  if (mode === "compare")  return [d("compare", 3), d("kashan", 1)];
+  if (mode === "kashan")   return [d("kashan", 2), d("compare", 3)];
+  if (mode === "problem")  return [d("problem", 3), d("compare", 3)];
+  if (mode === "words" || mode === "knowledge"){
+    var setId = domanMappedSetId(mode);
+    var gs = flowNextGames(2);
+    return [d(mode)].concat(gs.map(function(g){
+      return {type:"game", setId:setId, game:g};
+    }));
+  }
+  return [d(mode)];
+}
+function flowStageDotsHTML(){
+  return flowState.stages.map(function(st, i){
+    var cls = i < flowState.stageIndex ? "done"
+      : i === flowState.stageIndex ? "on" : "";
+    return '<i class="' + cls + '"></i>';
+  }).join("");
+}
+function updateFlowBar(){
+  var bar = $("flowBar");
+  if (!bar) return;
+  if (!flowState.active || !flowState.item){
+    bar.classList.add("hidden");
+    document.body.classList.remove("flow-open");
+    return;
+  }
+  bar.classList.remove("hidden");
+  document.body.classList.add("flow-open");
+  var head = "";
+  if (typeof queuePlannedTotal !== "undefined" && queuePlannedTotal > 1
+      && typeof queueIndex !== "undefined" && queueIndex >= 0
+      && queueIndex < queuePlannedTotal)
+    head = (queueIndex + 1) + " / " + queuePlannedTotal;
+  else if (typeof queueLabel !== "undefined" && queueLabel
+      && queueLabel !== lt(t("つぎつぎ あそぶ", "次々あそぶ"), "Keep Playing"))
+    head = queueLabel;
+  $("flowBarText").textContent =
+    (head ? head + "　" : "") + flowItemLabel(flowState.item);
+  var stage = flowState.stages[flowState.stageIndex];
+  var dots = flowState.stages.map(function(st, i){
+    return i < flowState.stageIndex ? "●" : i === flowState.stageIndex ? "◉" : "○";
+  }).join("");
+  $("flowBarSub").textContent = dots + "　" + flowStageLabel(stage)
+    + (flowState.passive ? ""
+      : lt(t("　→ つぎへ", "　→ 次へ"), "　→ next"));
+  $("flowStop").textContent = lt(t("■ おしまい", "■ おしまい"), "■ Stop");
+  if (typeof updateQueueBanner === "function") updateQueueBanner();
+}
+function flowHideToast(){ var el = $("flowToast"); if (el) el.classList.add("hidden"); }
+function flowClear(){
+  if (typeof gameToken !== "undefined") gameToken++;
+  if (typeof quizQuestionToken !== "undefined") quizQuestionToken++;
+  if (typeof posRoundToken !== "undefined") posRoundToken++;
+  flowState.active = false;
+  flowState.item = null;
+  flowState.stages = [];
+  flowState.stageIndex = -1;
+  flowState.stageProgress = 0;
+  flowState.passive = false;
+  flowState.token++;
+  flowHideToast();
+  updateFlowBar();
+}
+/* 「おしまい」: 自動の流れと再生を止めて、今の画面にとどまる */
+function flowStopAll(){
+  flowState.auto = false;
+  flowClear();
+  if (typeof clearQueue === "function") clearQueue();
+  stopPlay();
+  clearTimeout(gameTimer);
+  if (typeof gameToken !== "undefined") gameToken++;
+  stopSpeech();
+  if (typeof stopDoman === "function") stopDoman();
+  if (typeof doman !== "undefined"){
+    clearTimeout(doman.gameTimer);
+    if (doman.compare){
+      doman.compare.stopped = true;
+      if (doman.mode === "compare" && typeof domanRenderCompare === "function")
+        domanRenderCompare();
+    }
+    if (doman.kashan && (doman.kashan.phase === "show" || doman.kashan.phase === "reshow")){
+      doman.kashan.phase = "idle";
+      if (doman.mode === "kashan" && typeof domanRenderKashan === "function")
+        domanRenderKashan();
+    }
+  }
+  updateFlowBar();
+}
+function flowSetPlan(item, stages, stageIndex){
+  flowState.active = true;
+  flowState.auto = true;
+  flowState.item = item;
+  flowState.stages = stages;
+  flowState.stageIndex = stageIndex || 0;
+  flowState.stageProgress = 0;
+  flowState.passive = (typeof queuePassive !== "undefined") ? !!queuePassive : false;
+  if (flowState.passive && item.kind === "set")
+    flowState.stages = [{type:"flash", setId:item.id}];
+  updateFlowBar();
+}
+function flowBeginItem(item){
+  flowSetPlan(item, flowPlanForItem(item), 0);
+  flowStartStage(flowState.stages[0]);
+}
+function flowStartStage(stage){
+  if (!stage) return;
+  flowState.stageProgress = 0;
+  updateFlowBar();
+  if (stage.type === "flash"){
+    returnView = "home";
+    openSet(stage.setId, null, false, {fromFlow:true, autoplay:true});
+  } else if (stage.type === "game"){
+    returnView = "home";
+    if (!currentSet || currentSet.id !== stage.setId
+        || $("view-set").classList.contains("hidden"))
+      openSet(stage.setId, stage.game, false, {fromFlow:true});
+    else
+      startGame(stage.game, {fromFlow:true});
+    window.scrollTo({top:0});
+  } else if (stage.type === "doman"){
+    stopPlay(); clearTimeout(gameTimer); stopSpeech();
+    showView("doman");
+    domanSwitchMode(stage.mode, {fromFlow:true});
+    var wrap = $("domanStageWrap");
+    if (wrap && wrap.scrollIntoView)
+      wrap.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  updateFlowBar();
+}
+/* 段階と段階のあいだ: 「やったね！つぎは○○」を短く出して自動で次へ */
+function flowTransitionTo(nextStage){
+  var token = ++flowState.token;
+  var toast = $("flowToast"), inner = $("flowToastIn");
+  if (toast && inner){
+    inner.innerHTML = '<div class="ft-big">'
+      + lt(t("やったね！", "やったね！"), "Great job!") + '</div>'
+      + '<div class="ft-next">'
+      + lt(t("つぎは「", "次は「"), "Next: ") + esc(flowStageLabel(nextStage))
+      + lt("」", "」") + '</div>'
+      + '<div class="ft-dots" aria-hidden="true">' + flowStageDotsHTML() + '</div>';
+    toast.classList.remove("hidden");
+  }
+  rewardChime(false);
+  var speech = speakText(lang === "en" ? "Great job!" : "やったね！",
+    lang === "en" ? "en-US" : "ja-JP", {rate:0.95, pitch:1.08, interrupt:true});
+  var speechWait = speech && speech.then
+    ? Promise.race([speech, waitMs(2600)]) : Promise.resolve();
+  Promise.all([waitMs(1150), speechWait]).then(function(){
+    if (token !== flowState.token || !flowState.active) return;
+    flowHideToast();
+    flowStartStage(nextStage);
+  });
+}
+/* 今の段階が終わった。次の段階へ、なければワンセット完了 */
+function flowStageDone(){
+  if (!flowState.active) return false;
+  flowState.stageIndex++;
+  flowState.stageProgress = 0;
+  if (flowState.stageIndex < flowState.stages.length){
+    updateFlowBar();
+    if (flowState.passive) flowStartStage(flowState.stages[flowState.stageIndex]);
+    else flowTransitionTo(flowState.stages[flowState.stageIndex]);
+    return true;
+  }
+  flowItemComplete();
+  return true;
+}
+/* 同じ段階をもう1回（問題解決を3問、など） */
+function flowStageProgressDone(restartFn){
+  flowState.stageProgress++;
+  var stage = flowState.stages[flowState.stageIndex];
+  var need = (stage && stage.need) || 1;
+  if (flowState.stageProgress >= need){ flowStageDone(); return true; }
+  updateFlowBar();
+  if (restartFn) restartFn(flowState.stageProgress, need);
+  return false;
+}
+function flowItemComplete(){
+  var item = flowState.item;
+  if (!item) return;
+  var key = flowItemKey(item);
+  flowMarkDone(key);
+  if (flowState.passive){
+    /* 聞き流し: セットごとに止めず、全部終わったらシール1枚 */
+    if (typeof playQueue !== "undefined" && queueIndex + 1 < playQueue.length){
+      openFlowItem(queueIndex + 1);
+      return;
+    }
+    flowState.active = false;
+    updateFlowBar();
+    awardActivity(key, "聞き流し", "Listening", {
+      delay:300, auto:false,
+      onAgain:function(){
+        if (typeof playQueue !== "undefined" && playQueue.length)
+          openFlowItem(0);
+      }
+    });
+    return;
+  }
+  var labelJa, labelEn;
+  if (item.kind === "set"){
+    var set = setById(item.id);
+    labelJa = set ? rewardSetLabelJa(set) : item.id;
+    labelEn = set ? rewardSetLabelEn(set) : item.id;
+  } else {
+    labelJa = (typeof DOMAN_MODES !== "undefined" && DOMAN_MODES[item.mode])
+      ? DOMAN_MODES[item.mode].label : item.mode;
+    labelEn = (typeof DOMAN_MODES_EN !== "undefined" && DOMAN_MODES_EN[item.mode])
+      ? DOMAN_MODES_EN[item.mode][0] : item.mode;
+  }
+  awardActivity(key, labelJa, labelEn, {
+    delay:300,
+    auto:flowState.auto,
+    nextLabel:lt(t("つぎ！ ▶", "つぎ！ ▶"), "Next! ▶"),
+    onNext:function(){ flowAdvance(); },
+    onAgain:function(){ flowBeginItem(item); },
+    onStop:function(){ flowStopAll(); }
+  });
+}
+/* 次のワンセットへ。キューが終わったら、やったことないものを自動で選ぶ */
+function flowAdvance(){
+  if (typeof playQueue !== "undefined" && queueIndex + 1 < playQueue.length){
+    openFlowItem(queueIndex + 1);
+    return;
+  }
+  var next = pickNextFlowItem(flowState.item);
+  if (typeof playQueue === "undefined" || !playQueue.length){
+    startFlow([next], lt(t("つぎつぎ あそぶ", "次々あそぶ"), "Keep Playing"));
+    return;
+  }
+  playQueue.push(next);
+  queueLabel = lt(t("つぎつぎ あそぶ", "次々あそぶ"), "Keep Playing");
+  openFlowItem(playQueue.length - 1);
+}
+function pickNextFlowItem(currentItem){
+  var preferDoman = !currentItem || currentItem.kind === "set";
+  function tier(item){
+    var key = flowItemKey(item);
+    if (!flowDoneToday(item) && !flowDoneEver(key)) return 0; /* やったことない */
+    if (!flowDoneToday(item)) return 1;                       /* 今日はまだ */
+    return 2;                                                  /* 今日やった */
+  }
+  function pickFrom(items){
+    if (!items.length) return null;
+    var best = Math.min.apply(null, items.map(tier));
+    var cands = items.filter(function(it){ return tier(it) === best; });
+    return cands[Math.floor(Math.random() * cands.length)];
+  }
+  var domanItems = ["quantity", "basic", "numbers", "eqDots", "eqNum"]
+    .map(function(m){ return {kind:"doman", mode:m}; });
+  var setPool = SETS.filter(function(s){ return recommended(s) && s.cards.length <= 24; });
+  if (!setPool.length) setPool = SETS.filter(recommended);
+  if (currentItem && currentItem.kind === "set"){
+    var cur = setById(currentItem.id);
+    var otherSubject = setPool.filter(function(s){
+      return s.id !== currentItem.id && (!cur || s.subject !== cur.subject);
+    });
+    if (otherSubject.length) setPool = otherSubject;
+  }
+  var setItems = setPool.map(function(s){ return {kind:"set", id:s.id}; });
+  var first = preferDoman ? pickFrom(domanItems) : pickFrom(setItems);
+  var second = preferDoman ? pickFrom(setItems) : pickFrom(domanItems);
+  /* やったことない方を優先しつつ、カードとドッツを交互に */
+  if (first && second && tier(second) < tier(first)) return second;
+  return first || second || {kind:"doman", mode:"quantity"};
+}
+document.addEventListener("click", function(e){
+  if (e.target && e.target.id === "flowStop") flowStopAll();
+});
+
 
 /* ---------- ホームのゲージ ---------- */
 function renderRewardHome(){
@@ -3849,8 +4293,8 @@ function showView(name){
   });
   window.scrollTo({top:0});
 }
-function goHome(){ clearQueue(); stopStorySpeech(); stopPlay(); clearTimeout(gameTimer); stopSpeech(); if (typeof stopDoman === "function") stopDoman(); renderHome(); showView("home"); }
-function goLibrary(){ clearQueue(); stopStorySpeech(); stopPlay(); clearTimeout(gameTimer); stopSpeech(); if (typeof stopDoman === "function") stopDoman(); renderLibrary(); showView("library"); }
+function goHome(){ flowClear(); clearQueue(); stopStorySpeech(); stopPlay(); clearTimeout(gameTimer); stopSpeech(); if (typeof stopDoman === "function") stopDoman(); renderHome(); showView("home"); }
+function goLibrary(){ flowClear(); clearQueue(); stopStorySpeech(); stopPlay(); clearTimeout(gameTimer); stopSpeech(); if (typeof stopDoman === "function") stopDoman(); renderLibrary(); showView("library"); }
 
 document.querySelectorAll("[data-back]").forEach(function(b){
   b.addEventListener("click", function(){ goHome(); });
@@ -3859,7 +4303,8 @@ $("setBack").addEventListener("click", function(){
   if (returnView === "library") goLibrary(); else goHome();
 });
 $("printBack").addEventListener("click", function(){
-  if (printReturn === "set" && currentSet) openSet(currentSet.id, null, true);
+  if (printReturn === "set" && currentSet)
+    openSet(currentSet.id, null, true, {manualReturn:true});
   else goLibrary();
 });
 
@@ -3908,16 +4353,30 @@ function todayMenuDomanModes(){
   return pool.slice(0, 3);
 }
 function openTodayDoman(mode){
-  clearQueue(); stopStorySpeech(); stopPlay(); clearTimeout(gameTimer); stopSpeech();
-  showView("doman");
-  domanSwitchMode(mode);
-  /* タップですぐ始まる：フレーム再生の項目はそのまま再生する */
-  if (mode !== "compare" && mode !== "kashan" && doman.frames.length){
-    doman.pos = 0;
-    domanPlayFrames();
+  stopStorySpeech();
+  startFlow([{kind:"doman", mode:mode}],
+    lt(t("きょうのメニュー", "今日のメニュー"), "Today's Menu"));
+}
+/* 今日のメニュー6項目をワンセット単位で次々と。
+   押した項目から始めて、今日まだの項目を順に、終わったら未実施へ自動で続く */
+var todayMenuItemsCache = [];
+function startTodayFlow(startIdx){
+  stopStorySpeech();
+  var items = todayMenuItemsCache.slice();
+  if (!items.length) return;
+  var ordered;
+  if (startIdx >= 0 && items[startIdx]){
+    ordered = [items[startIdx]];
+    for (var k = 1; k < items.length; k++){
+      var it = items[(startIdx + k) % items.length];
+      if (!flowDoneToday(it)) ordered.push(it);
+    }
+  } else {
+    ordered = items.filter(function(it){ return !flowDoneToday(it); });
+    if (!ordered.length) ordered = items;
   }
-  var wrap = $("domanStageWrap");
-  if (wrap && wrap.scrollIntoView) wrap.scrollIntoView({behavior:"smooth", block:"start"});
+  returnView = "home";
+  startFlow(ordered, lt(t("きょうのメニュー", "今日のメニュー"), "Today's Menu"));
 }
 var PASTEL_TONES = ["tone-white","tone-sky","tone-cream","tone-mint","tone-pink","tone-lav"];
 function setCardHTML(set, matchNames){
@@ -3969,14 +4428,18 @@ function renderHome(){
   var menuTones = ["pop-pink", "pop-blue", "pop-yellow", "pop-green", "pop-purple", "pop-orange"];
   $("todayTitle").textContent = t("きょうのメニュー","今日のメニュー");
   $("todayDate").textContent = (new Date().getMonth()+1)+t("がつ","月")+(new Date().getDate())+t("にち","日");
-  $("todayAllLabel").textContent = t("カード ぜんぶ あそぶ","カード全部あそぶ");
-  $("todayAllSub").textContent = t("カード3つ つづけて再生","カード3つ続けて再生");
+  $("todayAllLabel").textContent = t("ぜんぶ あそぶ","全部あそぶ");
+  $("todayAllSub").textContent = t("6つ つづけて・シール6まい","6つ続けて・シール6枚");
   /* カードセット3つとドッツ3つを交互に並べる（全部で6項目） */
   var menuItems = [];
   for (var mi = 0; mi < 3; mi++){
     if (menuSets[mi]) menuItems.push({kind:"set", set:menuSets[mi]});
     if (menuDoman[mi]) menuItems.push({kind:"doman", mode:menuDoman[mi]});
   }
+  todayMenuItemsCache = menuItems.map(function(it){
+    return it.kind === "set" ? {kind:"set", id:it.set.id}
+                             : {kind:"doman", mode:it.mode};
+  });
   $("todayGrid").innerHTML = menuItems.map(function(item, idx){
     var tone = menuTones[idx % menuTones.length];
     var num = '<span class="tm-num" aria-hidden="true">'+(idx + 1)+'</span>';
@@ -3988,7 +4451,7 @@ function renderHome(){
       var dSub = lang === "en" && enMode ? enMode[1] : jaMode.sub;
       var dIcon = TODAY_DOMAN_ICONS[mode] || "🔴";
       var dIconLen = Array.from(dIcon.replace(/[\u200d\ufe0f]/g, "")).length;
-      return '<button type="button" class="today-pop '+tone+'" data-today-doman="'+mode+'" aria-label="'
+      return '<button type="button" class="today-pop '+tone+'" data-today-doman="'+mode+'" data-today-idx="'+idx+'" aria-label="'
         + esc(lt("ドッツ・", "Dots: ") + dLabel + lt("。おすと すぐ はじまるよ", ". Tap to start")) + '">'
         + num
         + (rewardDoneToday("doman:" + mode) ? '<span class="tm-done" aria-hidden="true">★</span>' : '')
@@ -4003,9 +4466,9 @@ function renderHome(){
     var iconLen = iconText.indexOf("\u200d") !== -1 ? 1
       : Array.from(iconText.replace(/[\u200d\ufe0f]/g, "")).length;
     var label = subjectName(set.subject) + "・" + setTitle(set) + "・" + set.cards.length
-      + t("まい。おすと ぱらぱらカードが はじまるよ","枚。押すとぱらぱらカードが始まるよ");
+      + t("まい。おすと カードと ゲームが はじまるよ","枚。押すとカードとゲームが始まるよ");
     var thumb = setThumbHTML(set, "tm-icon");
-    return '<button type="button" class="today-pop '+tone+'" data-today-set="'+set.id+'" aria-label="'+esc(label)+'">'
+    return '<button type="button" class="today-pop '+tone+'" data-today-set="'+set.id+'" data-today-idx="'+idx+'" aria-label="'+esc(label)+'">'
       + num
       + (rewardDoneToday("set:" + set.id) ? '<span class="tm-done" aria-hidden="true">★</span>' : '')
       + (thumb || '<span class="tm-icon'+(iconLen > 1 ? " long" : "")+'" aria-hidden="true">'+esc(iconText)+'</span>')
@@ -4016,17 +4479,15 @@ function renderHome(){
   }).join("");
   $("todayGrid").querySelectorAll("[data-today-set]").forEach(function(b){
     b.addEventListener("click", function(){
-      returnView = "home";
-      startQueue([b.dataset.todaySet], lt(t("きょうのメニュー","今日のメニュー"), "Today's Menu"));
+      startTodayFlow(parseInt(b.dataset.todayIdx, 10) || 0);
     });
   });
   $("todayGrid").querySelectorAll("[data-today-doman]").forEach(function(b){
-    b.addEventListener("click", function(){ openTodayDoman(b.dataset.todayDoman); });
+    b.addEventListener("click", function(){
+      startTodayFlow(parseInt(b.dataset.todayIdx, 10) || 0);
+    });
   });
-  $("todayAllBtn").onclick = function(){
-    returnView = "home";
-    startQueue(menuSets.map(function(s){ return s.id; }), lt(t("きょうのメニュー","今日のメニュー"), "Today's Menu"));
-  };
+  $("todayAllBtn").onclick = function(){ startTodayFlow(-1); };
 
   var month = new Date().getMonth();
   $("monthHeading").innerHTML = t((month+1)+"がつのカード",(month+1)+"月のカード")
@@ -4092,8 +4553,8 @@ function renderHome(){
   if (lang === "en"){
     $("todayTitle").textContent = "Today's Menu";
     $("todayDate").textContent = (new Date().getMonth()+1) + "/" + new Date().getDate();
-    $("todayAllLabel").textContent = "Play All";
-    $("todayAllSub").textContent = "3 sets in a row";
+    $("todayAllLabel").textContent = "Play All 6";
+    $("todayAllSub").textContent = "6 in a row · 6 stickers";
     $("monthHeading").innerHTML = "Cards of the Month <small>Recommended sets</small>";
     $("subjectHeading").textContent = "Choose a Subject";
     $("allMenusHeading").innerHTML = "All Cards <small>" + SETS.length + " sets</small>";
@@ -4113,6 +4574,7 @@ function renderHome(){
 
 /* ---------- 森の入口：今日の5まい・タイル・あした・あそび ---------- */
 var playQueue = [], queueIndex = -1, queueLabel = "", openingQueue = false;
+var queuePlannedTotal = 0, queuePassive = false;
 var playSetId = "r-vegfruit";
 function seededSets(dayOffset, count, filterFn){
   var d = new Date(); d.setDate(d.getDate() + dayOffset);
@@ -4130,44 +4592,63 @@ function todayFive(){ return seededSets(0, 5); }
 function tomorrowFive(){ return seededSets(1, 5); }
 function clearQueue(){
   playQueue = []; queueIndex = -1; queueLabel = "";
+  queuePlannedTotal = 0; queuePassive = false;
   var b = $("queueBanner"); if (b) b.classList.add("hidden");
 }
 function updateQueueBanner(){
   var b = $("queueBanner");
-  if (!playQueue.length){ b.classList.add("hidden"); return; }
+  if (!b) return;
+  if (!playQueue.length || !flowState.active){ b.classList.add("hidden"); return; }
   b.classList.remove("hidden");
-  $("queueText").textContent = queueLabel + "　" + (queueIndex + 1) + " / " + playQueue.length
-    + (currentSet ? "　" + setTitle(currentSet) : "");
-  $("queueNext").style.display = queueIndex + 1 < playQueue.length ? "" : "none";
+  var frac = (queuePlannedTotal > 1 && queueIndex >= 0 && queueIndex < queuePlannedTotal)
+    ? "　" + (queueIndex + 1) + " / " + queuePlannedTotal : "";
+  $("queueText").textContent = queueLabel + frac
+    + "　" + flowItemLabel(flowState.item)
+    + "　" + flowStageLabel(flowState.stages[flowState.stageIndex]);
+  $("queueNext").textContent = lt(t("つぎへ ▶", "次へ ▶"), "Next ▶");
+  $("queueNext").style.display = "";
 }
-function openQueueItem(i){
+function openFlowItem(i){
+  if (!playQueue[i]) return;
   queueIndex = i;
   openingQueue = true;
   returnView = "home";
-  openSet(playQueue[i]);
+  flowBeginItem(playQueue[i]);
   openingQueue = false;
   updateQueueBanner();
-  startPlay();
+  updateFlowBar();
 }
-function startQueue(ids, label){
-  var clean = ids.filter(function(id){ return setById(id); });
+function openQueueItem(i){ openFlowItem(i); }
+function startFlow(items, label, opts){
+  opts = opts || {};
+  var clean = (items || []).filter(function(it){
+    return it && (it.kind === "doman" || setById(it.id));
+  });
   if (!clean.length) return false;
-  playQueue = clean; queueLabel = label;
-  openQueueItem(0);
+  playQueue = clean;
+  queueLabel = label || "";
+  queuePlannedTotal = clean.length;
+  queuePassive = !!opts.passive;
+  flowState.auto = true;
+  openFlowItem(0);
   return true;
 }
+function startQueue(ids, label, opts){
+  var items = ids.filter(function(id){ return setById(id); })
+    .map(function(id){ return {kind:"set", id:id}; });
+  return startFlow(items, label, opts);
+}
 function finishQueue(){
-  stopPlay(); stopSpeech();
   var label = queueLabel;
-  clearQueue();
+  flowStopAll();
   var b = $("queueBanner");
   b.classList.remove("hidden");
   $("queueText").textContent = label + t("、おしまい！ よくがんばったね","、おしまい！よくがんばったね");
   $("queueNext").style.display = "none";
 }
-$("queueStop").addEventListener("click", function(){ clearQueue(); stopPlay(); stopSpeech(); });
+$("queueStop").addEventListener("click", function(){ flowStopAll(); });
 $("queueNext").addEventListener("click", function(){
-  if (playQueue.length && queueIndex + 1 < playQueue.length) openQueueItem(queueIndex + 1);
+  if (flowState.active) flowAdvance();
 });
 function showHomeNotice(msg){
   var n = $("homeNotice");
@@ -4206,8 +4687,8 @@ document.querySelectorAll("[data-portal]").forEach(function(b){
       if (!recentSetIds(1).length) showHomeNotice(t("まだ記録がありません。カードであそぶと、ここに残るよ","まだ記録がありません。カードで遊ぶと、ここに残ります"));
       else scrollToId("recordHeading");
     }
-    else if (k === "story"){ stopPlay(); stopSpeech(); renderStory(); showView("story"); }
-    else if (k === "sound"){ stopPlay(); stopSpeech(); renderSound(); showView("sound"); }
+    else if (k === "story"){ flowClear(); clearQueue(); stopPlay(); stopSpeech(); renderStory(); showView("story"); }
+    else if (k === "sound"){ flowClear(); clearQueue(); stopPlay(); stopSpeech(); renderSound(); showView("sound"); }
     else if (k === "math5"){
       var mathSets = seededSets(0, 5, function(s){ return s.subject === "math" && recommended(s); });
       startQueue(mathSets.map(function(s){ return s.id; }), t("さんすう5まい","算数5まい"));
@@ -4219,7 +4700,7 @@ document.querySelectorAll("[data-portal]").forEach(function(b){
     }
     else if (k === "listen"){
       var month = new Date().getMonth();
-      startQueue(MONTH_PACKS[month].slice(), (month + 1) + t("がつの聞き流し","月の聞き流し"));
+      startQueue(MONTH_PACKS[month].slice(), (month + 1) + t("がつの聞き流し","月の聞き流し"), {passive:true});
     }
   });
 });
@@ -4431,23 +4912,97 @@ document.querySelectorAll("[data-story-tab]").forEach(function(b){
 
 /* ---------- おとあて（WebAudio） ---------- */
 var soundTab = "doremi", soundState = null, audioCtx = null;
+var toneAudio = null, toneUrlCache = {};
 var soundRunRight = 0, soundRewardShown = false;
 var NOTES = [
   {name:"ド", freq:261.63}, {name:"レ", freq:293.66}, {name:"ミ", freq:329.63},
   {name:"ファ", freq:349.23}, {name:"ソ", freq:392.00}, {name:"ラ", freq:440.00},
   {name:"シ", freq:493.88}, {name:"ド（たかい）", freq:523.25}
 ];
+/* おとの再生は HTMLAudio で行う。
+   iOS Safari では WebAudio の音がマナーモード（消音スイッチ）で消えてしまうが、
+   <audio> のメディア再生は消音スイッチの影響を受けずに鳴る。
+   音はその場で WAV を作って鳴らす（倍音を少し混ぜてスマホのスピーカーでも聞き取りやすく）。 */
+function toneWavUrl(notes){
+  var key = notes.map(function(n){
+    return Math.round(n.f) + ":" + (n.start || 0).toFixed(2) + ":"
+      + (n.dur || 0.8).toFixed(2) + ":" + (n.vol || 0.85);
+  }).join("|");
+  if (toneUrlCache[key]) return toneUrlCache[key];
+  var rate = 22050;
+  var total = 0;
+  notes.forEach(function(n){
+    total = Math.max(total, (n.start || 0) + (n.dur || 0.8));
+  });
+  total += 0.05;
+  var frames = Math.ceil(total * rate);
+  var buf = new ArrayBuffer(44 + frames * 2);
+  var view = new DataView(buf);
+  function wstr(off, str){
+    for (var i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i));
+  }
+  wstr(0, "RIFF"); view.setUint32(4, 36 + frames * 2, true); wstr(8, "WAVE");
+  wstr(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true); view.setUint32(24, rate, true);
+  view.setUint32(28, rate * 2, true); view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true); wstr(36, "data");
+  view.setUint32(40, frames * 2, true);
+  for (var i = 0; i < frames; i++){
+    var t = i / rate, sample = 0;
+    for (var j = 0; j < notes.length; j++){
+      var n = notes[j], start = n.start || 0, dur = n.dur || 0.8;
+      if (t < start || t > start + dur) continue;
+      var lt2 = t - start;
+      var env = Math.min(1, lt2 / 0.02) * Math.exp(-2.2 * lt2 / dur);
+      sample += (n.vol || 0.85) * env
+        * (Math.sin(2 * Math.PI * n.f * lt2)
+           + 0.28 * Math.sin(4 * Math.PI * n.f * lt2));
+    }
+    sample = Math.max(-1, Math.min(1, sample));
+    view.setInt16(44 + i * 2, Math.round(sample * 32767), true);
+  }
+  var url = URL.createObjectURL(new Blob([buf], {type:"audio/wav"}));
+  toneUrlCache[key] = url;
+  return url;
+}
+function playTonesWebAudio(notes){
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    var ctx = audioCtx;
+    function schedule(){
+      notes.forEach(function(n){
+        var t0 = ctx.currentTime + (n.start || 0);
+        var osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = "sine"; osc.frequency.value = n.f;
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(n.vol || 0.5, t0 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + (n.dur || 0.8));
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(t0); osc.stop(t0 + (n.dur || 0.8) + 0.05);
+      });
+    }
+    if (ctx.state === "suspended"){
+      var rp = ctx.resume();
+      if (rp && rp.then) rp.then(schedule, schedule);
+      else schedule();
+    } else schedule();
+  } catch(e){}
+}
+function playTones(notes){
+  try {
+    if (!toneAudio) toneAudio = new Audio();
+    toneAudio.pause();
+    toneAudio.src = toneWavUrl(notes);
+    toneAudio.volume = 1;
+    toneAudio.muted = false;
+    var p = toneAudio.play();
+    if (p && p.catch) p.catch(function(){ playTonesWebAudio(notes); });
+  } catch(e){ playTonesWebAudio(notes); }
+}
 function playTone(freq, when, dur){
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  if (audioCtx.state === "suspended") audioCtx.resume();
-  var t0 = audioCtx.currentTime + (when || 0);
-  var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-  osc.type = "sine"; osc.frequency.value = freq;
-  gain.gain.setValueAtTime(0.0001, t0);
-  gain.gain.exponentialRampToValueAtTime(0.32, t0 + 0.03);
-  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + (dur || 0.8));
-  osc.connect(gain); gain.connect(audioCtx.destination);
-  osc.start(t0); osc.stop(t0 + (dur || 0.8) + 0.05);
+  playTones([{f:freq, start:when || 0, dur:dur || 0.8, vol:0.85}]);
 }
 function newSoundRound(){
   if (soundTab === "doremi"){
@@ -4467,8 +5022,20 @@ function newSoundRound(){
 }
 function playSoundQuestion(){
   if (!soundState) newSoundRound();
-  if (soundTab === "doremi") playTone(soundState.answer.freq, 0, 1.0);
-  else { playTone(soundState.first, 0, 0.7); playTone(soundState.second, 0.85, 0.7); }
+  unlockSpeech();
+  if (soundTab === "doremi")
+    playTones([{f:soundState.answer.freq, start:0, dur:1.1, vol:0.9}]);
+  else
+    playTones([{f:soundState.first, start:0, dur:0.75, vol:0.9},
+               {f:soundState.second, start:0.9, dur:0.75, vol:0.9}]);
+  var btn = $("soundPlay");
+  if (btn){
+    var label = btn.textContent;
+    btn.textContent = lt(t("♪ なってるよ…", "♪ 鳴ってるよ…"), "♪ Playing…");
+    setTimeout(function(){
+      if (btn.isConnected) btn.textContent = label;
+    }, soundTab === "doremi" ? 1150 : 1750);
+  }
 }
 function renderSound(){
   document.querySelectorAll("[data-sound-tab]").forEach(function(b){
@@ -4494,6 +5061,11 @@ function renderSound(){
   body.innerHTML =
     '<p class="quiz-q">' + esc(question) + "</p>"
     + '<p class="quiz-sub">' + t("ボタンを おして おとを きいてね","ボタンを押して音を聞いてね") + "</p>"
+    + '<p class="hint" style="margin-top:2px;">'
+    + lt(t("音が聞こえないときは、マナーモード（消音）を切って音量を上げてね",
+           "音が聞こえないときは、マナーモード（消音）を切って音量を上げてね"),
+         "If you can't hear it, turn off silent mode and turn the volume up")
+    + "</p>"
     + '<div class="center"><button type="button" class="big-btn" id="soundPlay">♪ '
     + t("おとを きく","音を聞く") + "</button></div>"
     + '<div class="sound-choices">' + choicesHTML + "</div>"
@@ -4511,13 +5083,22 @@ function renderSound(){
       if (correct){ soundState.score++; soundRunRight++; }
       if (soundRunRight >= 3 && !soundRewardShown){
         soundRewardShown = true;
+        flowMarkDone("sound:" + soundTab);
         awardActivity("sound:" + soundTab, "おとあて", "Sound Quiz", {
-          delay:900,
+          delay:500,
+          auto:flowState.auto,
+          nextLabel:lt(t("つぎ！ ▶", "つぎ！ ▶"), "Next! ▶"),
+          onNext:function(){
+            soundRunRight = 0; soundRewardShown = false;
+            var next = pickNextFlowItem({kind:"doman", mode:"compare"});
+            startFlow([next], lt(t("つぎつぎ あそぶ", "次々あそぶ"), "Keep Playing"));
+          },
           onAgain:function(){
             soundRunRight = 0; soundRewardShown = false;
             var keep = {score:soundState.score, total:soundState.total};
             soundState = keep; newSoundRound(); renderSound(); playSoundQuestion();
-          }
+          },
+          onStop:function(){ flowStopAll(); }
         });
       }
       b.classList.add(correct ? "right" : "wrong");
@@ -4531,7 +5112,8 @@ function renderSound(){
         ? t("○ せいかい！ すごい！","○ 正解！すごい！")
         : t("こたえは「" + (soundTab === "doremi" ? soundState.answer.name : (soundState.answer === "first" ? "1つめ" : "2つめ")) + "」だよ",
             "答えは「" + (soundTab === "doremi" ? soundState.answer.name : (soundState.answer === "first" ? "1つめ" : "2つめ")) + "」だよ");
-      if (correct) { playTone(659.25, 0, 0.35); playTone(783.99, 0.16, 0.5); }
+      if (correct) playTones([{f:659.25, start:0, dur:0.35, vol:0.7},
+                              {f:783.99, start:0.16, dur:0.5, vol:0.7}]);
       $("soundNext").classList.remove("hidden");
       body.querySelector(".score").textContent = t("せいかい","正解") + " " + soundState.score + " / " + soundState.total;
     });
@@ -4683,17 +5265,50 @@ function choiceHTML(set, card, idx, caption){
     + '<span class="mark"></span></button>';
 }
 var quizRunRight = 0, quizRewardShown = false;
-function awardSetGame(againFn){
+/* ゲーム1段階が終わった。ワンセットの途中なら次の段階へ、
+   最後ならシールをもらって自動で次のワンセットへ */
+function awardSetGame(againFn, gameKey){
   if (!currentSet) return;
   var set = currentSet;
-  awardActivity("set:" + set.id, rewardSetLabelJa(set), rewardSetLabelEn(set),
-    {delay:900, onAgain:againFn});
+  var stage = flowState.stages[flowState.stageIndex];
+  if (flowState.active && stage && stage.type === "game"
+      && stage.setId === set.id && (!gameKey || stage.game === gameKey)){
+    if (gameKey === "memory" || gameKey === "order" || gameKey === "pair"){
+      var stageAtCall = stage;
+      setTimeout(function(){
+        if (flowState.active
+            && flowState.stages[flowState.stageIndex] === stageAtCall)
+          flowStageDone();
+      }, 900);
+    } else flowStageDone();
+    return;
+  }
+  if (!flowState.auto){
+    /* 「おしまい」のあとは自動で進めない。シールだけ渡す */
+    flowMarkDone("set:" + set.id);
+    awardActivity("set:" + set.id, rewardSetLabelJa(set), rewardSetLabelEn(set),
+      {delay:450, auto:false, onAgain:againFn,
+       onNext:function(){
+         startFlow([pickNextFlowItem({kind:"set", id:set.id})],
+           lt(t("つぎつぎ あそぶ", "次々あそぶ"), "Keep Playing"));
+       },
+       nextLabel:lt(t("つぎ！ ▶", "つぎ！ ▶"), "Next! ▶"),
+       onStop:function(){ flowStopAll(); }});
+    return;
+  }
+  /* 手動でゲームだけ始めた場合も、そのゲームの複数回の答えでワンセット完了 */
+  playQueue = [{kind:"set", id:set.id}];
+  queueIndex = 0;
+  queuePlannedTotal = 1;
+  queueLabel = lt(t("つぎつぎ あそぶ", "次々あそぶ"), "Keep Playing");
+  flowSetPlan({kind:"set", id:set.id},
+    [{type:"game", setId:set.id, game:gameKey || "quiz"}], 0);
+  flowItemComplete();
 }
-function startGame(key){
+function startGame(key, opts){
   if (!currentSet) return;
   if (key === "quiz"){ quizRunRight = 0; quizRewardShown = false; }
   gameToken++;
-  clearQueue();
   stopPlay(); clearTimeout(gameTimer); stopSpeech();
   markPlayed(currentSet.id);
   renderGameMenu(key);
@@ -4718,7 +5333,17 @@ function scheduleAfterSpeech(speech, ms, fn){
     if (token === gameToken) fn();
   });
 }
+/* 読み上げが終わるまで次へ進まない版（答えの声を途中で切らない） */
+function scheduleAfterSpeechEnd(speech, ms, fn){
+  var token = gameToken;
+  var speechWait = speech && speech.then
+    ? Promise.race([speech, waitMs(9000)]) : Promise.resolve();
+  Promise.all([waitMs(ms), speechWait]).then(function(){
+    if (token === gameToken) fn();
+  });
+}
 var quizState = {right:0, total:0};
+var quizQuestionToken = 0;
 /* 問題文・指示文は単語だけでなく、文まるごと読み上げる */
 function gameSpeak(jaText, enText){
   return speakText(lang === "en" ? enText : jaText,
@@ -4767,6 +5392,7 @@ function speakGameAnswer(set, card, kind, correct){
   return speakText(text, lang === "en" ? "en-US" : "ja-JP", {});
 }
 function gameQuiz(){
+  var myToken = ++quizQuestionToken;
   var set = currentSet;
   var answer = set.cards[Math.floor(Math.random()*set.cards.length)];
   var total = Math.min(age().quizChoices, set.cards.length);
@@ -4793,14 +5419,25 @@ function gameQuiz(){
         $("gameFeedback").textContent =
           lt(t("せいかい！ ","正解！ "), "That's right! ") + wordMain(set, answer);
         quizState.right++; quizState.total++; quizRunRight++;
-        speakGameAnswer(set, answer, "quiz", true);
-        if (quizRunRight >= 3 && !quizRewardShown){
-          quizRewardShown = true;
-          awardSetGame(function(){ quizRunRight = 0; quizRewardShown = false; gameQuiz(); });
-        }
+        var answerSpeech = speakGameAnswer(set, answer, "quiz", true);
         $("gameActions").innerHTML = '<button type="button" class="big-btn" id="gameNext">'
           + lt(t("つぎの問題 ▶","次の問題 ▶"), "Next question ▶") + '</button>';
         $("gameNext").addEventListener("click", gameQuiz);
+        if (quizRunRight >= 3 && !quizRewardShown){
+          quizRewardShown = true;
+          /* 答えの読み上げが終わってから、ほめて次の段階へ */
+          scheduleAfterSpeechEnd(answerSpeech, 1500, function(){
+            if (myToken === quizQuestionToken)
+              awardSetGame(function(){ quizRunRight = 0; quizRewardShown = false; gameQuiz(); }, "quiz");
+          });
+        } else {
+          /* 答えたら、読み上げのあと自動で次の問題へ（ボタンでも進める） */
+          scheduleAfterSpeechEnd(answerSpeech, 1500, function(){
+            if (myToken === quizQuestionToken && !$("view-set").classList.contains("hidden")
+                && !$("gameArea").classList.contains("hidden"))
+              gameQuiz();
+          });
+        }
       } else {
         btn.classList.add("wrong"); mark.textContent = "×";
         $("gameFeedback").textContent =
@@ -4825,8 +5462,11 @@ function gameMemory(){
   $("gameBody").innerHTML = '<div class="stage"><div class="hidden-card">？</div></div>';
   $("gameActions").innerHTML = '<button type="button" class="big-btn" id="gameStart">'
     + lt(t("はじめる ▶","始める ▶"), "Start ▶") + '</button>';
-  gameSpeak("よく見ておぼえてね", "Look carefully and remember!");
+  var memIntro = gameSpeak("よく見ておぼえてね", "Look carefully and remember!");
+  var memStarted = false;
   $("gameStart").addEventListener("click", function(){
+    if (memStarted) return;
+    memStarted = true;
     var targets = pickCards(set, count);
     var i = 0;
     $("gameActions").innerHTML = "";
@@ -4875,7 +5515,7 @@ function gameMemory(){
                   : t("ぜんぶ見つけたね！","全部見つけたね！");
                 $("gameActions").innerHTML = '<button type="button" class="big-btn" id="gameAgain">'+t("もう一度あそぶ","もう一度遊ぶ")+'</button>';
                 $("gameAgain").addEventListener("click", gameMemory);
-                awardSetGame(gameMemory);
+                awardSetGame(gameMemory, "memory");
               } else {
                 $("gameFeedback").textContent = t("いいね！あと ","いいね！あと ") + (targets.length - found) + t("枚","枚");
               }
@@ -4889,6 +5529,11 @@ function gameMemory(){
       }
     })();
   });
+  if (flowState.active)
+    scheduleAfterSpeechEnd(memIntro, 900, function(){
+      var b = $("gameStart");
+      if (b && !memStarted) b.click();
+    });
 }
 
 /* じゅんばん記憶 */
@@ -4902,8 +5547,11 @@ function gameOrder(){
   $("gameBody").innerHTML = '<div class="stage"><div class="hidden-card">？</div></div>';
   $("gameActions").innerHTML = '<button type="button" class="big-btn" id="gameStart">'
     + lt(t("はじめる ▶","始める ▶"), "Start ▶") + '</button>';
-  gameSpeak("じゅんばんをおぼえてね", "Remember the order!");
+  var ordIntro = gameSpeak("じゅんばんをおぼえてね", "Remember the order!");
+  var ordStarted = false;
   $("gameStart").addEventListener("click", function(){
+    if (ordStarted) return;
+    ordStarted = true;
     var sequence = pickCards(set, count);
     var i = 0;
     $("gameActions").innerHTML = "";
@@ -4952,7 +5600,7 @@ function gameOrder(){
                   : t("できたね！","できたね！");
                 $("gameActions").innerHTML = '<button type="button" class="big-btn" id="gameAgain">'+t("もう一度あそぶ","もう一度遊ぶ")+'</button>';
                 $("gameAgain").addEventListener("click", gameOrder);
-                awardSetGame(gameOrder);
+                awardSetGame(gameOrder, "order");
               } else {
                 $("gameFeedback").textContent = t("いいね！つぎは ","いいね！次は ") + (next+1) + t("ばんめ","番目");
               }
@@ -4971,6 +5619,11 @@ function gameOrder(){
       }
     })();
   });
+  if (flowState.active)
+    scheduleAfterSpeechEnd(ordIntro, 900, function(){
+      var b = $("gameStart");
+      if (b && !ordStarted) b.click();
+    });
 }
 
 /* ペアあそび */
@@ -5013,7 +5666,7 @@ function gamePair(){
             + "・" + moves + t("かいめくったよ","回めくったよ");
           if (matched === pairCount){
             $("gameFeedback").textContent = t("ぜんぶ見つけたね！すごい！","全部見つけたね！すごい！");
-            awardSetGame(gamePair);
+            awardSetGame(gamePair, "pair");
           }
         } else {
           lock = true;
@@ -5031,11 +5684,13 @@ function gamePair(){
 
 /* どこにあった？（位置記憶） */
 var posState = {round:0, right:0, rounds:5};
+var posRoundToken = 0;
 function gamePosition(){
   posState = {round:0, right:0, rounds:5};
   positionRound();
 }
 function positionRound(){
+  var myToken = ++posRoundToken;
   var set = currentSet;
   var count = Math.min(age().posCount, set.cards.length);
   var cells = pickCards(set, count);
@@ -5086,16 +5741,23 @@ function positionRound(){
           $("gameFeedback").textContent =
             lt(t("ここだったよ","ここだったよ"), "It was here");
         }
-        speakGameAnswer(set, target, "position", idx === targetIndex);
+        var posSpeech = speakGameAnswer(set, target, "position", idx === targetIndex);
         $("gameScore").textContent = t("せいかい ","正解 ") + posState.right + " / " + posState.rounds;
         if (posState.round >= posState.rounds){
           $("gameActions").innerHTML = '<button type="button" class="big-btn" id="gameAgain">'+t("もう一度あそぶ","もう一度遊ぶ")+'</button>';
           $("gameAgain").addEventListener("click", gamePosition);
           $("gameFeedback").textContent += "・" + posState.right + " / " + posState.rounds + t(" せいかい！"," 正解！");
-          awardSetGame(gamePosition);
+          scheduleAfterSpeechEnd(posSpeech, 1500, function(){
+            if (myToken === posRoundToken) awardSetGame(gamePosition, "position");
+          });
         } else {
           $("gameActions").innerHTML = '<button type="button" class="big-btn" id="gameNext">'+t("つぎの問題 ▶","次の問題 ▶")+'</button>';
           $("gameNext").addEventListener("click", positionRound);
+          scheduleAfterSpeechEnd(posSpeech, 1500, function(){
+            if (myToken === posRoundToken && !$("view-set").classList.contains("hidden")
+                && !$("gameArea").classList.contains("hidden"))
+              positionRound();
+          });
         }
       });
     });
@@ -5131,25 +5793,40 @@ function completeFlashRun(){
   flashRunDone = true;
   stopPlay();
   var set = currentSet;
-  var hasNext = playQueue.length && queueIndex + 1 < playQueue.length;
-  var queueDone = playQueue.length && !hasNext;
-  awardActivity("set:" + set.id, rewardSetLabelJa(set), rewardSetLabelEn(set), {
-    delay:250,
-    onNext: hasNext ? function(){ openQueueItem(queueIndex + 1); }
-      : queueDone ? function(){ finishQueue(); goHome(); } : null,
-    nextLabel: hasNext ? rt("つぎのセットへ ▶","次のセットへ ▶","Next set ▶")
-      : rt("もりへ もどる","森へ戻る","Back home"),
-    onAgain: function(){
-      resetFlashRun(); pos = 0; showFlash(true); startPlay();
-    },
-    onClose: queueDone ? function(){ finishQueue(); } : null
-  });
+  /* 見ただけではシールはもらえない。同じセットのゲーム（アウトプット）へ自動で進む */
+  var stage = flowState.stages[flowState.stageIndex];
+  if (flowState.active && stage && stage.type === "flash" && stage.setId === set.id){
+    flowStageDone();
+    return;
+  }
+  if (!flowState.auto) return; /* 「おしまい」のあとは手動で選ぶ */
+  playQueue = [{kind:"set", id:set.id}];
+  queueIndex = 0;
+  queuePlannedTotal = 1;
+  queueLabel = lt(t("つぎつぎ あそぶ", "次々あそぶ"), "Keep Playing");
+  flowSetPlan({kind:"set", id:set.id}, flowPlanForItem({kind:"set", id:set.id}), 0);
+  flowStageDone();
 }
-function openSet(id, gameKey, skipMark){
+function openSet(id, gameKey, skipMark, opts){
   var set = setById(id);
   if (!set) return;
-  if (!openingQueue) clearQueue();
+  opts = opts || {};
+  if (!opts.fromFlow && !openingQueue && !opts.manualReturn){
+    /* 手動で押したら、そのままインプット→アウトプットの流れが始まる */
+    playQueue = [{kind:"set", id:id}];
+    queueIndex = 0;
+    queuePlannedTotal = 1;
+    queuePassive = false;
+    queueLabel = lt(t("つぎつぎ あそぶ", "次々あそぶ"), "Keep Playing");
+    if (gameKey && gameKey !== "flash")
+      flowSetPlan({kind:"set", id:id},
+        [{type:"game", setId:id, game:gameKey}], 0);
+    else
+      flowSetPlan({kind:"set", id:id}, flowPlanForItem({kind:"set", id:id}), 0);
+  }
+  if (opts.manualReturn){ flowClear(); clearQueue(); }
   stopPlay(); clearTimeout(gameTimer); stopSpeech();
+  if (typeof stopDoman === "function") stopDoman();
   currentSet = set;
   deck = set.cards.slice();
   pos = 0;
@@ -5160,8 +5837,13 @@ function openSet(id, gameKey, skipMark){
   updateSetFav();
   renderGameMenu(gameKey || "flash");
   showView("set");
-  if (gameKey && gameKey !== "flash") startGame(gameKey);
-  else showFlash(false);
+  if (gameKey && gameKey !== "flash") startGame(gameKey, {fromFlow:!!opts.fromFlow});
+  else {
+    showFlash(false);
+    /* 押したら再生が自動で始まる（印刷から戻ったときだけ手動） */
+    if (!opts.manualReturn) startPlay();
+  }
+  updateFlowBar();
 }
 function updateSetFav(){
   var fav = currentSet && isFav(currentSet.id);
@@ -5194,8 +5876,36 @@ function renderGameMenu(active){
   }).join("");
   $("gameMenu").querySelectorAll("[data-game]").forEach(function(b){
     b.addEventListener("click", function(){
-      if (b.dataset.game === "flash"){ stopPlay(); clearTimeout(gameTimer); stopSpeech(); renderGameMenu("flash"); showFlash(false); }
-      else startGame(b.dataset.game);
+      if (!currentSet) return;
+      if (b.dataset.game === "flash"){
+        /* フラッシュを押したら最初から再生し、アウトプットへつなぐ */
+        if (flowState.active && flowState.item && flowState.item.kind === "set"
+            && flowState.item.id === currentSet.id && !flowState.passive){
+          flowSetPlan(flowState.item, flowPlanForItem(flowState.item), 0);
+        } else {
+          playQueue = [{kind:"set", id:currentSet.id}];
+          queueIndex = 0; queuePlannedTotal = 1; queuePassive = false;
+          queueLabel = lt(t("つぎつぎ あそぶ", "次々あそぶ"), "Keep Playing");
+          flowSetPlan({kind:"set", id:currentSet.id},
+            flowPlanForItem({kind:"set", id:currentSet.id}), 0);
+        }
+        stopPlay(); clearTimeout(gameTimer); stopSpeech();
+        renderGameMenu("flash");
+        pos = 0; resetFlashRun(); showFlash(false); startPlay();
+        updateFlowBar();
+      } else {
+        /* ゲームを直接選んだら、そのゲームをやってシール→次へ */
+        if (!(flowState.active && flowState.item && flowState.item.kind === "set"
+              && flowState.item.id === currentSet.id)){
+          playQueue = [{kind:"set", id:currentSet.id}];
+          queueIndex = 0; queuePlannedTotal = 1; queuePassive = false;
+          queueLabel = lt(t("つぎつぎ あそぶ", "次々あそぶ"), "Keep Playing");
+        }
+        flowSetPlan({kind:"set", id:currentSet.id},
+          [{type:"game", setId:currentSet.id, game:b.dataset.game}], 0);
+        startGame(b.dataset.game, {fromFlow:true});
+        updateFlowBar();
+      }
     });
   });
 }
@@ -5288,7 +5998,19 @@ function stopPlay(){
   var btn = $("playBtn");
   if (btn) btn.textContent = t("▶ じどうでめくる","▶ 自動でめくる");
 }
-$("playBtn").addEventListener("click", function(){ if (playing) { stopPlay(); stopSpeech(); updateQueueBanner(); noteFlashSeen(true); } else startPlay(); });
+$("playBtn").addEventListener("click", function(){
+  if (playing){ stopPlay(); stopSpeech(); updateQueueBanner(); noteFlashSeen(true); return; }
+  if (flashRunDone){ resetFlashRun(); pos = 0; showFlash(false); }
+  if (!flowState.active && currentSet){
+    playQueue = [{kind:"set", id:currentSet.id}];
+    queueIndex = 0; queuePlannedTotal = 1; queuePassive = false;
+    queueLabel = lt(t("つぎつぎ あそぶ", "次々あそぶ"), "Keep Playing");
+    flowSetPlan({kind:"set", id:currentSet.id},
+      flowPlanForItem({kind:"set", id:currentSet.id}), 0);
+  }
+  startPlay();
+  updateFlowBar();
+});
 $("nextBtn").addEventListener("click", function(){ stopPlay(); step(1); });
 $("prevBtn").addEventListener("click", function(){ stopPlay(); step(-1); });
 $("cardVisual").addEventListener("click", function(){ if (!playing) step(1); });
@@ -5332,6 +6054,7 @@ segWire("textSeg", "text", function(v){ textOn = v === "on"; showCard(false); })
 function openPrint(id){
   var set = setById(id);
   if (!set) return;
+  flowClear(); clearQueue();
   stopPlay(); clearTimeout(gameTimer); stopSpeech();
   currentSet = set;
   $("printTitle").textContent = setTitle(set) + t("（いんさつよう）","（印刷用）");
@@ -5397,7 +6120,8 @@ function applyLangUI(){
   if (ageBtns[1]) ageBtns[1].textContent = en ? "Elementary" : "小学生";
   $("speakBtn").textContent = en ? "Listen again" : t("もう一度きく","もう一度聞く");
   $("shuffleBtn").textContent = en ? "Shuffle" : "シャッフル";
-  $("queueStop").textContent = en ? "■ Stop All" : "■ ぜんぶ とめる";
+  $("queueStop").textContent = en ? "■ Stop" : "■ おしまい";
+  var fs = $("flowStop"); if (fs) fs.textContent = en ? "■ Stop" : "■ おしまい";
   $("setBack").textContent = en ? "‹ Back" : t("‹ もどる","‹ 戻る");
   $("setPrint").textContent = en ? "Print" : t("いんさつ用表示","印刷用表示");
   $("flashHint").textContent = en ? "Tap the card for the next one" : t("カードをタップすると次のカードへすすみます","カードをタップすると次のカードへ進みます");
@@ -5411,6 +6135,7 @@ function setLangMode(next){
   domanLang = lang === "en" ? "en" : "ja";
   saveJSON("asobiCards.lang", lang);
   saveJSON("asobiCards.domanLang", domanLang);
+  flowClear(); clearQueue();
   stopPlay(); clearTimeout(gameTimer); stopSpeech();
   if (typeof stopDoman === "function") stopDoman();
   renderLangModeSegs();
@@ -5463,6 +6188,7 @@ $("ageSeg").addEventListener("click", function(e){
   var btn = e.target.closest("button");
   if (!btn || btn.dataset.age === ageMode) return;
   ageMode = btn.dataset.age;
+  flowClear(); clearQueue();
   stopPlay(); clearTimeout(gameTimer); stopSpeech();
   speed = ageSpeeds[ageMode];
   renderSpeedSeg();
@@ -5993,14 +6719,45 @@ function completeDomanRun(){
       || doman.mode === "compare" || doman.mode === "kashan") return;
   domanRunDone = true;
   var mode = doman.mode;
-  var ja = (DOMAN_MODES[mode] || {}).label || "ドッツ";
-  var en = ((typeof DOMAN_MODES_EN !== "undefined" && DOMAN_MODES_EN[mode]) || [])[0] || "Dots";
-  awardActivity("doman:" + mode, ja, en, {
-    delay:350,
-    onAgain:function(){
-      domanSeen = {}; domanRunDone = false; doman.pos = 0; domanPlayFrames();
-    }
-  });
+  /* 見ただけではシールはもらえない。答える問題（アウトプット）へ自動で進む */
+  var stage = flowState.stages[flowState.stageIndex];
+  if (flowState.active && stage && stage.type === "doman" && stage.mode === mode){
+    flowStageDone();
+    return;
+  }
+  if (!flowState.auto) return;
+  playQueue = [{kind:"doman", mode:mode}];
+  queueIndex = 0; queuePlannedTotal = 1; queuePassive = false;
+  queueLabel = lt(t("つぎつぎ あそぶ", "次々あそぶ"), "Keep Playing");
+  flowSetPlan({kind:"doman", mode:mode}, flowPlanForItem({kind:"doman", mode:mode}), 0);
+  flowStageDone();
+}
+/* ドッツのアウトプット1段階が終わった */
+function flowDomanOutputDone(mode){
+  var stage = flowState.stages[flowState.stageIndex];
+  if (flowState.active && stage && stage.type === "doman" && stage.mode === mode){
+    flowStageDone();
+    return;
+  }
+  if (!flowState.auto){
+    flowMarkDone("doman:" + mode);
+    awardActivity("doman:" + mode, DOMAN_MODES[mode].label, DOMAN_MODES_EN[mode][0], {
+      delay:350, auto:false,
+      nextLabel:lt(t("つぎ！ ▶", "つぎ！ ▶"), "Next! ▶"),
+      onNext:function(){
+        startFlow([pickNextFlowItem({kind:"doman", mode:mode})],
+          lt(t("つぎつぎ あそぶ", "次々あそぶ"), "Keep Playing"));
+      },
+      onAgain:function(){ domanSwitchMode(mode); },
+      onStop:function(){ flowStopAll(); }
+    });
+    return;
+  }
+  playQueue = [{kind:"doman", mode:mode}];
+  queueIndex = 0; queuePlannedTotal = 1; queuePassive = false;
+  queueLabel = lt(t("つぎつぎ あそぶ", "次々あそぶ"), "Keep Playing");
+  flowSetPlan({kind:"doman", mode:mode}, [{type:"doman", mode:mode, need:1}], 0);
+  flowItemComplete();
 }
 function noteDomanSeen(){
   if (!doman.frames.length) return;
@@ -6321,7 +7078,7 @@ function domanNewProblem(){
     }
   }
   if (distractor === null) distractor = eq.answer + 4;
-  doman.problem = {eq:eq, choices:shuffled([eq.answer, distractor]), answered:false, message:""};
+  doman.problem = {eq:eq, choices:shuffled([eq.answer, distractor]), answered:false, message:"", ready:false};
   var sequence = eq.parts.concat(["＝"]);
   var frames = sequence.map(function(part){
     if (typeof part === "number"){
@@ -6336,11 +7093,17 @@ function domanNewProblem(){
   });
   /* 式を読み終えたら、問題文も文で読み上げる */
   frames[frames.length - 1].onDone = function(){
-    if (doman.mode === "problem")
-      domanSpeak(domanT("こたえは どっちかな？", "Which one is the answer?"),
-        {rate:0.95, pitch:1.02});
+    if (doman.mode !== "problem" || !doman.problem) return;
+    doman.problem.ready = true;
+    renderDomanPanel();
+    domanSpeak(domanT("こたえは どっちかな？", "Which one is the answer?"),
+      {rate:0.95, pitch:1.02});
+    var choicesEl = document.querySelector(".doman-choices");
+    if (choicesEl && choicesEl.scrollIntoView)
+      choicesEl.scrollIntoView({behavior:"smooth", block:"center"});
   };
-  domanSetFrames(frames, false);
+  /* 押したら式の再生が自動で始まる。読み終わったら答えを選ぶ */
+  domanSetFrames(frames, true);
 }
 function domanLoadNumbers(autoplay, how){
   var numbers;
@@ -6519,26 +7282,22 @@ function domanPickCompare(idx){
       : "こっちが " + domanNumReading(correctNum) + "で " + word + "ね",
       {rate:0.95, pitch:1.02});
   }
-  if (domanCompareAnswered >= 3 && !domanCompareRewardShown){
+  var compareStage = flowState.stages[flowState.stageIndex];
+  var compareNeed = (flowState.active && compareStage && compareStage.type === "doman"
+    && compareStage.mode === "compare" && compareStage.need) || 3;
+  if (domanCompareAnswered >= compareNeed && !domanCompareRewardShown){
     domanCompareRewardShown = true;
     clearTimeout(doman.gameTimer);
-    /* 答えの読み上げが終わってからごほうびを出す（声を途中で切らない） */
-    domanAfterSpeech(speech, 1700, 8000, function(){
-      awardActivity("doman:compare", DOMAN_MODES.compare.label,
-        DOMAN_MODES_EN.compare[0], {
-          delay:350,
-          onAgain:function(){
-            domanCompareAnswered = 0; domanCompareRewardShown = false;
-            domanNewCompare(true);
-          },
-          onClose:function(){ domanNewCompare(true); }
-        });
+    /* 答えの読み上げが終わってから次へ（声を途中で切らない） */
+    domanAfterSpeech(speech, 1500, 8000, function(){
+      domanCompareAnswered = 0; domanCompareRewardShown = false;
+      flowDomanOutputDone("compare");
     });
     return;
   }
   /* 自動で次の問題へ（つぎの問題ボタン・とめるでも操作できる）。
      答えの読み上げが終わるまでは次へ進まない。 */
-  domanAfterSpeech(speech, 3600, 8000, function(){
+  domanAfterSpeech(speech, 2400, 8000, function(){
     if (doman.mode === "compare" && doman.compare === g && !g.stopped && g.answered)
       domanNewCompare(true);
   });
@@ -6667,11 +7426,11 @@ function domanPickKashan(n){
       domanRenderKashan();
       var doneSpeech = domanSpeak(domanT("あったね！ よく見てたね", "You found them! Great looking!"), {rate:0.95, pitch:1.02});
       domanAfterSpeech(doneSpeech, 1400, 8000, function(){
-        awardActivity("doman:kashan", DOMAN_MODES.kashan.label,
-          DOMAN_MODES_EN.kashan[0], {
-            delay:350,
-            onAgain:function(){ domanNewKashan(true); }
-          });
+        var stage = flowState.stages[flowState.stageIndex];
+        if (flowState.active && stage && stage.type === "doman" && stage.mode === "kashan")
+          flowStageProgressDone(function(){ domanNewKashan(true); });
+        else
+          flowDomanOutputDone("kashan");
       });
     } else {
       g.feedback = domanLang === "en" ? "Found one! " + (g.targets.length - g.picked.length) + " more to go." : "あった！ あと" + (g.targets.length - g.picked.length) + "枚あるよ";
@@ -6700,13 +7459,7 @@ function domanWireGameButtons(){
       else if (act === "compare-speak") domanSpeak(domanCompareQuestionText(), {rate:0.95, pitch:1.02});
       else if (act === "compare-next") domanNewCompare(true);
       else if (act === "compare-stop"){
-        clearTimeout(doman.gameTimer);
-        cancelSpeech();
-        if (doman.compare){
-          doman.compare.stopped = true;
-          doman.compare.feedback = "とめたよ。つぎの問題で またあそべるよ";
-          domanRenderCompare();
-        }
+        flowStopAll();
       }
       else if (act === "kashan-pick") domanPickKashan(parseInt(btn.dataset.value, 10));
       else if (act === "kashan-speak") domanSpeak(domanKashanQuestionText(), {rate:0.95, pitch:1.02});
@@ -6714,9 +7467,7 @@ function domanWireGameButtons(){
       else if (act === "kashan-reshow") domanKashanReshow(true);
       else if (act === "kashan-next") domanNewKashan(true);
       else if (act === "kashan-stop"){
-        clearTimeout(doman.gameTimer);
-        cancelSpeech();
-        if (doman.kashan){ doman.kashan.phase = "idle"; domanRenderKashan(); }
+        flowStopAll();
       }
     });
   });
@@ -6961,7 +7712,8 @@ function domanPanelHTML(){
   }
   if (doman.mode === "problem"){
     var problem = doman.problem;
-    var choices = problem ? '<div class="doman-choices">' + problem.choices.map(function(n){
+    var choices = (problem && (problem.ready || problem.answered))
+      ? '<div class="doman-choices">' + problem.choices.map(function(n){
         var right = problem.answered && n === problem.eq.answer;
         return '<button type="button" class="doman-choice' + (right ? " right" : "")
           + '" data-action="problem-choice" data-value="' + n
@@ -7108,10 +7860,12 @@ function renderDomanPanel(){
 function domanReloadCurrent(autoplay){
   domanUpdateStageChrome();
   if (doman.mode === "compare"){
-    if (doman.compare) domanRenderCompare(); else domanNewCompare(false);
+    if (autoplay) domanNewCompare(true);
+    else if (doman.compare) domanRenderCompare(); else domanNewCompare(false);
   }
   else if (doman.mode === "kashan"){
-    if (doman.kashan && doman.kashan.phase !== "show" && doman.kashan.phase !== "reshow")
+    if (autoplay) domanNewKashan(true);
+    else if (doman.kashan && doman.kashan.phase !== "show" && doman.kashan.phase !== "reshow")
       domanRenderKashan();
     else domanNewKashan(false);
   }
@@ -7120,16 +7874,31 @@ function domanReloadCurrent(autoplay){
   else if (doman.mode === "basic") domanLoadBasic(autoplay, false);
   else if (doman.mode === "quantity") domanLoadQuantity(autoplay, "five");
   else if (doman.mode === "eqDots") domanLoadEqDots(autoplay, false);
-  else if (doman.mode === "problem"){ if (!doman.problem) domanNewProblem(); }
+  else if (doman.mode === "problem"){
+    if (!doman.problem || doman.problem.answered || autoplay) domanNewProblem();
+  }
   else if (doman.mode === "numbers") domanLoadNumbers(autoplay, "five");
   else if (doman.mode === "eqNum") domanLoadEqNum(autoplay, false);
   else if (doman.mode === "words") domanLoadWords(autoplay);
   else if (doman.mode === "knowledge") domanLoadKnowledge(autoplay);
 }
-function domanSwitchMode(mode){
+function domanSwitchMode(mode, opts){
+  opts = opts || {};
   stopDoman();
   doman.mode = mode;
   domanCompareAnswered = 0; domanCompareRewardShown = false;
+  if (!opts.fromFlow){
+    if (mode === "guide"){
+      flowClear(); clearQueue();
+    } else {
+      /* 手動で押したら再生が自動で始まり、アウトプットまでつながる */
+      playQueue = [{kind:"doman", mode:mode}];
+      queueIndex = 0; queuePlannedTotal = 1; queuePassive = false;
+      queueLabel = lt(t("つぎつぎ あそぶ", "次々あそぶ"), "Keep Playing");
+      flowSetPlan({kind:"doman", mode:mode},
+        flowPlanForItem({kind:"doman", mode:mode}), 0);
+    }
+  }
   if (mode === "quantity" && doman.range[0] === 0 && doman.range[1] === 100){
     /* 数量は大きい量を中心に */
     doman.range = [51, 100];
@@ -7139,20 +7908,22 @@ function domanSwitchMode(mode){
   renderDomanNav();
   $("domanStageWrap").classList.toggle("hidden", mode === "guide");
   domanUpdateStageChrome();
+  /* どのドッツも、押したら再生が自動で始まる */
   if (mode === "compare") domanNewCompare(true);
   else if (mode === "kashan") domanNewKashan(true);
-  else if (mode === "today") domanLoadToday(false, false);
-  else if (mode === "count") domanLoadCount(false);
-  else if (mode === "basic") domanLoadBasic(false, true);
-  else if (mode === "quantity") domanLoadQuantity(false, "five");
-  else if (mode === "eqDots") domanLoadEqDots(false, true);
+  else if (mode === "today") domanLoadToday(true, false);
+  else if (mode === "count") domanLoadCount(true);
+  else if (mode === "basic") domanLoadBasic(true, true);
+  else if (mode === "quantity") domanLoadQuantity(true, "five");
+  else if (mode === "eqDots") domanLoadEqDots(true, true);
   else if (mode === "problem") domanNewProblem();
-  else if (mode === "numbers") domanLoadNumbers(false, "five");
-  else if (mode === "eqNum") domanLoadEqNum(false, true);
-  else if (mode === "words") domanLoadWords(false);
-  else if (mode === "knowledge") domanLoadKnowledge(false);
+  else if (mode === "numbers") domanLoadNumbers(true, "five");
+  else if (mode === "eqNum") domanLoadEqNum(true, true);
+  else if (mode === "words") domanLoadWords(true);
+  else if (mode === "knowledge") domanLoadKnowledge(true);
   renderDomanPanel();
-  window.scrollTo({top:0});
+  if (!opts.fromFlow) window.scrollTo({top:0});
+  updateFlowBar();
 }
 function domanPanelAction(action, value, kind){
   if (action === "compare-level"){
@@ -7173,29 +7944,20 @@ function domanPanelAction(action, value, kind){
   }
   else if (action === "kashan-start" || action === "kashan-next") domanNewKashan(true);
   else if (action === "game-stop"){
-    clearTimeout(doman.gameTimer);
-    cancelSpeech();
-    if (doman.mode === "compare" && doman.compare){
-      doman.compare.stopped = true;
-      doman.compare.feedback = "とめたよ。つぎの問題で またあそべるよ";
-      domanRenderCompare();
-    } else if (doman.mode === "kashan" && doman.kashan){
-      doman.kashan.phase = "idle";
-      domanRenderKashan();
-    }
+    flowStopAll();
   }
   else if (action === "count-kind"){
-    doman.countKind = value; domanLoadCount(false); renderDomanPanel();
+    doman.countKind = value; domanLoadCount(true); renderDomanPanel();
   }
   else if (action === "count-to"){
     doman.countTo = parseInt(value, 10) || 100;
     if (doman.countFrom > doman.countTo) doman.countFrom = 1;
-    domanLoadCount(false); renderDomanPanel();
+    domanLoadCount(true); renderDomanPanel();
   }
   else if (action === "count-from"){
     doman.countFrom = parseInt(value, 10) || 1;
     if (doman.countFrom > doman.countTo) doman.countTo = 100;
-    domanLoadCount(false); renderDomanPanel();
+    domanLoadCount(true); renderDomanPanel();
   }
   else if (action === "count-speed"){
     doman.countSpeed = value;
@@ -7226,8 +7988,8 @@ function domanPanelAction(action, value, kind){
   else if (action === "range"){
     var parts = value.split("-");
     doman.range = [parseInt(parts[0], 10), parseInt(parts[1], 10)];
-    if (doman.mode === "numbers") domanLoadNumbers(false, "five");
-    else domanLoadQuantity(false, "five");
+    if (doman.mode === "numbers") domanLoadNumbers(true, "five");
+    else domanLoadQuantity(true, "five");
     renderDomanPanel();
   }
   else if (action === "answer-toggle"){
@@ -7247,8 +8009,8 @@ function domanPanelAction(action, value, kind){
   }
   else if (action === "level"){
     doman.eqLevel = value;
-    if (doman.mode === "eqDots") domanLoadEqDots(false, true);
-    else if (doman.mode === "eqNum") domanLoadEqNum(false, true);
+    if (doman.mode === "eqDots") domanLoadEqDots(true, true);
+    else if (doman.mode === "eqNum") domanLoadEqNum(true, true);
     else if (doman.mode === "problem") domanNewProblem();
     renderDomanPanel();
   }
@@ -7256,22 +8018,22 @@ function domanPanelAction(action, value, kind){
     if (doman.eqOps.indexOf(value) !== -1){
       if (doman.eqOps.length > 1) doman.eqOps = doman.eqOps.filter(function(op){ return op !== value; });
     } else doman.eqOps.push(value);
-    if (doman.mode === "eqDots") domanLoadEqDots(false, true);
-    else if (doman.mode === "eqNum") domanLoadEqNum(false, true);
+    if (doman.mode === "eqDots") domanLoadEqDots(true, true);
+    else if (doman.mode === "eqNum") domanLoadEqNum(true, true);
     else if (doman.mode === "problem") domanNewProblem();
     renderDomanPanel();
   }
   else if (action === "basic-level" || action === "basic-ops"){
     if (action === "basic-level") doman.basicLevel = value;
     else doman.basicOps = value;
-    if (doman.mode === "today"){ doman.todayEquations = domanMakeBasicEquations(3); domanLoadToday(false, false); }
-    else domanLoadBasic(false, true);
+    if (doman.mode === "today"){ doman.todayEquations = domanMakeBasicEquations(3); domanLoadToday(true, false); }
+    else domanLoadBasic(true, true);
     renderDomanPanel();
   }
   else if (action === "basic-repeat"){
     doman.basicRepeat = !doman.basicRepeat;
-    if (doman.mode === "today") domanLoadToday(false, false);
-    else domanLoadBasic(false, false);
+    if (doman.mode === "today") domanLoadToday(true, false);
+    else domanLoadBasic(true, false);
     renderDomanPanel();
   }
   else if (action === "basic-regenerate"){ domanLoadBasic(true, true); }
@@ -7279,8 +8041,8 @@ function domanPanelAction(action, value, kind){
     if (doman.mode === "eqNum") domanLoadEqNum(true, true);
     else domanLoadEqDots(true, true);
   }
-  else if (action === "eq-to-number"){ doman.mode = "eqNum"; renderDomanNav(); domanLoadEqNum(true, false); renderDomanPanel(); }
-  else if (action === "eq-to-dots"){ doman.mode = "eqDots"; renderDomanNav(); domanLoadEqDots(true, false); renderDomanPanel(); }
+  else if (action === "eq-to-number"){ domanSwitchMode("eqNum"); }
+  else if (action === "eq-to-dots"){ domanSwitchMode("eqDots"); }
   else if (action === "problem-new"){ domanNewProblem(); renderDomanPanel(); }
   else if (action === "problem-choice"){
     var problem = doman.problem;
@@ -7300,13 +8062,13 @@ function domanPanelAction(action, value, kind){
       caption:"問題解決", answerText:domanEquationText(problem.eq)
     }], false);
     renderDomanPanel();
-    /* 答えの読み上げが終わってからごほうびを出す */
-    domanAfterSpeech(answerSpeech, 1900, 8000, function(){
-      awardActivity("doman:problem", DOMAN_MODES.problem.label,
-        DOMAN_MODES_EN.problem[0], {
-          delay:350,
-          onAgain:function(){ domanNewProblem(); renderDomanPanel(); }
-        });
+    /* 答えの読み上げが終わってから、自動で次の問題／次の段階へ */
+    domanAfterSpeech(answerSpeech, 1700, 8000, function(){
+      var stage = flowState.stages[flowState.stageIndex];
+      if (flowState.active && stage && stage.type === "doman" && stage.mode === "problem")
+        flowStageProgressDone(function(){ domanNewProblem(); renderDomanPanel(); });
+      else
+        flowDomanOutputDone("problem");
     });
   }
   else if (action === "num-style"){
@@ -7322,24 +8084,22 @@ function domanPanelAction(action, value, kind){
         }
         return {kind:"number", n:n, style:doman.numStyle === "black" ? "black" : "red",
           speak:domanNumReading(n), duration:doman.speed, caption:"数字の認識", answerText:String(n)};
-      }), false);
-      doman.pos = Math.min(keepPos, doman.frames.length - 1);
-      domanShowFrame(false);
-    } else domanLoadNumbers(false, "five");
+      }), true);
+    } else domanLoadNumbers(true, "five");
     renderDomanPanel();
   }
-  else if (action === "word-kind"){ doman.wordKind = value; domanLoadWords(false); renderDomanPanel(); }
+  else if (action === "word-kind"){ doman.wordKind = value; domanLoadWords(true); renderDomanPanel(); }
   else if (action === "word-style"){
     doman.wordStyle = value;
     doman.frames.forEach(function(frame){ frame.style = value; });
     domanShowFrame(false);
     renderDomanPanel();
   }
-  else if (action === "word-cat"){ doman.wordCat = value; domanLoadWords(false); renderDomanPanel(); }
-  else if (action === "book"){ doman.bookIndex = parseInt(value, 10); domanLoadWords(false); renderDomanPanel(); }
+  else if (action === "word-cat"){ doman.wordCat = value; domanLoadWords(true); renderDomanPanel(); }
+  else if (action === "book"){ doman.bookIndex = parseInt(value, 10); domanLoadWords(true); renderDomanPanel(); }
   else if (action === "words-start"){ doman.pos = 0; domanPlayFrames(); }
   else if (action === "words-new"){ domanLoadWords(true); }
-  else if (action === "knowledge-cat"){ doman.knowledgeCat = value; domanLoadKnowledge(false); renderDomanPanel(); }
+  else if (action === "knowledge-cat"){ doman.knowledgeCat = value; domanLoadKnowledge(true); renderDomanPanel(); }
   else if (action === "knowledge-start"){ doman.pos = 0; domanPlayFrames(); }
   else if (action === "knowledge-new"){ domanLoadKnowledge(true); }
   else if (action === "fact-toggle"){
@@ -7364,6 +8124,11 @@ function domanPanelAction(action, value, kind){
     });
     doman.mode = "quantity";
     doman.range = [sets[0][0], sets[sets.length - 1][sets[sets.length - 1].length - 1]];
+    playQueue = [{kind:"doman", mode:"quantity"}];
+    queueIndex = 0; queuePlannedTotal = 1; queuePassive = false;
+    queueLabel = lt(t("つぎつぎ あそぶ", "次々あそぶ"), "Keep Playing");
+    flowSetPlan({kind:"doman", mode:"quantity"},
+      flowPlanForItem({kind:"doman", mode:"quantity"}), 0);
     renderDomanNav();
     domanUpdateStageChrome();
     $("domanStageWrap").classList.remove("hidden");
@@ -7392,20 +8157,36 @@ function updateDomanEntrance(){
   }
 }
 function openDoman(){
-  clearQueue(); stopStorySpeech(); stopPlay(); clearTimeout(gameTimer); stopSpeech();
-  renderDomanNav();
-  $("domanStageWrap").classList.toggle("hidden", doman.mode === "guide");
-  domanReloadCurrent(false);
-  renderDomanPanel();
+  stopStorySpeech(); stopPlay(); clearTimeout(gameTimer); stopSpeech();
   showView("doman");
+  if (doman.mode === "guide"){
+    flowClear(); clearQueue();
+    renderDomanNav();
+    $("domanStageWrap").classList.add("hidden");
+    renderDomanPanel();
+    return;
+  }
+  /* 入口を押したら、今のドッツの再生が自動で始まる */
+  domanSwitchMode(doman.mode);
 }
 $("domanEntrance").addEventListener("click", openDoman);
 $("domanPlay").addEventListener("click", function(){
   if (doman.playing) stopDoman();
   else {
-    if (doman.pos >= doman.frames.length - 1) doman.pos = 0;
+    if (doman.pos >= doman.frames.length - 1 || domanRunDone){
+      doman.pos = 0;
+      domanSeen = {}; domanRunDone = false;
+      if (!flowState.active && doman.mode !== "guide"){
+        playQueue = [{kind:"doman", mode:doman.mode}];
+        queueIndex = 0; queuePlannedTotal = 1; queuePassive = false;
+        queueLabel = lt(t("つぎつぎ あそぶ", "次々あそぶ"), "Keep Playing");
+        flowSetPlan({kind:"doman", mode:doman.mode},
+          flowPlanForItem({kind:"doman", mode:doman.mode}), 0);
+      }
+    }
     domanPlayFrames();
     $("domanStageWrap").scrollIntoView({behavior:"smooth", block:"start"});
+    updateFlowBar();
   }
 });
 $("domanPrev").addEventListener("click", function(){
@@ -7420,6 +8201,11 @@ $("domanNext").addEventListener("click", function(){
   if (doman.frames.length){
     doman.pos = (doman.pos + 1) % doman.frames.length;
     domanShowFrame(true);
+    if (doman.mode === "problem" && doman.problem
+        && doman.pos >= doman.frames.length - 1 && !doman.problem.ready){
+      doman.problem.ready = true;
+      renderDomanPanel();
+    }
   }
 });
 $("domanSpeak").addEventListener("click", function(){
