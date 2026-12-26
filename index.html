@@ -5775,6 +5775,31 @@ function domanWait(ms, token){
     })();
   });
 }
+/* 読み上げが終わってから次へ進むための待ち合わせ。
+   minMs は最低限あける間隔、capMs は声が終わらない異常時だけの打ち切り。 */
+function domanAfterSpeech(speech, minMs, capMs, fn){
+  var speechWait = speech
+    ? Promise.race([speech, waitMs(capMs || 8000)])
+    : Promise.resolve();
+  Promise.all([waitMs(minMs || 0), speechWait]).then(fn);
+}
+function domanSpeechCap(text){
+  /* 数字1つでも録音は1秒を超えることが多い。式まるごと・知識カードなど
+     長い読み上げを途中で切らないよう、文字数に応じて上限を伸ばす。 */
+  return Math.min(15000, Math.max(4500, 3000 + String(text || "").length * 450));
+}
+function domanPreloadNextSpeech(frame){
+  /* 次のカードの声を先に用意しておき、表示と同時に鳴り始められるようにする */
+  try {
+    if (!frame || !frame.speak || typeof voiceClipParts !== "function") return;
+    var isEn = /[A-Za-z]/.test(frame.speak)
+      && !/[\u3040-\u30ff\u4e00-\u9fff]/.test(frame.speak);
+    var files = voiceClipParts(frame.speak, isEn ? "en-US" : "ja-JP");
+    if (!files) return;
+    if (typeof voicePackUrl === "function")
+      files.forEach(function(f){ voicePackUrl(f); });
+  } catch(e){}
+}
 function stopDoman(){
   doman.playing = false;
   doman.token++;
@@ -5888,8 +5913,9 @@ function domanSetFrames(frames, autoplay){
   else {
     var first = frames[0];
     var numeric = first && ["dots","number","symbol","pair"].indexOf(first.kind) !== -1;
-    domanShowFrame(!!numeric);
+    return domanShowFrame(!!numeric);
   }
+  return null;
 }
 function domanPlayFrames(){
   if (!doman.frames.length) return;
@@ -5902,13 +5928,18 @@ function domanPlayFrames(){
     var frame = doman.frames[doman.pos];
     if (!frame){ stopDoman(); return; }
     var speech = domanShowFrame(true);
+    domanPreloadNextSpeech(doman.frames[doman.pos + 1]);
     var duration = frame.duration || doman.speed;
-    var startedWait = speech && speech.started
-      ? Promise.race([speech.started, waitMs(650)]).then(function(){ return waitMs(180); })
+    /* 表示時間と、読み上げが終わることの両方を待ってから次へ進む。
+       以前は声の「開始」だけ待って次へ進んでいたため、1枚1秒より長い
+       数字の録音（51〜100では日本語43/50・英語25/50が1秒超）が
+       次のカードの声に割り込まれて途中で切れ、最初と最後しか
+       聞こえなかった。数式・答え・ことば・知識カードも同じ。 */
+    var speechWait = speech
+      ? Promise.race([speech, waitMs(domanSpeechCap(frame.speak))])
+          .then(function(){ return waitMs(90); })
       : Promise.resolve();
-    if (frame.waitSpeech && speech)
-      startedWait = Promise.race([speech, waitMs(3000)]);
-    Promise.all([domanWait(duration, token), startedWait]).then(function(){
+    Promise.all([domanWait(duration, token), speechWait]).then(function(){
       if (!doman.playing || token !== doman.token) return;
       if (doman.pos >= doman.frames.length - 1){
         doman.playing = false;
@@ -6346,13 +6377,14 @@ function domanPickCompare(idx){
   g.answered = true;
   g.picked = idx;
   g.stopped = false;
+  var speech;
   if (domanLang === "en"){
     var enWord = g.ask === "big" ? "bigger" : "smaller";
     g.feedback = idx === correctIdx
       ? "That's right! " + correctNum + " is " + enWord + "."
       : "This one is " + correctNum + ". It is " + enWord + ".";
     domanRenderCompare();
-    domanSpeak(idx === correctIdx
+    speech = domanSpeak(idx === correctIdx
       ? "That's right! " + domanNumReadingEn(correctNum) + " is " + enWord + "."
       : "This one is " + domanNumReadingEn(correctNum) + ". It is " + enWord + ".",
       {rate:0.95, pitch:1.02});
@@ -6361,7 +6393,7 @@ function domanPickCompare(idx){
       ? "せいかい！ " + correctNum + "のほうが " + word + "ね"
       : "こっちが " + correctNum + "で " + word + "ね";
     domanRenderCompare();
-    domanSpeak(idx === correctIdx
+    speech = domanSpeak(idx === correctIdx
       ? "せいかい！ " + domanNumReading(correctNum) + "のほうが " + word + "ね"
       : "こっちが " + domanNumReading(correctNum) + "で " + word + "ね",
       {rate:0.95, pitch:1.02});
@@ -6369,22 +6401,26 @@ function domanPickCompare(idx){
   if (domanCompareAnswered >= 3 && !domanCompareRewardShown){
     domanCompareRewardShown = true;
     clearTimeout(doman.gameTimer);
-    awardActivity("doman:compare", DOMAN_MODES.compare.label,
-      DOMAN_MODES_EN.compare[0], {
-        delay:1700,
-        onAgain:function(){
-          domanCompareAnswered = 0; domanCompareRewardShown = false;
-          domanNewCompare(true);
-        },
-        onClose:function(){ domanNewCompare(true); }
-      });
+    /* 答えの読み上げが終わってからごほうびを出す（声を途中で切らない） */
+    domanAfterSpeech(speech, 1700, 8000, function(){
+      awardActivity("doman:compare", DOMAN_MODES.compare.label,
+        DOMAN_MODES_EN.compare[0], {
+          delay:350,
+          onAgain:function(){
+            domanCompareAnswered = 0; domanCompareRewardShown = false;
+            domanNewCompare(true);
+          },
+          onClose:function(){ domanNewCompare(true); }
+        });
+    });
     return;
   }
-  /* 自動で次の問題へ（つぎの問題ボタン・とめるでも操作できる） */
-  doman.gameTimer = setTimeout(function(){
-    if (doman.mode === "compare" && doman.compare === g && !g.stopped)
+  /* 自動で次の問題へ（つぎの問題ボタン・とめるでも操作できる）。
+     答えの読み上げが終わるまでは次へ進まない。 */
+  domanAfterSpeech(speech, 3600, 8000, function(){
+    if (doman.mode === "compare" && doman.compare === g && !g.stopped && g.answered)
       domanNewCompare(true);
-  }, 3600);
+  });
 }
 
 /* ---------- ドッツゲーム2：おめめでカシャン ---------- */
@@ -6500,12 +6536,14 @@ function domanPickKashan(n){
       g.phase = "done";
       g.feedback = domanT("あったね！ よく見てたね", "You found them! Great looking!");
       domanRenderKashan();
-      domanSpeak(domanT("あったね！ よく見てたね", "You found them! Great looking!"), {rate:0.95, pitch:1.02});
-      awardActivity("doman:kashan", DOMAN_MODES.kashan.label,
-        DOMAN_MODES_EN.kashan[0], {
-          delay:1400,
-          onAgain:function(){ domanNewKashan(true); }
-        });
+      var doneSpeech = domanSpeak(domanT("あったね！ よく見てたね", "You found them! Great looking!"), {rate:0.95, pitch:1.02});
+      domanAfterSpeech(doneSpeech, 1400, 8000, function(){
+        awardActivity("doman:kashan", DOMAN_MODES.kashan.label,
+          DOMAN_MODES_EN.kashan[0], {
+            delay:350,
+            onAgain:function(){ domanNewKashan(true); }
+          });
+      });
     } else {
       g.feedback = domanLang === "en" ? "Found one! " + (g.targets.length - g.picked.length) + " more to go." : "あった！ あと" + (g.targets.length - g.picked.length) + "枚あるよ";
       domanRenderKashan();
@@ -6516,12 +6554,13 @@ function domanPickKashan(n){
     /* 責めずに、もう一度見せてから選び直す */
     g.feedback = domanT("だいじょうぶ。もう一度、見てみよう", "That's okay. Let's look again.");
     domanRenderKashan();
-    domanSpeak(domanT("だいじょうぶ。もう一度、見てみよう", "That's okay. Let's look again."), {rate:0.95, pitch:1.02});
+    var wrongSpeech = domanSpeak(domanT("だいじょうぶ。もう一度、見てみよう", "That's okay. Let's look again."), {rate:0.95, pitch:1.02});
     clearTimeout(doman.gameTimer);
-    doman.gameTimer = setTimeout(function(){
+    /* 声かけが終わってからもう一度見せる（途中で切らない） */
+    domanAfterSpeech(wrongSpeech, 1500, 8000, function(){
       if (doman.mode === "kashan" && doman.kashan === g && g.phase === "choose")
         domanKashanReshow(true);
-    }, 1500);
+    });
   }
 }
 function domanWireGameButtons(){
@@ -7126,17 +7165,20 @@ function domanPanelAction(action, value, kind){
       : (picked === problem.eq.answer
           ? "そう！ " + domanNumReading(problem.eq.answer) + "だよ。"
           : "こっちが " + domanNumReading(problem.eq.answer) + "だよ。");
-    domanSetFrames([{
+    var answerSpeech = domanSetFrames([{
       kind:"dots", n:problem.eq.answer, seed:domanRandInt(1, 999999),
       speak:problem.message, duration:1600,
       caption:"問題解決", answerText:domanEquationText(problem.eq)
     }], false);
     renderDomanPanel();
-    awardActivity("doman:problem", DOMAN_MODES.problem.label,
-      DOMAN_MODES_EN.problem[0], {
-        delay:1900,
-        onAgain:function(){ domanNewProblem(); renderDomanPanel(); }
-      });
+    /* 答えの読み上げが終わってからごほうびを出す */
+    domanAfterSpeech(answerSpeech, 1900, 8000, function(){
+      awardActivity("doman:problem", DOMAN_MODES.problem.label,
+        DOMAN_MODES_EN.problem[0], {
+          delay:350,
+          onAgain:function(){ domanNewProblem(); renderDomanPanel(); }
+        });
+    });
   }
   else if (action === "num-style"){
     doman.numStyle = value;
