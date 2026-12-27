@@ -313,6 +313,27 @@
   .choice.right .mark{display:grid; color:var(--good); background:rgba(46,158,98,.14);}
   .choice.wrong{border-color:var(--bad); opacity:.7;}
   .choice.wrong .mark{display:grid; color:var(--bad); background:rgba(224,82,82,.12); font-size:48px;}
+  /* 正解=ピンポン+大きな○ / 間違い=音なしで大きな✖（全問題・全言語共通） */
+  .answer-mark{position:fixed; inset:0; z-index:59; display:grid; place-items:center;
+    pointer-events:none; opacity:0; visibility:hidden;}
+  .answer-mark span{font-size:clamp(150px,42vw,260px); font-weight:900; line-height:1;
+    text-shadow:0 0 0 #fff, 0 6px 0 rgba(255,255,255,.9), 0 14px 34px rgba(0,0,0,.25),
+      -4px 0 0 rgba(255,255,255,.9), 4px 0 0 rgba(255,255,255,.9),
+      0 -4px 0 rgba(255,255,255,.9), 0 4px 0 rgba(255,255,255,.9);}
+  .answer-mark.right span{color:#1e9e57;}
+  .answer-mark.wrong span{color:#e05252; font-size:clamp(120px,34vw,210px);}
+  .answer-mark.show{visibility:visible; animation:answerMarkPop .95s ease-out forwards;}
+  @keyframes answerMarkPop{
+    0%{opacity:0; transform:scale(.45);}
+    18%{opacity:1; transform:scale(1.12);}
+    32%{transform:scale(1);}
+    78%{opacity:1;}
+    100%{opacity:0; transform:scale(1.04);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .answer-mark.show{animation:answerMarkFade .95s ease-out forwards;}
+    @keyframes answerMarkFade{0%{opacity:0;}15%{opacity:1;}80%{opacity:1;}100%{opacity:0;}}
+  }
   .choice.picked{border-color:var(--accent); box-shadow:0 0 0 2px var(--accent);}
   .feedback{text-align:center; font-size:22px; font-weight:800; min-height:34px; margin:14px 0 6px; line-height:1.4;}
   .center{text-align:center;}
@@ -2964,8 +2985,29 @@ function shuffled(arr){
   return a;
 }
 function setById(id){ for (var i=0;i<SETS.length;i++) if (SETS[i].id===id) return SETS[i]; return null; }
+/* 言語モード完全分離: ことばの教科はその言語モードでだけ出す。
+   日本語モード=国語だけ / English=英語だけ / Türkçe=トルコ語だけ。
+   算数・理科・社会・パイロット・そのほかは今の言語で表示するので全モード共通。 */
+function setLangOf(set){
+  if (!set) return null;
+  if (set.subject === "english") return "en";
+  if (set.subject === "turkish") return "tr";
+  if (set.subject === "kokugo") return "ja";
+  return null;
+}
+function setAllowedInLang(set){
+  var l = setLangOf(set);
+  return !l || l === lang;
+}
+function subjectAllowedInLang(key){
+  if (key === "english") return lang === "en";
+  if (key === "turkish") return lang === "tr";
+  if (key === "kokugo") return lang === "ja";
+  return true;
+}
+function allowedSets(){ return SETS.filter(setAllowedInLang); }
 var SET_TITLE_EN = {"m-num100": "Numbers 0-100", "m-num0-50": "Numbers 0-50", "m-num51-100": "Numbers 51-100", "e-lr": "L and R Listening", "t-sounds": "Turkish Sound Listening", "k-listen": "Sound Listening", "m-num10": "Numbers 1-10", "m-num20": "Numbers 11-20", "m-dots": "Dots 1-10", "m-ten": "Make 10", "m-colors": "Colors", "m-shapes": "Shapes", "m-compare": "Big and Small", "m-clock": "Clock", "m-money": "Money", "m-measure": "Measuring", "m-kuku": "Times Tables", "m-geometry": "Geometry", "m-units": "Units", "m-fraction": "Fractions", "k-hira": "Hiragana 46", "k-kata": "Katakana 46", "k-opposite": "Opposites", "k-group": "Groups", "k-sound": "Sounds and Feelings", "k-bodywords": "Body Words", "k-feelingwords": "Feeling Words", "k-kotowaza": "Proverbs", "k-kanyoku": "Idioms", "k-kanji1": "Kanji Grade 1", "k-kanji2": "Kanji Grade 2", "k-kanji3": "Kanji Grade 3", "r-animals": "Animals", "r-birds": "Birds", "r-sea": "Sea Creatures", "r-insects": "Insects", "r-plants": "Plants and Flowers", "r-vegfruit": "Vegetables and Fruit", "r-body": "Inside the Body", "r-weather": "Weather", "r-wxsymbols": "Weather Symbols", "r-forecast": "Weather Forecast", "r-nature": "Seasons and Nature", "r-space": "Stars and Space", "r-why": "Why? Experiments", "s-family": "Family and People", "s-jobs": "Jobs", "s-vehicles": "Vehicles", "s-town": "In Town", "s-pref": "Prefectures 47", "s-world": "Countries and Flags", "s-history": "History People", "s-mapsymbols": "Map Symbols", "e-colors": "Colors", "e-numbers": "Numbers", "e-animals": "Animals", "e-food": "Food", "e-body": "Body", "e-family": "Family", "e-actions": "Actions", "e-weather": "Weather", "e-shapes": "Shapes", "e-school": "School", "e-home": "Home", "e-phrases": "Short Phrases", "o-season": "Seasons and Events", "o-greet": "Greetings", "o-habits": "Daily Habits", "o-safety": "Safety", "o-emotions": "Faces", "o-instruments": "Instruments", "o-rhythm": "Sounds and Rhythm", "o-handplay": "Hand Play", "o-recite": "Short Poems", "o-seasons4": "Four Seasons", "o-weekdays": "Days of the Week", "o-months": "Months of the Year", "o-wafu": "Old Japanese Month Names", "p-compass": "Directions and Maps", "p-forces": "How Planes Fly", "p-gauges": "Read the Gauges", "p-sky": "Sky and Weather", "p-radio": "Radio English", "p-check": "Checklist Play", "p-airport": "Airport and Runway"};
-var SUBJECT_EN = {math:"Math", kokugo:"Japanese", rika:"Science", shakai:"Social Studies", english:"English", pilot:"Pilot Corner", other:"More"};
+var SUBJECT_EN = {math:"Math", kokugo:"Japanese", rika:"Science", shakai:"Social Studies", english:"English", pilot:"Pilot Corner", turkish:"Turkish", other:"More"};
 var SET_TITLE_JA = {"e-colors": "いろ", "e-numbers": "かず", "e-animals": "どうぶつ", "e-food": "たべもの", "e-body": "からだ", "e-family": "かぞく", "e-actions": "うごき", "e-weather": "てんき", "e-shapes": "かたち", "e-school": "がっこう", "e-home": "いえ", "e-phrases": "みじかい ぶん"};
 var SET_TITLE_TR = {"m-num100":"Sayılar 0-100","m-num0-50":"Sayılar 0-50","m-num51-100":"Sayılar 51-100","m-num10":"Sayılar 1-10","m-num20":"Sayılar 11-20",
   "m-colors":"Renkler","m-shapes":"Şekiller","m-clock":"Saat","m-money":"Para",
@@ -3014,11 +3056,12 @@ function cardTrText(set, card){
   return null;
 }
 function wordParts(set, card){
-  if (set && (set.id === "e-abc" || set.id === "t-abc" || set.id === "k-hira" || set.id === "k-kata"))
+  if (set && ((set.id === "e-abc" && lang === "en") || (set.id === "t-abc" && lang === "tr")
+      || ((set.id === "k-hira" || set.id === "k-kata") && lang === "ja")))
     return {main:card.ja, sub:lang === "tr" ? "" : (card.sub || ""),
       mainLang:set.id === "t-abc" ? "tr" : set.id === "e-abc" ? "en" : "ja"};
-  if (set && set.subject === "turkish" && card.tr)
-    return {main:card.tr, sub:lang === "tr" ? "" : card.ja, mainLang:"tr"};
+  if (set && set.subject === "turkish" && card.tr && lang === "tr")
+    return {main:card.tr, sub:"", mainLang:"tr"};
   if (lang === "tr"){
     /* トルコ語モードは完全トルコ語統一（日本語ヒントは音声ボタンで） */
     var tr = cardTrText(set, card);
@@ -3213,10 +3256,10 @@ function recentSetIds(limit){
   var seen = {}, out = [];
   for (var i = historyLog.length - 1; i >= 0 && out.length < limit; i--){
     var id = historyLog[i].id;
-    if (!seen[id] && setById(id)){ seen[id] = 1; out.push(id); }
+    if (!seen[id] && setById(id) && setAllowedInLang(setById(id))){ seen[id] = 1; out.push(id); }
   }
   if (out.length < limit){
-    Object.keys(plays).filter(function(id){ return setById(id); })
+    Object.keys(plays).filter(function(id){ return setById(id) && setAllowedInLang(setById(id)); })
       .sort(function(a,b){ return plays[b].last - plays[a].last; })
       .forEach(function(id){ if (!seen[id] && out.length < limit){ seen[id] = 1; out.push(id); } });
   }
@@ -4511,9 +4554,9 @@ function flowNextGames(count){
 }
 function domanMappedSetId(mode){
   if (mode === "words"){
-    var map = {family:"s-family", body:"k-bodywords", home:"e-home", food:"e-food",
-      animals:"r-animals", actions:"e-actions", colors:"m-colors", clothes:"e-home",
-      nature:"r-nature", feelings:"k-feelingwords", school:"e-school",
+    var map = {family:"s-family", body:"r-body", home:"s-town", food:"r-vegfruit",
+      animals:"r-animals", actions:"o-habits", colors:"m-colors", clothes:"s-town",
+      nature:"r-nature", feelings:"o-emotions", school:"s-town",
       vehicles:"s-vehicles", all:"r-animals"};
     var id = map[(typeof doman !== "undefined" && doman.wordCat) || "all"] || "r-animals";
     return setById(id) ? id : "r-animals";
@@ -4522,7 +4565,7 @@ function domanMappedSetId(mode){
     var cat = DOMAN_KNOWLEDGE.filter(function(c){
       return c.id === doman.knowledgeCat;
     })[0];
-    if (cat && cat.set && setById(cat.set)) return cat.set;
+    if (cat && cat.set && setById(cat.set) && setAllowedInLang(setById(cat.set))) return cat.set;
   }
   return "r-animals";
 }
@@ -4818,8 +4861,8 @@ function pickNextFlowItem(currentItem){
   }
   var domanItems = ["basic", "patterns", "eqDots", "eqNum", "problem", "compare", "patterns", "eqDots"]
     .map(function(m){ return {kind:"doman", mode:m}; });
-  var setPool = SETS.filter(function(s){ return recommended(s) && s.cards.length <= 24; });
-  if (!setPool.length) setPool = SETS.filter(recommended);
+  var setPool = SETS.filter(function(s){ return recommended(s) && s.cards.length <= 24 && setAllowedInLang(s); });
+  if (!setPool.length) setPool = SETS.filter(function(s){ return recommended(s) && setAllowedInLang(s); });
   if (currentItem && currentItem.kind === "set"){
     var cur = setById(currentItem.id);
     var otherSubject = setPool.filter(function(s){
@@ -6741,20 +6784,22 @@ function todayMenuSets(){
   var now = new Date();
   var dateSeed = now.getFullYear()*10000 + (now.getMonth()+1)*100 + now.getDate();
   var dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  var subjects = SUBJECTS.filter(function(x){ return subjectAllowedInLang(x.key); });
   var combos = [];
-  for (var i = 0; i < SUBJECTS.length; i++)
-    for (var j = i + 1; j < SUBJECTS.length; j++)
-      for (var k = j + 1; k < SUBJECTS.length; k++)
-        combos.push([SUBJECTS[i].key, SUBJECTS[j].key, SUBJECTS[k].key]);
+  for (var i = 0; i < subjects.length; i++)
+    for (var j = i + 1; j < subjects.length; j++)
+      for (var k = j + 1; k < subjects.length; k++)
+        combos.push([subjects[i].key, subjects[j].key, subjects[k].key]);
   /* 日付で決まる組み合わせ。その日は同じ3ジャンル、翌日は必ず別の組み合わせになる */
-  var comboIndex = ((dayNumber * 7 + (ageMode === "elementary" ? 3 : 0)) % combos.length + combos.length) % combos.length;
+  var langOffset = lang === "en" ? 5 : lang === "tr" ? 11 : 0;
+  var comboIndex = ((dayNumber * 7 + langOffset + (ageMode === "elementary" ? 3 : 0)) % combos.length + combos.length) % combos.length;
   var combo = combos[comboIndex].slice();
   var rotate = ((dayNumber % 3) + 3) % 3;
   combo = combo.slice(rotate).concat(combo.slice(0, rotate));
   return combo.map(function(subject, idx){
     var pool = SETS.filter(function(s){ return s.subject === subject && recommended(s); });
     if (!pool.length) pool = SETS.filter(function(s){ return s.subject === subject; });
-    var seed = dateSeed * 31 + idx * 1009 + (ageMode === "elementary" ? 7919 : 0);
+    var seed = dateSeed * 31 + idx * 1009 + langOffset * 104729 + (ageMode === "elementary" ? 7919 : 0);
     for (var c = 0; c < subject.length; c++) seed += subject.charCodeAt(c) * (c + 3) * 131;
     var rnd = seedRandom(seed);
     return pool[Math.floor(rnd() * pool.length)];
@@ -6778,14 +6823,15 @@ function priorityLevel(){
 var SOUND_SET_IDS = ["e-lr","t-sounds","k-listen","t-abc","e-abc","k-hira","k-kata",
   "t-hello","o-greet","e-phrases","t-family","t-colors","t-animals"];
 function isSoundSet(set){
-  return !!set && (SOUND_SET_IDS.indexOf(set.id) !== -1
-    || set.subject === "english" || set.subject === "turkish");
+  return !!set && setAllowedInLang(set) && (SOUND_SET_IDS.indexOf(set.id) !== -1
+    || set.subject === "english" || set.subject === "turkish" || set.subject === "kokugo");
 }
 function soundSetToday(excludeIds){
   var now = new Date();
   var dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
   var pool = SOUND_SET_IDS.map(setById).filter(function(set){
-    return set && recommended(set) && (excludeIds || []).indexOf(set.id) === -1;
+    return set && recommended(set) && setAllowedInLang(set)
+      && (excludeIds || []).indexOf(set.id) === -1;
   });
   if (!pool.length) return null;
   /* 聞き分け3セットを厚めに回す */
@@ -6870,12 +6916,15 @@ function wireSetGrid(container){
 }
 function renderHome(){
   renderProfileSwitch();
-  var playedCount = Object.keys(plays).filter(function(id){ return setById(id); }).length;
+  var langSets = allowedSets();
+  var langCards = langSets.reduce(function(n,x){ return n + x.cards.length; }, 0);
+  var playedCount = Object.keys(plays).filter(function(id){ return setById(id) && setAllowedInLang(setById(id)); }).length;
+  var favCount = favs.filter(function(id){ return setById(id) && setAllowedInLang(setById(id)); }).length;
   $("stats").innerHTML =
-    '<div class="stat"><b>'+SETS.length+'</b><span>'+lt(t("セット","セット"),"Sets","Setler")+'</span></div>'
-    + '<div class="stat"><b>'+TOTAL_CARDS+'</b><span>'+lt(t("カード（まい）","カード（枚）"),"Cards","Kartlar")+'</span></div>'
+    '<div class="stat"><b>'+langSets.length+'</b><span>'+lt(t("セット","セット"),"Sets","Setler")+'</span></div>'
+    + '<div class="stat"><b>'+langCards+'</b><span>'+lt(t("カード（まい）","カード（枚）"),"Cards","Kartlar")+'</span></div>'
     + '<div class="stat"><b>'+playedCount+'</b><span>'+lt(t("やったよセット","やったよセット"),"Played sets","Oynanan setler")+'</span></div>'
-    + '<div class="stat"><b>'+favs.length+'</b><span>'+lt(t("おきにいり","お気に入り"),"Favorites","Favoriler")+'</span></div>'
+    + '<div class="stat"><b>'+favCount+'</b><span>'+lt(t("おきにいり","お気に入り"),"Favorites","Favoriler")+'</span></div>'
     + '<div class="stat"><b>'+rewards.stickers.length+'</b><span>'+rt("シール","シール","Stickers")+'</span></div>';
   renderRewardAll();
 
@@ -6990,12 +7039,12 @@ function renderHome(){
 
   $("monthHeading").innerHTML = t((month+1)+"がつのカード",(month+1)+"月のカード")
     + ' <small>'+t("今月のおすすめセット","今月のおすすめセット")+'</small>';
-  var monthSets = MONTH_PACKS[month].map(setById).filter(Boolean);
+  var monthSets = MONTH_PACKS[month].map(setById).filter(function(x){ return x && setAllowedInLang(x); });
   $("monthGrid").innerHTML = monthSets.map(function(s){ return setCardHTML(s); }).join("");
   wireSetGrid($("monthGrid"));
 
   $("subjectHeading").textContent = t("きょうかから えらぶ","教科から選ぶ");
-  $("subjectGrid").innerHTML = SUBJECTS.map(function(s){
+  $("subjectGrid").innerHTML = SUBJECTS.filter(function(x){ return subjectAllowedInLang(x.key); }).map(function(s){
     var sets = SETS.filter(function(x){ return x.subject === s.key; });
     var cards = sets.reduce(function(n,x){ return n + x.cards.length; }, 0);
     return '<button type="button" class="subject" data-subject="'+s.key+'" style="background:'+s.color+'">'
@@ -7009,9 +7058,9 @@ function renderHome(){
   });
 
   $("allMenusHeading").innerHTML = t("カードずかん ぜんぶ","カード図鑑 全部")
-    + ' <small>' + t("おさなくても ぜんぶ みえるよ・" + SETS.length + "セット",
-                      "押さなくても全部見える・" + SETS.length + "セット") + '</small>';
-  $("allMenus").innerHTML = SUBJECTS.map(function(sub){
+    + ' <small>' + t("おさなくても ぜんぶ みえるよ・" + langSets.length + "セット",
+                      "押さなくても全部見える・" + langSets.length + "セット") + '</small>';
+  $("allMenus").innerHTML = SUBJECTS.filter(function(x){ return subjectAllowedInLang(x.key); }).map(function(sub){
     var sets = SETS.filter(function(x){ return x.subject === sub.key; });
     var cards = sets.reduce(function(n,x){ return n + x.cards.length; }, 0);
     var title = sub.key === "kokugo" ? t("あ 文字・ことば","国語・ことば")
@@ -7036,7 +7085,7 @@ function renderHome(){
   $("recordSummary").innerHTML = playedCount
     ? '<b>'+playedCount+'</b> '+t("セットであそんだよ（ぜんぶで ","セットで遊んだよ（全部で ")+totalPlays+t("かい）","回）")
     : t("まだ記録がありません。セットをあそぶと、ここに残ります","まだ記録がありません。セットで遊ぶと、ここに残ります");
-  var recent = Object.keys(plays).filter(function(id){ return setById(id); })
+  var recent = Object.keys(plays).filter(function(id){ return setById(id) && setAllowedInLang(setById(id)); })
     .sort(function(a,b){ return plays[b].last - plays[a].last; }).slice(0,5);
   $("recordList").innerHTML = recent.map(function(id){
     var s = setById(id);
@@ -7058,7 +7107,7 @@ function renderHome(){
     $("todayAllSub").textContent = "6 tane arka arkaya · 6 çıkartma";
     $("monthHeading").innerHTML = "Ayın Kartları <small>Önerilen setler</small>";
     $("subjectHeading").textContent = "Bir Konu Seç";
-    $("allMenusHeading").innerHTML = "Tüm Kartlar <small>" + SETS.length + " set</small>";
+    $("allMenusHeading").innerHTML = "Tüm Kartlar <small>" + langSets.length + " set</small>";
     $("searchHeading").textContent = "Ara";
     $("searchBtn").textContent = "Ara";
     $("recordHeading").textContent = activeProfile().name + " Kaydı";
@@ -7070,7 +7119,7 @@ function renderHome(){
     $("todayAllSub").textContent = "6 in a row · 6 stickers";
     $("monthHeading").innerHTML = "Cards of the Month <small>Recommended sets</small>";
     $("subjectHeading").textContent = "Choose a Subject";
-    $("allMenusHeading").innerHTML = "All Cards <small>" + SETS.length + " sets</small>";
+    $("allMenusHeading").innerHTML = "All Cards <small>" + langSets.length + " sets</small>";
     $("searchHeading").textContent = "Search";
     $("searchBtn").textContent = "Search";
     $("recordHeading").textContent = activeProfile().name + "'s Record";
@@ -7078,7 +7127,7 @@ function renderHome(){
   } else {
   $("favHeading").textContent = activeProfile().name + t("の おきにいり","のお気に入り");
   }
-  var favSets = favs.map(setById).filter(Boolean);
+  var favSets = favs.map(setById).filter(function(x){ return x && setAllowedInLang(x); });
   $("favGrid").innerHTML = favSets.slice(0,6).map(function(s){ return setCardHTML(s); }).join("");
   $("favEmpty").classList.toggle("hidden", favSets.length > 0);
   wireSetGrid($("favGrid"));
@@ -7093,7 +7142,9 @@ function seededSets(dayOffset, count, filterFn){
   var d = new Date(); d.setDate(d.getDate() + dayOffset);
   var seed = d.getFullYear()*10000 + (d.getMonth()+1)*100 + d.getDate() + (ageMode==="elementary" ? 7 : 0);
   var rnd = seedRandom(seed);
-  var pool = SETS.filter(filterFn || recommended);
+  var pool = SETS.filter(function(x){
+    return setAllowedInLang(x) && (filterFn ? filterFn(x) : recommended(x));
+  });
   var picked = [], guard = 0;
   while (picked.length < Math.min(count, pool.length) && guard++ < 400){
     var cand = pool[Math.floor(rnd() * pool.length)];
@@ -7136,7 +7187,8 @@ function openQueueItem(i){ openFlowItem(i); }
 function startFlow(items, label, opts){
   opts = opts || {};
   var clean = (items || []).filter(function(it){
-    return it && (it.kind === "doman" || setById(it.id));
+    return it && (it.kind === "doman"
+      || (setById(it.id) && setAllowedInLang(setById(it.id))));
   });
   if (!clean.length) return false;
   playQueue = clean;
@@ -7242,10 +7294,12 @@ function renderPortalExtras(){
   $("today5Sub").textContent = lt(t("おまかせ再生","おまかせ再生"), "Play for me");
   var kokugo = SETS.filter(function(s){ return s.subject === "kokugo"; });
   $("portalKokugoSub").textContent = kokugo.length + t("セット","セット");
-  var playedSetsN = Object.keys(plays).filter(function(id){ return setById(id); }).length;
+  var kokugoBtn = document.querySelector('[data-portal="kokugo"]');
+  if (kokugoBtn) kokugoBtn.classList.toggle("hidden", lang !== "ja");
+  var playedSetsN = Object.keys(plays).filter(function(id){ return setById(id) && setAllowedInLang(setById(id)); }).length;
   $("portalPrepSub").textContent = lang === "en"
-    ? activeProfile().name + " · " + playedSetsN + " / " + SETS.length + " sets"
-    : activeProfile().name + t("・やったセット ","・やったセット ") + playedSetsN + " / " + SETS.length;
+    ? activeProfile().name + " · " + playedSetsN + " / " + allowedSets().length + " sets"
+    : activeProfile().name + t("・やったセット ","・やったセット ") + playedSetsN + " / " + allowedSets().length;
   var recent = recentSetIds(9);
   $("portalRecordSub").textContent = rewards.stickers.length
     ? rt("シール " + rewards.stickers.length + "まい あつまったよ",
@@ -7259,7 +7313,7 @@ function renderPortalExtras(){
     : t("まだ ないよ","まだないよ");
   var month = new Date().getMonth();
   $("portalListenSub").textContent = (month + 1) + t("がつのことばと数","月のことばと数");
-  $("portalZukanSub").textContent = SETS.length + t("テーマから選ぶ","テーマから選ぶ");
+  $("portalZukanSub").textContent = allowedSets().length + t("テーマから選ぶ","テーマから選ぶ");
 
   var tomorrow = tomorrowFive();
   $("tomorrowLine").innerHTML = esc(t("あしたの5まい","明日の5まい")) + "　"
@@ -7873,6 +7927,41 @@ function playTones(notes){
 function playTone(freq, when, dur){
   playTones([{f:freq, start:when || 0, dur:dur || 0.8, vol:0.85}]);
 }
+/* 正解=ピンポン♪+大きな○ / 間違い=音なし（ブブーなし）で大きな✖だけ。
+   全問題・全言語（日本語/English/Türkçe）共通。 */
+var answerMarkEl = null, answerMarkTimer = null;
+function showAnswerMark(correct){
+  try {
+    if (!answerMarkEl){
+      answerMarkEl = document.createElement("div");
+      answerMarkEl.className = "answer-mark";
+      answerMarkEl.setAttribute("role", "status");
+      answerMarkEl.innerHTML = "<span aria-hidden=\"true\"></span>";
+      document.body.appendChild(answerMarkEl);
+    }
+    answerMarkEl.classList.remove("show", "right", "wrong");
+    void answerMarkEl.offsetWidth;
+    answerMarkEl.classList.add(correct ? "right" : "wrong", "show");
+    answerMarkEl.firstChild.textContent = correct ? "○" : "✖";
+    answerMarkEl.setAttribute("aria-label",
+      lang === "en" ? (correct ? "Correct!" : "Not quite")
+      : lang === "tr" ? (correct ? "Doğru!" : "Tekrar dene")
+      : (correct ? "せいかい！" : "もういちど"));
+    clearTimeout(answerMarkTimer);
+    answerMarkTimer = setTimeout(function(){
+      if (answerMarkEl) answerMarkEl.classList.remove("show");
+    }, 980);
+  } catch(e){}
+  if (correct){
+    /* ピンポン: 高い2音（ピン→ポン） */
+    playTones([
+      {f:1318.5, start:0, dur:0.22, vol:0.75},
+      {f:2637, start:0, dur:0.14, vol:0.22},
+      {f:1760, start:0.16, dur:0.42, vol:0.8},
+      {f:3520, start:0.16, dur:0.24, vol:0.2}
+    ]);
+  }
+}
 function newSoundRound(){
   if (soundTab === "doremi"){
     var answer = NOTES[Math.floor(Math.random() * NOTES.length)];
@@ -7971,6 +8060,7 @@ function renderSound(){
         });
       }
       b.classList.add(correct ? "right" : "wrong");
+      showAnswerMark(correct);
       if (!correct){
         var rightVal = soundTab === "doremi" ? soundState.answer.name : soundState.answer;
         body.querySelectorAll("[data-sound-choice]").forEach(function(x){
@@ -7981,8 +8071,6 @@ function renderSound(){
         ? t("○ せいかい！ すごい！","○ 正解！すごい！")
         : t("こたえは「" + (soundTab === "doremi" ? soundState.answer.name : (soundState.answer === "first" ? "1つめ" : "2つめ")) + "」だよ",
             "答えは「" + (soundTab === "doremi" ? soundState.answer.name : (soundState.answer === "first" ? "1つめ" : "2つめ")) + "」だよ");
-      if (correct) playTones([{f:659.25, start:0, dur:0.35, vol:0.7},
-                              {f:783.99, start:0.16, dur:0.5, vol:0.7}]);
       $("soundNext").classList.remove("hidden");
       body.querySelector(".score").textContent = t("せいかい","正解") + " " + soundState.score + " / " + soundState.total;
     });
@@ -8029,6 +8117,7 @@ function matchSets(){
   var q = lib.query.trim().toLowerCase();
   var results = [];
   SETS.forEach(function(set){
+    if (!setAllowedInLang(set)) return;
     if (lib.subject !== "all" && set.subject !== lib.subject) return;
     if (lib.age !== "all" && set.age !== "both" && set.age !== lib.age) return;
     if (lib.fav && !isFav(set.id)) return;
@@ -8193,7 +8282,7 @@ function reviewScheduleSet(setId, success, fromReview){
 function reviewDueSetIds(limit){
   var today = reviewDateKey(0), all = reviewStore(), due = [], soon = [];
   Object.keys(all).forEach(function(id){
-    if (!setById(id)) return;
+    if (!setById(id) || !setAllowedInLang(setById(id))) return;
     if (all[id].due && all[id].due <= today) due.push(id);
     else soon.push(id);
   });
@@ -8206,7 +8295,7 @@ function reviewDueSetIds(limit){
     Object.keys(hist).forEach(function(key){
       if (key.indexOf("set:") !== 0) return;
       var id = key.slice(4);
-      if (setById(id) && out.indexOf(id) === -1 && hist[key].last
+      if (setById(id) && setAllowedInLang(setById(id)) && out.indexOf(id) === -1 && hist[key].last
           && Date.now() - hist[key].last >= 20 * 3600 * 1000) out.push(id);
     });
   }
@@ -8241,6 +8330,12 @@ function enSyllableCount(word){
   return Math.max(1, n);
 }
 function moraWordForCard(set, card){
+  if (lang === "tr"){
+    var tr = cardTrText(set, card);
+    if (!tr || tr.indexOf(" ") !== -1) return null;
+    var vowels = tr.toLowerCase().replace(/[^aeıioöuü]/g, "").length;
+    return (vowels >= 1 && vowels <= 6) ? {word:tr, parts:null, count:vowels} : null;
+  }
   if (lang === "en"){
     var en = cardEnText(set, card);
     if (!/^[A-Za-z][A-Za-z ]*$/.test(en) || en.indexOf(" ") !== -1) return null;
@@ -8277,7 +8372,7 @@ function whichRound(){
   } else {
     /* 最初は違うジャンルから（見分けやすく、正答率を保つ） */
     var others = SETS.filter(function(s){
-      return s.subject !== set.subject && recommended(s);
+      return s.subject !== set.subject && recommended(s) && setAllowedInLang(s);
     });
     distractors = [];
     var guard = 0;
@@ -8323,6 +8418,7 @@ function whichRound(){
         locked = true;
         btn.classList.add("right");
         btn.querySelector(".mark").textContent = "○";
+        showAnswerMark(true);
         stairRecord("which", firstTry);
         var speech = speakGameAnswer(set, answer, "quiz", true);
         $ ("gameFeedback").textContent =
@@ -8332,6 +8428,7 @@ function whichRound(){
         if (firstTry){ firstTry = false; }
         btn.classList.add("wrong");
         btn.querySelector(".mark").textContent = "×";
+        showAnswerMark(false);
         $ ("gameFeedback").textContent =
           lt(t("だいじょうぶ。もういちど、よく見てみよう", "大丈夫。もう一度、よく見てみよう"),
              "That's okay. Try again. Look carefully.");
@@ -8457,6 +8554,7 @@ function glimpseRound(){
         if (targets.indexOf(card) !== -1){
           btn.classList.add("right");
           btn.querySelector(".mark").textContent = "○";
+          showAnswerMark(true);
           found++;
           var dots = $ ("gameBody").querySelectorAll(".progress-dots i");
           if (dots[found - 1]) dots[found - 1].classList.add("on");
@@ -8487,6 +8585,7 @@ function glimpseRound(){
         } else {
           btn.classList.add("wrong");
           btn.querySelector(".mark").textContent = "×";
+          showAnswerMark(false);
           mistakes++;
           if (!isRetry && mistakes >= 2){
             /* 叱らず、正解を見せてからもう一度思い出す（再想起） */
@@ -8550,6 +8649,7 @@ function gameRan(){
       if (finished) return;
       var idx = Number(btn.dataset.ran);
       if (idx !== nextIdx){
+        showAnswerMark(false);
         $ ("gameFeedback").textContent =
           lt(t("だいじょうぶ。左から順に言ってみよう", "大丈夫。左から順に言ってみよう"),
              "That's okay. Say them from the left.");
@@ -8565,6 +8665,7 @@ function gameRan(){
       $ ("gameScore").textContent = nextIdx + " / " + total;
       if (nextIdx >= total){
         finished = true;
+        showAnswerMark(true);
         var sec = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
         /* 速く言えたら1段上、ゆっくりでも下がらない（競わせない） */
         if (sec <= total * (ageMode === "elementary" ? 2.2 : 3.5))
@@ -8593,7 +8694,7 @@ function moraRound(){
   var set = currentSet;
   var params = stairParams("mora");
   var pool = [];
-  SETS.filter(function(s){ return recommended(s); }).forEach(function(s){
+  SETS.filter(function(s){ return recommended(s) && setAllowedInLang(s); }).forEach(function(s){
     s.cards.forEach(function(card){
       var info = moraWordForCard(s, card);
       if (info && info.count >= 2 && info.count <= params.maxMora)
@@ -8665,15 +8766,12 @@ function moraRound(){
     if (locked) return;
     if (taps === item.info.count){
       locked = true;
+      showAnswerMark(true);
       var drumEl = $ ("moraDrum");
       if (drumEl){ drumEl.classList.remove("hit"); void drumEl.offsetWidth; drumEl.classList.add("celebrate"); }
       moraSparks(20, true);
       setTimeout(function(){ moraSparks(14, true); }, 320);
       $ ("moraDots").querySelectorAll("i").forEach(function(d){ d.classList.add("lit"); });
-      if (typeof playTones === "function")
-        playTones([{f:523.25, start:0, dur:0.3, vol:0.55}, {f:659.25, start:0.12, dur:0.3, vol:0.55},
-                   {f:783.99, start:0.24, dur:0.42, vol:0.6}, {f:1046.5, start:0.38, dur:0.55, vol:0.55},
-                   {f:196, start:0, dur:0.3, vol:0.5}]);
       stairRecord("mora", firstTry);
       var seg = item.info.parts ? item.info.parts.join("・") : item.info.word;
       $ ("moraName").innerHTML = wordCaptionHTML(item.set, item.card);
@@ -8696,6 +8794,7 @@ function moraRound(){
         });
       });
     } else {
+      showAnswerMark(false);
       if (firstTry){ firstTry = false; stairRecord("mora", false); }
       taps = 0;
       $ ("moraDots").innerHTML = "";
@@ -8753,9 +8852,7 @@ var LISTEN_PAIRS = {
       ["とり","とおり","🐦","🛣️"],["かこ","かっこ","⏳","（）"]]
 };
 function listenLangForSet(set){
-  if (set && set.id === "e-lr") return "en";
-  if (set && set.id === "t-sounds") return "tr";
-  if (set && set.id === "k-listen") return "ja";
+  /* 聞き分けは今の言語モードの音だけ（英語モードにトルコ語等を混ぜない） */
   return lang;
 }
 function gameListen(){
@@ -8810,6 +8907,7 @@ function gameListen(){
         var picked = Number(btn.dataset.listen);
         if (picked === answerIdx){
           locked = true;
+          showAnswerMark(true);
           btn.classList.add("right");
           btn.querySelector(".mark").textContent = "○";
           if (!tried) right++;
@@ -8821,6 +8919,7 @@ function gameListen(){
           scheduleAfterSpeechEnd(praise, 800, nextRound);
         } else {
           tried = true;
+          showAnswerMark(false);
           btn.classList.add("wrong");
           btn.querySelector(".mark").textContent = "×";
           var enc = speakText(
@@ -8953,14 +9052,14 @@ function gameSpeak(jaText, enText, trText){
     speakLangCode(), {});
 }
 function gameSpeechWord(set, card){
-  if (set && set.subject === "turkish") return card.sayTr || card.tr || card.ja;
+  if (lang === "tr" && set && set.subject === "turkish") return card.sayTr || card.tr || card.ja;
   if (lang === "tr") return card.sayTr || cardTrText(set, card)
     || card.sayJa || cardJaText(set, card);
   return lang === "en" ? (card.sayEn || cardEnText(set, card))
                        : (card.sayJa || cardJaText(set, card));
 }
 function gameWordIsTr(set, card){
-  if (set && set.subject === "turkish") return true;
+  if (lang === "tr" && set && set.subject === "turkish") return true;
   return lang === "tr" && !!(card.sayTr || cardTrText(set, card));
 }
 function gameEnNeedsThe(set, word){
@@ -9037,6 +9136,7 @@ function gameQuiz(){
       var mark = btn.querySelector(".mark");
       if (card === answer){
         locked = true;
+        showAnswerMark(true);
         btn.classList.add("right"); mark.textContent = "○";
         $("gameFeedback").textContent =
           lt(t("せいかい！ ","正解！ "), "That's right! ") + wordMain(set, answer);
@@ -9061,6 +9161,7 @@ function gameQuiz(){
           });
         }
       } else {
+        showAnswerMark(false);
         btn.classList.add("wrong"); mark.textContent = "×";
         $("gameFeedback").textContent =
           lt(t("もういちど、よく見てみよう","もう一度、よく見てみよう"),
@@ -9125,6 +9226,7 @@ function gameMemory(){
             var card = choices[Number(btn.dataset.choice)];
             var mark = btn.querySelector(".mark");
             if (targets.indexOf(card) !== -1){
+              showAnswerMark(true);
               btn.classList.add("right"); mark.textContent = "○";
               found++;
               var dots = $("gameBody").querySelectorAll(".progress-dots i");
@@ -9145,6 +9247,7 @@ function gameMemory(){
                 $("gameFeedback").textContent = t("いいね！あと ","いいね！あと ") + (targets.length - found) + t("枚","枚");
               }
             } else {
+              showAnswerMark(false);
               btn.classList.add("wrong"); mark.textContent = "×";
               mistakes++;
               $("gameFeedback").textContent = lt(t("だいじょうぶ。思い出してみよう","大丈夫。思い出してみよう"), "That's okay. Try to remember.");
@@ -9206,6 +9309,7 @@ function gameOrder(){
             if (btn.classList.contains("picked")) return;
             var card = choices[Number(btn.dataset.choice)];
             if (card === sequence[next]){
+              showAnswerMark(true);
               btn.classList.add("picked","right");
               btn.querySelector(".mark").textContent = String(next+1);
               btn.querySelector(".mark").style.display = "grid";
@@ -9231,6 +9335,7 @@ function gameOrder(){
               }
             } else {
               mistakes++;
+              showAnswerMark(false);
               btn.classList.add("wrong");
               btn.querySelector(".mark").textContent = "×";
               $("gameFeedback").textContent = lt(t("だいじょうぶ。思い出してみよう","大丈夫。思い出してみよう"), "That's okay. Try to remember.");
@@ -9279,6 +9384,7 @@ function gamePair(){
         moves++;
         var a = tiles[Number(open[0].dataset.tile)], b = tiles[Number(open[1].dataset.tile)];
         if (a === b){
+          showAnswerMark(true);
           open.forEach(function(x){ x.classList.add("matched"); });
           matched++;
           open = [];
@@ -9295,6 +9401,7 @@ function gamePair(){
             awardSetGame(gamePair, "pair");
           }
         } else {
+          showAnswerMark(false);
           lock = true;
           var pair = open.slice();
           open = [];
@@ -9366,6 +9473,7 @@ function positionRound(){
         var correctBtn = $("gameBody").querySelector('[data-cell="'+targetIndex+'"]');
         correctBtn.innerHTML = visualHTML(set, target, 56);
         correctBtn.classList.add("right");
+        showAnswerMark(idx === targetIndex);
         if (idx === targetIndex){
           posState.right++;
           $("gameFeedback").textContent =
@@ -9830,7 +9938,7 @@ function applyLangUI(){
     math:["さんすうの森","時計・お金・図形など"], math5:["▶ さんすう5まい","おまかせ再生"],
     search:["年齢・教科・検索","さがして あそぶ"], record:["きろく・ノート",null],
     story:["絵本・音読・手遊び","よんで・きいて・まねして"],
-    letters:["あいうえお・ABC・Ğ","もじを うたのように きく"],
+    letters:["あいうえお・もじ","もじを うたのように きく"],
     sound:["おとあて","ドレミ・たかい ひくい"], history:["前回のテーマ",null],
     history5:["▶ 前回の5まい","おまかせ再生"]
   };
@@ -9876,9 +9984,12 @@ function setLangMode(next){
   applyLangUI();
   if (!$("view-library").classList.contains("hidden")) renderLibrary();
   if (!$("view-set").classList.contains("hidden") && currentSet){
-    $("setTitle").textContent = setTitle(currentSet);
-    renderGameMenu("flash");
-    showFlash(false);
+    if (!setAllowedInLang(currentSet)){ goHome(); }
+    else {
+      $("setTitle").textContent = setTitle(currentSet);
+      renderGameMenu("flash");
+      showFlash(false);
+    }
   }
   if (!$("view-doman").classList.contains("hidden")){
     domanReloadCurrent(false);
@@ -9948,7 +10059,7 @@ var shuffleOn = loadJSON("asobiCards.shuffle", false) === true;
 function renderQuickNav(){
   var box = $("quickNav");
   if (!box) return;
-  var items = SUBJECTS.map(function(s){
+  var items = SUBJECTS.filter(function(x){ return subjectAllowedInLang(x.key); }).map(function(s){
     return {key:"subject:" + s.key, label:subjectName(s.key), glyph:s.glyph, color:s.color};
   });
   items.push({key:"doman", label:lt(t("ドッツ", "ドッツ"), "Dots"), glyph:"●", color:"#e02323"});
@@ -10230,7 +10341,7 @@ function renderSettingsPrep(){
            "今月のスタンプ（" + Object.keys(stampDays).length + "日）",
            "Stamps this month (" + Object.keys(stampDays).length + " days)") + '</span></div>'
     + '</div>';
-  html += SUBJECTS.map(function(sub){
+  html += SUBJECTS.filter(function(x){ return subjectAllowedInLang(x.key); }).map(function(sub){
     var sets = SETS.filter(function(x){ return x.subject === sub.key; });
     var done = sets.filter(function(x){ return isPlayed(x.id); }).length;
     return prepBarHTML(subjectName(sub.key), done, sets.length, sub.color);
@@ -11762,6 +11873,7 @@ function domanPickCompare(idx){
   g.answered = true;
   g.picked = idx;
   g.stopped = false;
+  showAnswerMark(idx === correctIdx);
   var speech;
   if (domanLang === "tr"){
     var trWord = g.ask === "big" ? "büyük" : "küçük";
@@ -11963,6 +12075,7 @@ function domanPickKashan(n){
   if (!g || g.phase !== "choose") return;
   if (g.picked.indexOf(n) !== -1) return;
   if (g.targets.indexOf(n) !== -1){
+    showAnswerMark(true);
     g.picked.push(n);
     if (g.picked.length >= g.targets.length){
       g.phase = "done";
@@ -11987,6 +12100,7 @@ function domanPickKashan(n){
         {rate:0.95, pitch:1.02});
     }
   } else {
+    showAnswerMark(false);
     /* 責めずに、もう一度見せてから選び直す */
     g.feedback = domanT("だいじょうぶ。もう一度、見てみよう", "That's okay. Let's look again.");
     domanRenderKashan();
@@ -12106,6 +12220,7 @@ function domanPickPatto(n){
   if (!g || g.phase !== "choose") return;
   clearTimeout(doman.gameTimer);
   g.picked = n;
+  showAnswerMark(n === g.n);
   if (n === g.n){
     g.phase = "done";
     if (g.firstTry) stairRecord("patto", true);
@@ -12282,6 +12397,7 @@ function domanPickReview(idx){
   var item = g.queue[g.index];
   g.pickedCard = card;
   g.phase = "answered";
+  showAnswerMark(card === g.card);
   if (card === g.card){
     if (g.firstTry) stairRecord("review", true);
     if (!g.scheduled[item.setId]){
@@ -13054,6 +13170,7 @@ function domanPanelAction(action, value, kind){
     if (!problem || problem.answered) return;
     var picked = parseInt(value, 10);
     problem.answered = true;
+    showAnswerMark(picked === problem.eq.answer);
     problem.message = domanLang === "en"
       ? (picked === problem.eq.answer
           ? "That's right! It is " + domanNumReadingEn(problem.eq.answer) + "."
