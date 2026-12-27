@@ -1502,6 +1502,54 @@
   .prep-fill{height:100%; border-radius:999px; min-width:0;}
   .prep-lines{margin:10px 2px 0; font-size:14.5px; font-weight:800; line-height:1.85; color:var(--ink);}
   .prep-lines .prep-dim{color:var(--sub); font-size:13px;}
+
+  /* ===== 8件追加（読解段階・既習語絵本・算数テーマ・橋渡し・ビット階層・パイロット・親向け・実物） ===== */
+  .stage-ladder{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0;}
+  .stage-ladder .sl-step{border:2px solid var(--line);background:var(--bg);border-radius:999px;
+    padding:6px 12px;font-weight:800;font-size:14.5px;color:var(--sub);}
+  .stage-ladder .sl-step.on{border-color:#e05252;color:#b91c1c;background:#fff7f7;}
+  @media (prefers-color-scheme:dark){.stage-ladder .sl-step.on{background:#3d2328;color:#fecaca;}}
+  .stage-ladder .sl-arrow{color:var(--sub);font-weight:800;}
+  .origin-badge{display:inline-block;border-radius:999px;padding:1px 8px;margin-left:6px;
+    font-size:11.5px;font-weight:800;vertical-align:2px;}
+  .origin-doman{background:#e7f4ec;color:#1f6b4a;border:1.5px solid #9fd3b4;}
+  .origin-app{background:#fff3d6;color:#8a5a00;border:1.5px solid #f2cf7e;}
+  .parent-tip{margin-top:12px;border:2px dashed var(--line);border-radius:16px;padding:10px 14px;background:var(--bg);}
+  .parent-tip summary{cursor:pointer;font-weight:800;color:var(--ink);min-height:32px;}
+  .parent-tip p{margin:6px 0 2px;}
+  .real-world{margin-top:12px;border:2px solid #9fd3b4;border-radius:18px;padding:12px 14px;background:#f2fbf5;color:#22463a;}
+  @media (prefers-color-scheme:dark){.real-world{background:#24382c;color:#eaf5ec;border-color:#476553;}}
+  .real-world .rw-ttl{font-weight:800;font-size:17px;}
+  .real-world p{color:inherit;margin:5px 0;}
+  .real-world .row{margin-top:8px;}
+  .bit-fields{display:grid;gap:10px;margin-top:12px;}
+  .bit-field{border:2px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--bg);}
+  .bit-field h4{margin:0 0 8px;font-size:16px;}
+  .bit-field h4 small{color:var(--sub);font-weight:700;}
+  .pilot-mission{border:2.5px solid #bcd9ee;border-radius:22px;padding:14px;margin:0 0 14px;
+    background:linear-gradient(160deg,#eef7ff,#ffffff);color:#1d3a52;}
+  @media (prefers-color-scheme:dark){.pilot-mission{background:#26394a;color:#eaf3fb;border-color:#47657e;}}
+  .pilot-mission h3{margin:0 0 6px;font-size:20px;}
+  .pilot-mission p{margin:5px 0;font-weight:700;line-height:1.65;color:inherit;}
+  .mission-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0;}
+  @media (max-width:640px){.mission-steps{grid-template-columns:repeat(2,1fr);}}
+  .mission-step{border:2px solid #bcd9ee;border-radius:16px;padding:10px 8px;text-align:center;
+    background:rgba(255,255,255,.75);color:#1d3a52;font-weight:800;line-height:1.45;min-height:76px;}
+  @media (prefers-color-scheme:dark){.mission-step{background:rgba(255,255,255,.08);color:#eaf3fb;border-color:#47657e;}}
+  .mission-step small{display:block;font-weight:700;opacity:.85;margin-top:3px;}
+  .mission-step .ms-num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;
+    background:#2f7fc4;color:#fff;margin-bottom:4px;}
+  .genbook-cover{width:100%;text-align:left;border:2.5px solid #f0b7cd;border-radius:22px;padding:14px 16px;
+    margin:4px 0 14px;background:linear-gradient(160deg,#fff5f8,#ffffff);color:#5b1830;
+    box-shadow:0 6px 0 rgba(217,79,124,.25);}
+  @media (prefers-color-scheme:dark){.genbook-cover{background:#3a2831;color:#ffe3ee;border-color:#7a4a5e;}}
+  .genbook-cover .gb-ttl{display:block;font-size:21px;font-weight:800;line-height:1.4;}
+  .genbook-cover .gb-sub{display:block;margin-top:4px;font-weight:700;line-height:1.6;opacity:.9;}
+  .micro-list{display:grid;gap:9px;margin:12px 0;}
+  .micro-item{border:2px solid var(--line);border-radius:16px;padding:10px 14px;background:var(--bg);}
+  .micro-item summary{cursor:pointer;font-weight:800;min-height:32px;}
+  .micro-item p{margin:6px 0 2px;}
+  .cand-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;}
 </style>
 </head>
 <body>
@@ -1567,8 +1615,8 @@
       <span class="de-preview" id="domanPreview" aria-hidden="true"></span>
       <span class="de-body">
         <span class="de-ttl">ドーマン式ドッツ</span>
-        <span class="de-sub">大きい量 51〜100 ・ 0から100までのカウントダウン<br>ドッツで たしざん・ひきざん ・ どっちが おおきい？</span>
-        <span class="de-today" id="domanEntranceToday">今日のドッツ：大きい量5枚＋数式3式</span>
+        <span class="de-sub">たし算・ひき算・掛け算・割り算<br>倍数などの 数の法則 ・ 問題解決</span>
+        <span class="de-today" id="domanEntranceToday">今日のドッツ：四則演算と数の法則</span>
       </span>
       <span class="de-arrow" aria-hidden="true">▶</span>
     </button>
@@ -1624,6 +1672,14 @@
         <span class="p-ttl">聞き流し</span><span class="p-sub" id="portalListenSub"></span></button>
       <button type="button" class="portal tone-mint" data-portal="zukan">
         <span class="p-ttl">カードずかん</span><span class="p-sub" id="portalZukanSub"></span></button>
+      <button type="button" class="portal tone-pink" data-portal="reading">
+        <span class="p-ttl">ことばの段階・既習語えほん</span><span class="p-sub">単語→2語→句→文→本</span></button>
+      <button type="button" class="portal tone-sky" data-portal="bits">
+        <span class="p-ttl">知識ビットの階層</span><span class="p-sub">10分野・カテゴリ・事実</span></button>
+      <button type="button" class="portal tone-mint" data-portal="bridge">
+        <span class="p-ttl">量→数字の橋渡し</span><span class="p-sub">ドッツ＋数字→数字の数式</span></button>
+      <button type="button" class="portal tone-cream" data-portal="parentguide">
+        <span class="p-ttl">おうちの人向けガイド</span><span class="p-sub">30秒マイクロ学習・実物連携</span></button>
     </div>
     <p class="home-notice hidden" id="homeNotice" role="status"></p>
 
@@ -1631,6 +1687,7 @@
     <section class="pilot-corner" id="pilotCorner" aria-label="パイロットコーナー">
       <h2 class="sec" id="pilotCornerHeading">✈ パイロットコーナー</h2>
       <p class="pc-sub" id="pilotCornerSub"></p>
+      <div id="pilotMission"></div>
       <div class="set-grid" id="pilotGrid"></div>
     </section>
 
@@ -3012,7 +3069,8 @@ var PROFILE_ICONS = ["🦊", "🐰", "🐻", "🦉", "🐿️", "🦌", "🐸", 
 var RECORD_BASE_KEYS = ["asobiCards.favs", "asobiCards.plays", "asobiCards.history",
   "asobiCards.rewards.v1", "asobiCards.flowDone", "asobiCards.flowHistory",
   "asobiCards.flowGameCursor", "asobiCards.domanChecks", "asobiCards.domanStart",
-  "asobiCards.memoryStairs", "asobiCards.reviewSets", "asobiCards.storyRead"];
+  "asobiCards.memoryStairs", "asobiCards.reviewSets", "asobiCards.storyRead",
+  "asobiCards.pilotMemo", "asobiCards.realWorld", "asobiCards.readingStage"];
 function defaultProfileState(){
   return {active:"p1", profiles:[
     {id:"p1", name:"はやと", icon:"🦊", age:"young", script:"auto"},
@@ -4478,16 +4536,16 @@ function flowPlanForItem(item){
   }
   var mode = item.mode;
   function d(m, need){ return {type:"doman", mode:m, need:need || 1}; }
-  if (mode === "quantity") return [d("quantity"), d("compare", 3), d("kashan", 1)];
-  if (mode === "numbers")  return [d("numbers"), d("kashan", 2), d("compare", 3)];
-  if (mode === "count")    return [d("count"), d("compare", 3)];
-  if (mode === "today")    return [d("today"), d("compare", 3), d("problem", 2)];
-  if (mode === "basic")    return [d("basic"), d("problem", 3), d("kashan", 1)];
-  if (mode === "patterns") return [d("patterns"), d("compare", 3)];
-  if (mode === "eqDots")   return [d("eqDots"), d("problem", 3), d("compare", 3)];
-  if (mode === "eqNum")    return [d("eqNum"), d("problem", 3), d("kashan", 1)];
-  if (mode === "compare")  return [d("compare", 3), d("kashan", 1)];
-  if (mode === "kashan")   return [d("kashan", 2), d("compare", 3)];
+  if (mode === "quantity") return [d("quantity"), d("eqDots"), d("problem", 2)];
+  if (mode === "numbers")  return [d("numbers"), d("eqNum"), d("problem", 2)];
+  if (mode === "count")    return [d("count"), d("patterns"), d("compare", 3)];
+  if (mode === "today")    return [d("today"), d("patterns"), d("problem", 2)];
+  if (mode === "basic")    return [d("basic"), d("problem", 3), d("patterns")];
+  if (mode === "patterns") return [d("patterns"), d("eqDots"), d("problem", 2)];
+  if (mode === "eqDots")   return [d("eqDots"), d("problem", 3), d("patterns")];
+  if (mode === "eqNum")    return [d("eqNum"), d("problem", 3), d("patterns")];
+  if (mode === "compare")  return [d("compare", 3), d("problem", 2)];
+  if (mode === "kashan")   return [d("kashan", 2), d("patterns")];
   if (mode === "patto")    return [d("patto", 1)];
   if (mode === "review")   return [d("review", 1)];
   if (mode === "problem")  return [d("problem", 3), d("compare", 3)];
@@ -4758,7 +4816,7 @@ function pickNextFlowItem(currentItem){
     var cands = items.filter(function(it){ return tier(it) === best; });
     return cands[Math.floor(Math.random() * cands.length)];
   }
-  var domanItems = ["quantity", "basic", "numbers", "eqDots", "eqNum", "patto", "review", "kashan", "compare"]
+  var domanItems = ["basic", "patterns", "eqDots", "eqNum", "problem", "compare", "patterns", "eqDots"]
     .map(function(m){ return {kind:"doman", mode:m}; });
   var setPool = SETS.filter(function(s){ return recommended(s) && s.cards.length <= 24; });
   if (!setPool.length) setPool = SETS.filter(recommended);
@@ -4778,7 +4836,7 @@ function pickNextFlowItem(currentItem){
   var second = preferDoman ? pickFrom(setItems) : pickFrom(domanItems);
   /* やったことない方を優先しつつ、カードとドッツを交互に */
   if (first && second && tier(second) < tier(first)) return second;
-  return first || second || {kind:"doman", mode:"quantity"};
+  return first || second || {kind:"doman", mode:"patterns"};
 }
 document.addEventListener("click", function(e){
   if (e.target && e.target.id === "jaHintBtn"){
@@ -6703,19 +6761,19 @@ function todayMenuSets(){
   }).filter(Boolean);
 }
 /* 今日のメニューのドッツ項目：日替わりで3つ選ぶ */
-var TODAY_DOMAN_POOL = ["quantity","basic","patterns","compare","kashan","count",
-  "today","eqDots","problem","numbers","eqNum","patto","review"];
+/* きょうのメニューの算数枠は四則演算と数の法則が中心。
+   量の認識・数字の認識・カウントは中心から外す（手動では今まで通り選べる）。 */
+var TODAY_DOMAN_POOL = ["basic","patterns","eqDots","eqNum","problem","compare"];
 var TODAY_DOMAN_ICONS = {quantity:"🔴", basic:"＋", patterns:"🔢", compare:"⚖️", kashan:"👀",
   count:"🔢", today:"🌈", eqDots:"🧮", problem:"❓", numbers:"123", eqNum:"✏️",
   patto:"⚡", review:"🌱"};
 /* きおくあそびは毎日1つ入れる（短く毎日続けるため） */
 var TODAY_MEMORY_POOL = ["kashan","patto","review","compare"];
-/* 期限があるもの（ドッツの量感覚・言葉の音・英語/トルコ語の音）を優先。
-   年齢が小さいプロフィールほどドッツと言葉の音の比率を上げる。
-   p2（下の子・3歳）=2、ほかの幼児（お兄ちゃん5歳）=1、小学生以上=0 */
+/* 数字の紹介・ランダム提示の段階は終わっている。下の子も同じ段階として扱い、
+   四則演算と数の法則を中心にする（量の紹介を中心にしない）。 */
 function priorityLevel(){
   if (ageMode !== "young") return 0;
-  return activeProfileId === "p2" ? 2 : 1;
+  return 1;
 }
 var SOUND_SET_IDS = ["e-lr","t-sounds","k-listen","t-abc","e-abc","k-hira","k-kata",
   "t-hello","o-greet","e-phrases","t-family","t-colors","t-animals"];
@@ -6739,18 +6797,16 @@ function soundSetToday(excludeIds){
 function todayMenuDomanModes(count){
   var now = new Date();
   var dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
-  var memoryMode = TODAY_MEMORY_POOL[((dayNumber % TODAY_MEMORY_POOL.length)
-    + TODAY_MEMORY_POOL.length) % TODAY_MEMORY_POOL.length];
-  var pool = TODAY_DOMAN_POOL.filter(function(m){ return m !== memoryMode; });
-  var rnd = seedRandom(dayNumber * 2654435761 % 2147483647 + (ageMode === "elementary" ? 97 : 0));
-  for (var i = pool.length - 1; i > 0; i--){
-    var j = Math.floor(rnd() * (i + 1));
-    var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
-  }
   count = count || 3;
-  var modes = pool.slice(0, count - 1);
-  modes.splice(((dayNumber % count) + count) % count, 0, memoryMode);
-  return modes.slice(0, count);
+  /* 構成を固定して中心を守る：たし算・ひき算／数の法則（倍数など）／
+     四則演算の数式（ドッツ⇄数字を日替わり）／問題解決／比較 */
+  var eqMode = dayNumber % 2 === 0 ? "eqDots" : "eqNum";
+  var core = ["basic", "patterns", eqMode, "problem", "compare",
+              dayNumber % 2 === 0 ? "eqNum" : "eqDots"];
+  var modes = core.slice(0, count);
+  /* 並びだけ日替わりで回す（中身の中心は変えない） */
+  var rotate = ((dayNumber % modes.length) + modes.length) % modes.length;
+  return modes.slice(rotate).concat(modes.slice(0, rotate));
 }
 function openTodayDoman(mode){
   stopStorySpeech();
@@ -6930,6 +6986,7 @@ function renderHome(){
   var pilotGridSets = pilotSets.concat(["r-weather", "r-wxsymbols", "r-forecast"].map(setById).filter(Boolean));
   $("pilotGrid").innerHTML = pilotGridSets.map(function(x){ return setCardHTML(x); }).join("");
   wireSetGrid($("pilotGrid"));
+  if (typeof renderPilotMission === "function") renderPilotMission();
 
   $("monthHeading").innerHTML = t((month+1)+"がつのカード",(month+1)+"月のカード")
     + ' <small>'+t("今月のおすすめセット","今月のおすすめセット")+'</small>';
@@ -7158,6 +7215,10 @@ document.querySelectorAll("[data-portal]").forEach(function(b){
       if (!ids.length) showHomeNotice(t("前回の記録はまだありません。まずは「きょうの5まい」からあそんでみてね","前回の記録はまだありません。まずは「今日の5まい」から遊んでみてね"));
       else startQueue(ids, t("前回の5まい","前回の5まい"));
     }
+    else if (k === "reading"){ showView("doman"); doman.wordKind = "genbook"; domanSwitchMode("words"); }
+    else if (k === "bits"){ showView("doman"); domanSwitchMode("knowledge"); }
+    else if (k === "parentguide"){ showView("doman"); domanSwitchMode("guide"); }
+    else if (k === "bridge"){ showView("doman"); doman.numStyle = "bridge"; domanSwitchMode("numbers"); }
     else if (k === "listen"){
       var month = new Date().getMonth();
       startQueue(MONTH_PACKS[month].slice(), (month + 1) + t("がつの聞き流し","月の聞き流し"), {passive:true});
@@ -7552,7 +7613,10 @@ function renderStoryEhon(body){
   var currentMonth = new Date().getMonth() + 1;
   var book = storyBookId ? storyBookById(storyBookId) : null;
   if (!book){
-    var shelf = "";
+    var shelf = '<button type="button" class="genbook-cover" id="genBookCover">'
+      + '<span class="gb-ttl">📖 ' + esc(activeProfile().name) + 'の きょうの えほん（自動で作る）</span>'
+      + '<span class="gb-sub">カードで見た言葉だけの、1ページ1文の絵本です。押すとすぐ始まります。'
+      + '絵のページと文字のページを分けています。</span></button>';
     for (var m = 1; m <= 12; m++){
       shelf += '<h4>' + esc(storyMonthName(m))
         + rt("の えほん", "の絵本", " Books", " Kitapları") + '</h4>'
@@ -7576,6 +7640,13 @@ function renderStoryEhon(body){
            "Books from other months are here too",
            "Diğer ayların kitapları da burada")
       + '</p>' + shelf + '</div>';
+    var gbc = document.getElementById("genBookCover");
+    if (gbc) gbc.addEventListener("click", function(){
+      stopStorySpeech();
+      showView("doman");
+      doman.wordKind = "genbook";
+      domanSwitchMode("words");
+    });
     body.querySelectorAll("[data-story-book]").forEach(function(b){
       b.addEventListener("click", function(){
         stopStorySpeech();
@@ -9736,10 +9807,10 @@ function applyLangUI(){
   var deSub = document.querySelector(".doman-entrance .de-sub");
   if (deTtl) deTtl.textContent = en ? "Dots" : tr ? "Noktalar" : "ドーマン式ドッツ";
   if (deSub) deSub.innerHTML = en
-    ? "Big amounts 51-100 · Countdown 0 to 100<br>Plus and minus · Bigger or smaller?"
+    ? "Plus, minus, times, divided by<br>Multiples and number patterns"
     : tr
-    ? "Büyük sayılar 51-100 · 1'den 100'e say<br>Artı ve eksi · Hangisi daha büyük?"
-    : "大きい量 51〜100 ・ 0から100までのカウントダウン<br>ドッツで たしざん・ひきざん ・ どっちが おおきい？";
+    ? "Artı, eksi, çarpı, bölü<br>Katlar ve sayı kuralları"
+    : "たし算・ひき算・掛け算・割り算<br>倍数などの 数の法則 ・ 問題解決";
   var portals = {
     kokugo:["Words and Letters",""], prep:["My Record",""], math:["Math Forest","Clock, money, shapes"],
     math5:["▶ Math 5 Cards","Play for me"], search:["Search","Find and play"],
@@ -10188,6 +10259,7 @@ function renderSettingsPrep(){
            + "枚・" + (now.getMonth() + 1) + "月のカード " + monthKinds + " / 12種類",
          "Collection cards: " + cardN + " · " + cardsThisMonth + " this month · "
            + monthKinds + " / 12 kinds")
+    + (typeof settingsExtraLinesHTML === "function" ? settingsExtraLinesHTML() : "")
     + '<br><span class="prep-dim">' + rt("おきにいり " + favs.length + "セット",
          "お気に入り " + favs.length + "セット", favs.length + " favorite sets") + '</span>'
     + '</p>';
@@ -10276,6 +10348,9 @@ $("settingsResetBtn").addEventListener("click", function(){
     saveJSON(profileKey("asobiCards.flowHistory", id), {});
     saveJSON(profileKey("asobiCards.flowGameCursor", id), 0);
     saveJSON(profileKey("asobiCards.domanChecks", id), {});
+    saveJSON(profileKey("asobiCards.pilotMemo", id), {});
+    saveJSON(profileKey("asobiCards.realWorld", id), {});
+    saveJSON(profileKey("asobiCards.readingStage", id), {});
   });
   if (targets.indexOf(activeProfileId) !== -1) loadProfileRecords();
   btn.classList.remove("armed");
@@ -10667,11 +10742,11 @@ function domanKnowledgeCards(cat){
 var doman = {
   mode:"today", frames:[], pos:0, playing:false, token:0,
   showAnswer:false, speed:1000,
-  range:[51,100], eqLevel:"big", eqOps:["+","-","×","÷"],
-  wordStyle:"red", wordKind:"words", wordCat:"family", bookIndex:0,
+  range:[51,100], eqLevel:"advanced", eqOps:["+","-","×","÷"],
+  wordStyle:"auto", wordKind:"words", wordCat:"family", bookIndex:0,
   numStyle:"red", knowledgeCat:"animals", showFact:true,
   todayQuantities:[], todayEquations:[], lastEquations:[], problem:null,
-  basicLevel:"5", basicOps:"mix", basicRepeat:true, basicEquations:[],
+  basicLevel:"20", basicOps:"mix", basicRepeat:true, basicEquations:[],
   compareLevel:"easy", compare:null, compareAskStreak:0, lastCompareAsk:"",
   kashanCount:2, kashanMs:5000, kashan:null, patto:null, review:null, gameTimer:null,
   countKind:"dots", countFrom:0, countTo:100, countSpeed:"normal"
@@ -10761,6 +10836,14 @@ function stopDoman(){
 }
 function domanFrameHTML(frame){
   if (frame.kind === "dots") return domanDotsCardHTML(frame.n, frame.seed);
+  if (frame.kind === "figdots")
+    return '<div class="doman-card">' + domanFigDotsHTML(frame.n, frame.shape) + '</div>';
+  if (frame.kind === "genbook-art")
+    return '<div class="doman-card wide"><div class="doman-book-art" aria-hidden="true">'
+      + esc(frame.art) + '</div></div>';
+  if (frame.kind === "genbook-text")
+    return '<div class="doman-card wide"><span class="doman-sentence'
+      + (frame.style === "black" ? " small-black" : "") + '">' + esc(frame.text) + '</span></div>';
   if (frame.kind === "symbol")
     return '<div class="doman-card"><span class="doman-symbol">' + esc(frame.symbol) + '</span></div>';
   if (frame.kind === "number")
@@ -10971,17 +11054,19 @@ function domanMakeEquation(op, level){
       return {parts:[a, "+", b, "-", c], answer:a + b - c};
     }
     if (kind === 1){
-      a = domanRandInt(4, 12); b = domanRandInt(3, 9); c = domanRandInt(3, 35);
-      return {parts:[a, "×", b, "+", c], answer:a * b + c};
+      /* ×/÷ の仲間だけで作る（＋/− と混ぜない：演算の順序で迷わないため） */
+      b = domanRandInt(3, 9); c = domanRandInt(3, 12); a = b * domanRandInt(3, 9);
+      return {parts:[a, "÷", b, "×", c], answer:(a / b) * c};
     }
     a = domanRandInt(45, 100); b = domanRandInt(8, 40); c = domanRandInt(3, 30);
     return {parts:[a, "-", b, "+", c], answer:a - b + c};
   }
   if (level === "advanced"){
-    if (op === "+"){ a = domanRandInt(55, 99); b = domanRandInt(20, 80); ans = a + b; }
-    else if (op === "-"){ a = domanRandInt(70, 160); b = domanRandInt(15, a - 5); ans = a - b; }
-    else if (op === "×"){ a = domanRandInt(11, 16); b = domanRandInt(7, 12); ans = a * b; }
-    else { b = domanRandInt(6, 12); ans = domanRandInt(11, 16); a = b * ans; }
+    /* 見せる式は大きな数で（答えを選ぶ問題は別に小さい数だけ） */
+    if (op === "+"){ a = domanRandInt(68, 186); b = domanRandInt(37, 158); ans = a + b; }
+    else if (op === "-"){ a = domanRandInt(125, 286); b = domanRandInt(38, a - 24); ans = a - b; }
+    else if (op === "×"){ a = domanRandInt(12, 19); b = domanRandInt(7, 13); ans = a * b; }
+    else { b = domanRandInt(6, 13); ans = domanRandInt(12, 19); a = b * ans; }
     return {parts:[a, op, b], answer:ans};
   }
   /* big: 大きい数、答えは0〜100 */
@@ -10996,11 +11081,13 @@ function domanMakeEquation(op, level){
 }
 function domanMakeEquations(count, level, ops){
   var chosenOps = shuffled(ops && ops.length ? ops : ["+","-","×","÷"]);
+  /* 3式のうち1〜2式は大きな数にする（見せる式だけ。答え選びは小さい数） */
   var equations = [], seen = {};
   var guard = 0;
   while (equations.length < count && guard++ < 200){
     var op = chosenOps[equations.length % chosenOps.length];
-    var eq = domanMakeEquation(op, level);
+    var useLevel = (level !== "small" && equations.length < 2) ? "advanced" : level;
+    var eq = domanMakeEquation(op, useLevel);
     var key = eq.parts.join(" ");
     if (seen[key]) continue;
     seen[key] = true;
@@ -11084,6 +11171,12 @@ function domanMakeBasicEquation(op, level){
   }
   return {parts:[a, op, b], answer:ans};
 }
+function domanMakeBasicEquationLarge(op){
+  var a, b, ans;
+  if (op === "+"){ a = domanRandInt(64, 168); b = domanRandInt(38, 142); ans = a + b; }
+  else { a = domanRandInt(118, 268); b = domanRandInt(36, a - 28); ans = a - b; }
+  return {parts:[a, op, b], answer:ans};
+}
 function domanMakeBasicEquations(count){
   var ops;
   if (doman.basicOps === "add") ops = ["+"];
@@ -11091,7 +11184,11 @@ function domanMakeBasicEquations(count){
   else ops = shuffled(["+", "-", Math.random() < 0.5 ? "+" : "-"]);
   var equations = [], seen = {}, guard = 0;
   while (equations.length < count && guard++ < 300){
-    var eq = domanMakeBasicEquation(ops[equations.length % ops.length], doman.basicLevel);
+    var basicOp = ops[equations.length % ops.length];
+    /* 最後の1式は大きな数で見せる（答えを選ぶ問題は小さい数のまま） */
+    var eq = (equations.length === count - 1 && count >= 3)
+      ? domanMakeBasicEquationLarge(basicOp)
+      : domanMakeBasicEquation(basicOp, doman.basicLevel);
     var key = eq.parts.join(" ");
     if (seen[key]) continue;
     seen[key] = true;
@@ -11138,13 +11235,15 @@ function domanLoadBasic(autoplay, regenerate){
 
 /* ---------- 段階ごとの教材づくり ---------- */
 function domanLoadToday(autoplay, regenerate){
-  if (regenerate || !doman.todayQuantities.length){
-    doman.todayQuantities = domanSampleRange(51, 100, 5);
+  if (regenerate || !doman.todayEquations.length){
     doman.todayEquations = domanMakeBasicEquations(3);
+    doman.todayQuantities = [];
   }
-  doman.lastEquations = doman.todayEquations;
-  var frames = domanQuantityFrames(doman.todayQuantities, "今日のドッツ　大きい量")
-    .concat(domanBasicEquationFrames(doman.todayEquations, "今日のドッツ　たしざん・ひきざん"));
+  /* 量の紹介ではなく、四則演算を中心に：たし算・ひき算→ドッツで四則演算 */
+  var eqs = domanMakeEquations(3, doman.eqLevel, ["+", "-", "×", "÷"]);
+  doman.lastEquations = eqs;
+  var frames = domanBasicEquationFrames(doman.todayEquations, "今日のドッツ　たしざん・ひきざん")
+    .concat(domanEquationFrames(eqs, "dots", "今日のドッツ　四則演算"));
   domanSetFrames(frames, autoplay);
 }
 function domanCountDuration(){
@@ -11193,18 +11292,30 @@ function domanLoadCount(autoplay){
   domanSetFrames(frames, autoplay);
 }
 /* ---------- 数の法則（テーマごとにドッツと数字の両方で） ---------- */
+/* origin: "doman"=原法で確認できるテーマ / "app"=アプリの拡張（倍数・偶数奇数・合成など）。
+   リサーチでは倍数・偶数奇数・合成数は原典の独立テーマとして確認できなかったため区別して表示する。 */
 var PATTERN_THEMES = [
-  {id:"make5", ja:"5の ごうせい", en:"Making 5", tr:"5 Yapma"},
-  {id:"make10", ja:"10の ごうせい", en:"Making 10", tr:"10 Yapma"},
-  {id:"mult2", ja:"2の ばいすう", en:"Multiples of 2", tr:"2'nin Katları"},
-  {id:"mult5", ja:"5の ばいすう", en:"Multiples of 5", tr:"5'in Katları"},
-  {id:"mult10", ja:"10の ばいすう", en:"Multiples of 10", tr:"10'un Katları"},
-  {id:"even", ja:"ぐうすう", en:"Even Numbers", tr:"Çift Sayılar"},
-  {id:"odd", ja:"きすう", en:"Odd Numbers", tr:"Tek Sayılar"},
-  {id:"seq", ja:"かずの ならび", en:"Number Patterns", tr:"Sayı Dizileri"},
-  {id:"sign", ja:"おおきい ちいさい ふとうごう", en:"Bigger and Smaller", tr:"Büyük ve Küçük"},
-  {id:"half", ja:"はんぶん", en:"Half", tr:"Yarı"},
-  {id:"eq3", ja:"3つの たしざん", en:"Adding Three Numbers", tr:"Üç Sayıyı Toplama"}
+  {id:"make5", ja:"5の ごうせい", en:"Making 5", tr:"5 Yapma", origin:"app"},
+  {id:"make10", ja:"10の ごうせい", en:"Making 10", tr:"10 Yapma", origin:"app"},
+  {id:"mult2", ja:"2の ばいすう", en:"Multiples of 2", tr:"2'nin Katları", origin:"app"},
+  {id:"mult3", ja:"3の ばいすう", en:"Multiples of 3", tr:"3'ün Katları", origin:"app"},
+  {id:"mult5", ja:"5の ばいすう", en:"Multiples of 5", tr:"5'in Katları", origin:"app"},
+  {id:"mult10", ja:"10の ばいすう", en:"Multiples of 10", tr:"10'un Katları", origin:"app"},
+  {id:"even", ja:"ぐうすう", en:"Even Numbers", tr:"Çift Sayılar", origin:"app"},
+  {id:"odd", ja:"きすう", en:"Odd Numbers", tr:"Tek Sayılar", origin:"app"},
+  {id:"seq", ja:"かずの ならび", en:"Number Patterns", tr:"Sayı Dizileri", origin:"doman"},
+  {id:"geo", ja:"2ばい 2ばいの ならび", en:"Doubling Patterns", tr:"İkiye Katlanan Dizi", origin:"doman"},
+  {id:"sign", ja:"おおきい ちいさい ふとうごう", en:"Bigger and Smaller", tr:"Büyük ve Küçük", origin:"doman"},
+  {id:"personality", ja:"かずの こせい 12", en:"The Personality of 12", tr:"12 Sayısının Kişiliği", origin:"doman"},
+  {id:"prime", ja:"そすう", en:"Prime Numbers", tr:"Asal Sayılar", origin:"doman"},
+  {id:"square", ja:"しかくの かず", en:"Square Numbers", tr:"Kare Sayılar", origin:"doman"},
+  {id:"triangle", ja:"さんかくの かず", en:"Triangle Numbers", tr:"Üçgen Sayılar", origin:"doman"},
+  {id:"half", ja:"はんぶん", en:"Half", tr:"Yarı", origin:"doman"},
+  {id:"fraction", ja:"ぶんすう", en:"Fractions", tr:"Kesirler", origin:"doman"},
+  {id:"algebra", ja:"yは いくつ", en:"What Is y?", tr:"y Kaç?", origin:"doman"},
+  {id:"divisor", ja:"やくすう", en:"Divisors", tr:"Bölenler", origin:"app"},
+  {id:"composite", ja:"ごうせいすう", en:"Composite Numbers", tr:"Bileşik Sayılar", origin:"app"},
+  {id:"eq3", ja:"3つの たしざん", en:"Adding Three Numbers", tr:"Üç Sayıyı Toplama", origin:"app"}
 ];
 function patternThemeName(theme){
   return domanLang === "en" ? theme.en : domanLang === "tr" ? theme.tr : theme.ja;
@@ -11282,6 +11393,72 @@ function domanPatternFrames(themeId){
           : domanNumReading(pair[0]) + "の はんぶんは " + domanNumReading(pair[1]) + "。");
       numFrame(pair[1], idx % 2 === 0);
     });
+  } else if (theme.id === "mult3"){
+    for (i = 1; i <= 10; i++) numFrame(3 * i, i % 2 === 1);
+    for (i = 10; i >= 1; i--) numFrame(3 * i, false);
+  } else if (theme.id === "geo"){
+    [3,6,12,24,48,96].forEach(function(n, idx){ numFrame(n, idx % 2 === 0); });
+    [80,40,20,10,5].forEach(function(n){ numFrame(n, false); });
+    [2,4,8,16,32,64].forEach(function(n, idx){ numFrame(n, idx % 2 === 1); });
+  } else if (theme.id === "personality"){
+    /* 12の個性：分解して見せる。説明はせず、例を並べる */
+    equation([6, "+", 6], 12, true);
+    equation([3, "×", 4], 12, false);
+    equation([2, "×", 6], 12, true);
+    equation([24, "÷", 2], 12, false);
+    frames.push({kind:"figdots", n:12, shape:"grid3x4", speak:domanNumReading(12),
+      duration:2200, waitSpeech:true, caption:name, answerText:"12"});
+    frames.push({kind:"figdots", n:12, shape:"grid2x6", speak:domanNumReading(12),
+      duration:2200, waitSpeech:true, caption:name, answerText:"12"});
+  } else if (theme.id === "prime"){
+    [2,3,5,7,11,13,17,19,23,29].forEach(function(n, idx){ numFrame(n, idx % 2 === 0); });
+  } else if (theme.id === "square"){
+    [1,4,9,16,25,36,49,64,81,100].forEach(function(n){
+      frames.push({kind:"figdots", n:n, shape:"square", speak:domanNumReading(n),
+        duration:Math.max(doman.speed, 1100), waitSpeech:true, caption:name, answerText:String(n)});
+      numFrame(n, false);
+    });
+  } else if (theme.id === "triangle"){
+    [1,3,6,10,15,21,28,36].forEach(function(n){
+      frames.push({kind:"figdots", n:n, shape:"triangle", speak:domanNumReading(n),
+        duration:Math.max(doman.speed, 1100), waitSpeech:true, caption:name, answerText:String(n)});
+      numFrame(n, false);
+    });
+  } else if (theme.id === "fraction"){
+    /* 「20の5分の1は4」：量→量で見せる */
+    [[20,5,4],[12,3,4],[12,4,3],[10,2,5],[100,4,25],[30,5,6]].forEach(function(t, idx){
+      numFrame(t[0], true);
+      var fracText = t[1] + "ぶんの 1";
+      sentenceFrame("1/" + t[1], domanLang === "en" ? "one " + t[1] + "th"
+        : domanLang === "tr" ? t[1] + "'de bir" : fracText);
+      sentenceFrame(t[0] + " → " + t[2],
+        domanLang === "en" ? "One " + t[1] + "th of " + domanNumReadingEn(t[0]) + " is " + domanNumReadingEn(t[2]) + "."
+        : domanLang === "tr" ? trNumWord(t[0]) + " sayısının " + t[1] + "'de biri " + trNumWord(t[2]) + "."
+        : domanNumReading(t[0]) + "の " + fracText + "は " + domanNumReading(t[2]) + "。");
+      numFrame(t[2], idx % 2 === 0);
+    });
+  } else if (theme.id === "algebra"){
+    /* 未知数は y（×と紛らわしい x は使わない）。説明せず答えを重ねる */
+    [[5,10],[3,7],[8,15],[20,35],[40,100]].forEach(function(pair, idx){
+      var y = pair[1] - pair[0];
+      numFrame(pair[0], idx % 2 === 0);
+      symFrame("+", domanSymbolReading("+"));
+      sentenceFrame("y", "y");
+      symFrame("＝", domanSymbolReading("＝"));
+      numFrame(pair[1], idx % 2 === 0);
+      sentenceFrame("y ＝ " + y,
+        domanLang === "en" ? "y is " + domanNumReadingEn(y) + "."
+        : domanLang === "tr" ? "y, " + trNumWord(y) + "."
+        : "yは " + domanNumReading(y) + "。");
+    });
+  } else if (theme.id === "divisor"){
+    /* 12を割れる数（約数）を、式で見せる */
+    [[12,1],[12,2],[12,3],[12,4],[12,6],[12,12]].forEach(function(pair, idx){
+      equation([pair[0], "÷", pair[1]], pair[0] / pair[1], idx % 2 === 0);
+    });
+    [1,2,3,4,6,12].forEach(function(n){ numFrame(n, false); });
+  } else if (theme.id === "composite"){
+    [4,6,8,9,10,12,14,15,16,18,20].forEach(function(n, idx){ numFrame(n, idx % 2 === 0); });
   } else if (theme.id === "eq3"){
     [[2,3,4],[5,5,5],[10,20,30],[7,8,5],[25,25,50],[3,3,3]].forEach(function(t, idx){
       equation([t[0], "+", t[1], "+", t[2]], t[0] + t[1] + t[2], idx % 2 === 0);
@@ -11376,7 +11553,36 @@ function domanNewProblem(){
   /* 押したら式の再生が自動で始まる。読み終わったら答えを選ぶ */
   domanSetFrames(frames, true);
 }
+function domanLoadBridge(autoplay){
+  /* 量 → ドッツ＋数字 → 数字 → 数字と量の比較 → 数字の数式、の橋渡し */
+  var frames = [];
+  var nums = domanSampleRange(6, 60, 3);
+  nums.forEach(function(n){
+    frames.push({kind:"dots", n:n, seed:domanRandInt(1, 999999), speak:domanNumReading(n),
+      duration:Math.max(doman.speed, 1000), caption:"量を 感じる", answerText:String(n)});
+    frames.push({kind:"pair", n:n, seed:domanRandInt(1, 999999), style:"red",
+      speak:domanNumReading(n), duration:Math.max(doman.speed, 1100),
+      caption:"ドッツと数字を結びつけよう", answerText:String(n)});
+    frames.push({kind:"number", n:n, style:"red", speak:domanNumReading(n),
+      duration:Math.max(doman.speed, 1000), caption:"数字だけ", answerText:String(n)});
+  });
+  [[17,17,"＝"],[25,9,"＞"],[8,30,"＜"]].forEach(function(t){
+    frames.push({kind:"number", n:t[0], style:"red", speak:domanNumReading(t[0]),
+      duration:1000, waitSpeech:true, caption:"数字と量の くらべっこ", answerText:t[0] + " " + t[2] + " " + t[1]});
+    frames.push({kind:"symbol", symbol:t[2], speak:domanSymbolReading(t[2]),
+      duration:700, waitSpeech:true, caption:"数字と量の くらべっこ", answerText:""});
+    frames.push({kind:"dots", n:t[1], seed:domanRandInt(1, 999999), speak:domanNumReading(t[1]),
+      duration:1200, waitSpeech:true, caption:"数字と量の くらべっこ", answerText:String(t[1])});
+    frames.push({kind:"sentence", text:t[0] + " " + t[2] + " " + t[1], style:"red",
+      speak:domanNumReading(t[0]) + " " + domanSymbolReading(t[2]) + " " + domanNumReading(t[1]),
+      duration:2400, waitSpeech:true, caption:"数字と量の くらべっこ", answerText:""});
+  });
+  var eqs = domanMakeEquations(2, "small", ["+", "-"]);
+  frames = frames.concat(domanEquationFrames(eqs, "number", "数字で数式へ"));
+  domanSetFrames(frames, autoplay);
+}
 function domanLoadNumbers(autoplay, how){
+  if (doman.numStyle === "bridge"){ domanLoadBridge(autoplay); return; }
   var numbers;
   if (how === "seq"){
     numbers = [];
@@ -11400,21 +11606,29 @@ function domanLoadNumbers(autoplay, how){
 }
 function domanLoadWords(autoplay){
   var frames = [];
+  var stageStyle = readingStageStyle(doman.wordKind);
   if (doman.wordKind === "combos"){
-    frames = shuffled(DOMAN_COMBOS).slice(0, 5).map(function(text){
-      return {kind:"word", text:text, style:doman.wordStyle, speak:text.replace(/ /g, ""),
+    frames = readingCandidates("combos", 5).map(function(text){
+      return {kind:"word", text:text, style:stageStyle, speak:text.replace(/ /g, ""),
         duration:Math.max(doman.speed, 1300), caption:"2語の組み合わせ", answerText:text};
     });
-  } else if (doman.wordKind === "sentences"){
-    frames = shuffled(DOMAN_SENTENCES).slice(0, 5).map(function(text){
-      return {kind:"sentence", text:text, style:doman.wordStyle, speak:text,
-        duration:2200, caption:"短い文", answerText:text};
+  } else if (doman.wordKind === "phrases"){
+    frames = readingCandidates("phrases", 5).map(function(text){
+      return {kind:"sentence", text:text, style:stageStyle, speak:text,
+        duration:2200, caption:"句（3語）", answerText:text};
     });
+  } else if (doman.wordKind === "sentences"){
+    frames = readingCandidates("sentences", 5).map(function(text){
+      return {kind:"sentence", text:text, style:stageStyle, speak:text,
+        duration:2400, caption:"短い文", answerText:text};
+    });
+  } else if (doman.wordKind === "genbook"){
+    frames = genBookFrames(stageStyle);
   } else if (doman.wordKind === "book"){
     var book = DOMAN_BOOKS[doman.bookIndex];
     frames = book.pages.map(function(page, pageIndex){
       return {kind:"book", art:page.art, artSprite:(BOOK_ART[doman.bookIndex] || [])[pageIndex],
-        text:page.text, style:doman.wordStyle, speak:page.text,
+        text:page.text, style:stageStyle, speak:page.text,
         duration:2400, caption:"小さな絵本「" + book.title + "」", answerText:page.text};
     });
   } else {
@@ -11431,10 +11645,10 @@ function domanLoadWords(autoplay){
       if (domanLang === "tr"){
         var trWord = (doman.wordCat === "nature" && word === "はな")
           ? "çiçek" : (DOMAN_TR_WORDS[word] || word);
-        return {kind:"word", text:trWord, style:doman.wordStyle, speak:trWord,
+        return {kind:"word", text:trWord, style:stageStyle, speak:trWord,
           duration:doman.speed, caption:"ことば　5枚1セット", answerText:trWord};
       }
-      return {kind:"word", text:word, style:doman.wordStyle, speak:word,
+      return {kind:"word", text:word, style:stageStyle, speak:word,
         duration:doman.speed, caption:"ことば　5枚1セット", answerText:word};
     });
   }
@@ -11443,9 +11657,14 @@ function domanLoadWords(autoplay){
 function domanLoadKnowledge(autoplay){
   var cat = DOMAN_KNOWLEDGE.filter(function(c){ return c.id === doman.knowledgeCat; })[0] || DOMAN_KNOWLEDGE[0];
   var items = shuffled(domanKnowledgeCards(cat)).slice(0, 5);
+  var kind = doman.knowledgeKind || "namefact";
   var frames = items.map(function(item){
-    return {kind:"knowledge", item:item, speak:item.name + "。" + (doman.showFact ? item.fact : ""),
-      duration:2600, caption:"知識カード　" + cat.label, answerText:item.name};
+    var speak = kind === "name" ? item.name + "。"
+      : kind === "fact" ? item.name + "。" + item.fact
+      : item.name + "。" + (doman.showFact ? item.fact : "");
+    return {kind:"knowledge", item:item, speak:speak,
+      duration:kind === "name" ? 1400 : 3000,
+      caption:"知識カード　" + (cat.field || "") + "・" + cat.label, answerText:item.name};
   });
   domanSetFrames(frames, autoplay);
 }
@@ -12185,9 +12404,9 @@ function domanScheduleHigh(day){
 
 /* ---------- ドーマンページの表示 ---------- */
 var DOMAN_MODES = {
-  today:{label:"今日のドッツ", sub:"大きい量5枚＋数式3式"},
+  today:{label:"今日のドッツ", sub:"四則演算と数の法則"},
   count:{label:"0から100までのカウントダウン", sub:"順番に数える・ドッツ／数字"},
-  basic:{label:"ドッツで たしざん・ひきざん", sub:"小さい数から・音声つき"},
+  basic:{label:"ドッツで たしざん・ひきざん", sub:"大きな数も・音声つき"},
   patterns:{label:"数の法則", sub:"合成・倍数・数列・半分"},
   compare:{label:"どっちが おおきい？ ちいさい？", sub:"2枚くらべる・1〜100・音声つき"},
   kashan:{label:"おめめでカシャン", sub:"5秒見ておぼえる・4枚から選ぶ"},
@@ -12208,7 +12427,7 @@ function domanModeOrder(){
     : ["today","count","basic","patterns","compare","kashan","patto","review","quantity","eqDots","problem","numbers","eqNum","words","knowledge","guide"];
 }
 var DOMAN_MODES_EN = {
-  today:["Today's Dots","5 big amounts + 3 equations"],
+  today:["Today's Dots","Arithmetic and number patterns"],
   count:["Countdown 0 to 100","Dots or numbers"],
   basic:["Plus and Minus","With dots and voice"],
   patterns:["Number Patterns","Making, multiples, sequences, half"],
@@ -12226,7 +12445,7 @@ var DOMAN_MODES_EN = {
   guide:["Guide and Record","For parents"]
 };
 var DOMAN_MODES_TR = {
-  today:["Bugünün Noktaları","5 büyük sayı + 3 işlem"],
+  today:["Bugünün Noktaları","Dört işlem ve sayı kuralları"],
   count:["0'dan 100'e Geri Sayım","Noktalar veya sayılar"],
   basic:["Artı ve Eksi","Noktalar ve sesle"],
   patterns:["Sayı Kuralları","Yapma, katlar, diziler, yarı"],
@@ -12310,8 +12529,8 @@ function domanPanelHTML(){
   var checks = domanTodayChecks();
   if (doman.mode === "today"){
     return '<div class="doman-panel"><h3>今日のドッツ</h3>'
-      + '<p>100までの量が分かっている今の力に合わせて、<b>大きい量（51〜100）5枚</b>と、'
-      + '<b>小さい数のたし算・ひき算3式</b>を続けて見せます。式は「いち たす いち は、に」と'
+      + '<p>数字の紹介の段階は終わっているので、<b>たし算・ひき算3式</b>と'
+      + '<b>ドッツで四則演算3式</b>を続けて見せます。式は「いち たす いち は、に」と'
       + 'ゆっくり読み上げます。段階は下で変えられます。'
       + 'あとで答えを選ぶ質問は、答えが10までの小さい数だけにします。</p>'
       + '<div class="row"><button type="button" class="doman-start" data-action="start">▶ 今日のドッツを再生</button>'
@@ -12324,16 +12543,21 @@ function domanPanelHTML(){
     var themeChips = PATTERN_THEMES.map(function(th){
       return '<button type="button" class="chip" data-action="pattern-theme" data-value="'
         + th.id + '" aria-pressed="' + (doman.patternTheme === th.id ? "true" : "false")
-        + '">' + esc(patternThemeName(th)) + '</button>';
+        + '">' + esc(patternThemeName(th))
+        + '<span class="origin-badge ' + (th.origin === "doman" ? "origin-doman" : "origin-app") + '">'
+        + (th.origin === "doman" ? "原法" : "アプリ拡張") + '</span></button>';
     }).join("");
     return '<div class="doman-panel"><h3>'
       + domanT("数の法則", "Number Patterns", "Sayı Kuralları") + '</h3>'
       + '<p>' + domanT("テーマごとに、ドッツと数字の両方で見せます。最初にテーマを声で言ってから始めます。",
           "Each theme is shown with both dots and numbers. The theme is announced first.",
           "Her tema hem noktalarla hem sayılarla gösterilir. Önce tema söylenir.")
-      + '</p><div class="row">' + themeChips + '</div>'
+      + '</p><p>「原法」はドーマンのテーマとして確認できるもの、「アプリ拡張」は数列・数の個性から広げた'
+      + 'このアプリのテーマです（倍数・偶数奇数・合成数など）。説明はせず、例をたくさん見せて法則に気づく形です。</p>'
+      + '<div class="row">' + themeChips + '</div>'
       + '<div class="row"><button type="button" class="doman-start" data-action="pattern-start">▶ '
-      + domanT("はじめから再生", "Play from the start", "Baştan çal") + '</button></div></div>';
+      + domanT("はじめから再生", "Play from the start", "Baştan çal") + '</button></div>'
+      + parentTipHTML("patterns") + realWorldHTML("patterns") + '</div>';
   }
   if (doman.mode === "count"){
     var fromOptions = [0,11,21,31,41,51,61,71,81,91].map(function(n){
@@ -12434,7 +12658,7 @@ function domanPanelHTML(){
     return '<div class="doman-panel"><h3>ドッツで数式</h3>'
       + '<p>ドッツカード → 記号 → ドッツカード → イコール → 答えのドッツカード、の順に大きく見せて読み上げます。'
       + '1回3式、毎回違う式です。発展では2段階の式や、答えが100を超える式も出ます。'
-      + 'これは見せる・聞かせるインプットです。あとの問題解決で答えを選ぶときは、答えが10までの小さい数だけにします。</p>'
+      + 'これは見せる・聞かせるインプットです。3式のうち1〜2式は大きな数を使います。あとの問題解決で答えを選ぶときは、答えが10までの小さい数だけにします。</p>'
       + domanLevelHTML() + domanOpsHTML()
       + '<div class="row"><button type="button" class="doman-start" data-action="start">▶ 3式を再生</button>'
       + '<button type="button" class="small-btn" data-action="eq-regenerate">新しい3式</button>'
@@ -12465,15 +12689,18 @@ function domanPanelHTML(){
   if (doman.mode === "numbers"){
     return '<div class="doman-panel"><h3>数字の認識 0〜100</h3>'
       + '<p>白地に大きな赤い数字から、慣れたら黒い小さい数字へ。'
-      + 'ドッツと数字を並べて結びつけるカードもあります。</p>'
+      + 'ドッツと数字を並べて結びつけるカードもあります。'
+      + '「量→数字の橋渡し」は、量→ドッツ＋数字→数字→数字と量の比較→数字の数式の順に見せます。'
+      + 'ドッツの並びは量カードではランダムで、形で覚える並びにはしません'
+      + '（数の個性・平方数などの図形配置は「数の法則」の中だけです）。</p>'
       + '<div class="row"><span style="font-weight:800;color:var(--sub);">表示</span>'
-      + domanSegHTML("num-style", [["red","大きな赤い数字"],["black","小さい黒い数字"],["pair","ドッツ＋数字"]], doman.numStyle)
+      + domanSegHTML("num-style", [["red","大きな赤い数字"],["black","小さい黒い数字"],["pair","ドッツ＋数字"],["bridge","量→数字の橋渡し"]], doman.numStyle)
       + '</div>'
       + domanRangeHTML([[0,100],[51,100],[0,20],[21,50]])
       + '<div class="row"><button type="button" class="doman-start" data-action="number-five">▶ 5枚ランダム再生</button>'
       + '<button type="button" class="small-btn" data-action="number-shuffle">範囲を全部シャッフル</button>'
       + '<button type="button" class="small-btn" data-action="number-seq">順番に全部</button></div>'
-      + domanSpeedHTML() + '</div>';
+      + domanSpeedHTML() + parentTipHTML("numbers") + realWorldHTML("numbers") + '</div>';
   }
   if (doman.mode === "eqNum"){
     return '<div class="doman-panel"><h3>数字で数式</h3>'
@@ -12501,32 +12728,41 @@ function domanPanelHTML(){
     }).join("") + '</div>';
     return '<div class="doman-panel"><h3>ことば・読み（全体語）</h3>'
       + '<p>白地に大きな赤い文字の単語カードを、5枚1セットで速く見せて読み上げます。'
-      + '全' + DOMAN_WORD_TOTAL + '語。慣れたら小さい黒い文字へ。2語・短い文・小さな絵本へ進めます。</p>'
+      + '全' + DOMAN_WORD_TOTAL + '語（' + DOMAN_WORDS.length + 'カテゴリ）。単語カードに絵は混ぜません。'
+      + '段階が進むと文字は自動で小さく黒くなり、本の活字に近づきます。</p>'
+      + readingLadderHTML()
       + '<div class="row"><span style="font-weight:800;color:var(--sub);">段階</span>'
-      + domanSegHTML("word-kind", [["words","単語"],["combos","2語の組み合わせ"],["sentences","短い文"],["book","小さな絵本"]], doman.wordKind)
+      + domanSegHTML("word-kind", [["words","単語"],["combos","2語"],["phrases","句（3語）"],["sentences","短い文"],["genbook","既習語えほん"],["book","小さな絵本"]], doman.wordKind)
       + '</div>'
       + '<div class="row"><span style="font-weight:800;color:var(--sub);">文字</span>'
-      + domanSegHTML("word-style", [["red","大きな赤い文字"],["black","小さい黒い文字"]], doman.wordStyle)
+      + domanSegHTML("word-style", [["auto","段階に合わせる"],["red","大きな赤い文字"],["black","小さい黒い文字"]], doman.wordStyle)
       + '</div>'
       + (doman.wordKind === "words" ? catButtons : "")
       + (doman.wordKind === "book" ? bookButtons : "")
+      + (doman.wordKind === "genbook"
+          ? '<p>カードで見た言葉だけを使って、その場で作る絵本です。1ページ1文、絵のページと文字のページを分けます。'
+            + '名前を入れた「' + esc(activeProfile().name) + 'の えほん」になります。</p>'
+            + '<div class="row"><button type="button" class="small-btn" data-action="genbook-new">別の えほんを 作る</button></div>'
+          : "")
+      + readingCandidatesHTML()
       + '<div class="row"><button type="button" class="doman-start" data-action="words-start">▶ 再生</button>'
       + '<button type="button" class="small-btn" data-action="words-new">新しい5枚</button></div>'
-      + domanSpeedHTML() + '</div>';
+      + domanSpeedHTML() + parentTipHTML("words") + realWorldHTML("words") + '</div>';
   }
   if (doman.mode === "knowledge"){
     var total = DOMAN_KNOWLEDGE.reduce(function(n, cat){ return n + domanKnowledgeCards(cat).length; }, 0);
     return '<div class="doman-panel"><h3>知識カード（百科事典ビット）</h3>'
-      + '<p>カテゴリごとに正確な名前で見せ、下に短い事実を1つ付けます。全' + total + '枚、5枚1セットです。</p>'
-      + '<div class="doman-cat-grid">' + DOMAN_KNOWLEDGE.map(function(cat){
-          return '<button type="button" class="doman-cat" data-action="knowledge-cat" data-value="' + cat.id
-            + '" aria-pressed="' + (doman.knowledgeCat === cat.id ? "true" : "false") + '">'
-            + esc(cat.label) + '<small>' + domanKnowledgeCards(cat).length + '枚</small></button>';
-        }).join("") + '</div>'
+      + '<p>1枚に1つの事実。分野→カテゴリ→カードの階層で、全' + total + '枚、5枚1セットです。'
+      + '名前は正確に（「ワシ」ではなく種類の名前）、絵は1つの対象だけ、事実は短く1つだけにしています。</p>'
+      + '<div class="row"><span style="font-weight:800;color:var(--sub);">見せ方</span>'
+      + domanSegHTML("knowledge-kind", [["name","名前だけ"],["namefact","名前＋事実"],["fact","事実を広げる"]], doman.knowledgeKind || "namefact")
+      + '</div>'
+      + bitFieldsHTML()
       + '<div class="row"><button type="button" class="doman-start" data-action="knowledge-start">▶ 5枚を再生</button>'
       + '<button type="button" class="small-btn" data-action="knowledge-new">新しい5枚</button>'
       + '<button type="button" class="chip" data-action="fact-toggle" aria-pressed="'
       + (doman.showFact ? "true" : "false") + '">事実：' + (doman.showFact ? "表示" : "非表示") + '</button></div>'
+      + bitChecklistHTML() + parentTipHTML("knowledge") + realWorldHTML("knowledge")
       + '</div>';
   }
   /* guide */
@@ -12547,7 +12783,7 @@ function domanPanelHTML(){
     + '<li><b>1日数回。</b>ドッツ・ことば・知識を、それぞれ1日3回までが目安です。</li>'
     + '<li><b>テストしない。</b>答えを聞き出さず、見せて読み上げるだけ。問題解決も選ぶ機会を作るだけです。</li>'
     + '<li><b>古いカードを引退させて、新しいカードを入れます。</b>慣れたものは卒業させ、少し新しいものを混ぜます。</li>'
-    + '<li>100までの量が分かっている今は、<b>大きい量51〜100・ドッツの数式・問題解決・数字の段階</b>が中心です。</li>'
+    + '<li>数字の紹介・ランダム提示の段階は終わっているので、<b>四則演算と数の法則（倍数など）</b>が中心です。下の子も同じ段階として扱います。量・数字の認識は手動で選べます。</li>'
     + '<li>たし算・ひき算は<b>「ドッツで たしざん・ひきざん」</b>で小さい数から。ドッツを見せながら「さん たす ご は、はち」と読み上げます。見せるだけなら大きい数でもよいですが、答えを選ぶ質問は答えが10までの小さい数だけにします。</li>'
     + '<li>あそびは<b>「どっちが おおきい？ ちいさい？」</b>、<b>「おめめでカシャン」</b>（5秒見ておぼえる）、<b>「ドッツぱっと見」</b>（一瞬見ていくつか答える）、<b>「お久しぶりクイズ」</b>（間隔をあけて思い出す）。どれも音声で質問し、短く毎日続けられる量です。</li>'
     + '<li>絵カードのあそびには<b>「どっちかな？＋なまえ」</b>（選んで名前を言う）、<b>「パッと見て何があった？」</b>、<b>「はやくち命名レース」</b>、<b>「モーラたたき」</b>もあります。位置記憶・瞬間記憶は、年齢別の時間だけ見せたらボタンなしで自動に質問へ移り、声で案内します。難しさはでき具合に合わせて1つずつ調整し、間違えても叱らず正解を見せて再び思い出してもらいます。</li>'
@@ -12567,6 +12803,7 @@ function domanPanelHTML(){
     + '<div class="doman-progress" aria-hidden="true"><i style="width:' + domanScheduleHigh(day) + '%"></i></div>'
     + '<p>100までの進み具合：' + domanScheduleHigh(day) + ' / 100</p>'
     + '<div class="row"><button type="button" class="small-btn" data-action="schedule-play">参考セットを再生</button></div>'
+    + microLearningHTML()
     + '</div>';
 }
 function renderDomanPanel(){
@@ -12662,8 +12899,11 @@ function domanSwitchMode(mode, opts){
   else if (mode === "patterns"){
     if (!opts.fromFlow || !doman.patternTheme){
       var dayN = Math.floor(Date.now() / 86400000);
-      doman.patternTheme = PATTERN_THEMES[((dayN % PATTERN_THEMES.length)
-        + PATTERN_THEMES.length) % PATTERN_THEMES.length].id;
+      var themeRotation = ["mult2","make10","mult5","even","odd","mult3","make5",
+        "seq","personality","prime","square","triangle","fraction","algebra",
+        "divisor","composite","geo","sign","half","mult10"];
+      doman.patternTheme = themeRotation[((dayN % themeRotation.length)
+        + themeRotation.length) % themeRotation.length];
     }
     domanLoadPatterns(true);
   }
@@ -12842,6 +13082,7 @@ function domanPanelAction(action, value, kind){
   }
   else if (action === "num-style"){
     doman.numStyle = value;
+    if (value === "bridge"){ domanLoadBridge(true); renderDomanPanel(); return; }
     var currentNumbers = doman.frames.map(function(f){ return f.n; }).filter(function(n){ return typeof n === "number"; });
     if (currentNumbers.length){
       var keepPos = doman.pos;
@@ -12860,8 +13101,13 @@ function domanPanelAction(action, value, kind){
   else if (action === "word-kind"){ doman.wordKind = value; domanLoadWords(true); renderDomanPanel(); }
   else if (action === "word-style"){
     doman.wordStyle = value;
-    doman.frames.forEach(function(frame){ frame.style = value; });
-    domanShowFrame(false);
+    domanLoadWords(true);
+    renderDomanPanel();
+  }
+  else if (action === "genbook-new"){ genBookSeed++; domanLoadWords(true); renderDomanPanel(); }
+  else if (action === "cand-pick"){
+    doman.wordKind = value;
+    domanLoadWords(true);
     renderDomanPanel();
   }
   else if (action === "word-cat"){ doman.wordCat = value; domanLoadWords(true); renderDomanPanel(); }
@@ -12869,6 +13115,7 @@ function domanPanelAction(action, value, kind){
   else if (action === "words-start"){ doman.pos = 0; domanPlayFrames(); }
   else if (action === "words-new"){ domanLoadWords(true); }
   else if (action === "knowledge-cat"){ doman.knowledgeCat = value; domanLoadKnowledge(true); renderDomanPanel(); }
+  else if (action === "knowledge-kind"){ doman.knowledgeKind = value; domanLoadKnowledge(true); renderDomanPanel(); }
   else if (action === "knowledge-start"){ doman.pos = 0; domanPlayFrames(); }
   else if (action === "knowledge-new"){ domanLoadKnowledge(true); }
   else if (action === "fact-toggle"){
@@ -12919,9 +13166,9 @@ function updateDomanEntrance(){
   if (label){
     var checks = domanTodayChecks();
     label.textContent = lang === "en"
-      ? "Today's dots: 5 big amounts + 3 equations"
+      ? "Today's dots: arithmetic and number patterns"
         + (checks.dots ? " (done " + checks.dots + " times today)" : "")
-      : "今日のドッツ：大きい量5枚＋数式3式"
+      : "今日のドッツ：四則演算と数の法則"
         + (checks.dots ? "（今日 " + checks.dots + "回やったよ）" : "");
   }
 }
@@ -13019,6 +13266,322 @@ $("domanStage").addEventListener("click", function(){
   }
 });
 updateDomanEntrance();
+
+/* ================= 8件追加モジュール =================
+   P1-1 読解段階エンジン / P1-2 既習語絵本 / P1-3 算数テーマ生成 /
+   P1-4 量→数字の橋渡し / P1-5 ビット階層 / P1-6 パイロット再定義 /
+   P2-2 親向けマイクロ学習 / P2-3 実物連携
+   今の見た目・クイズ・シール・自動フローはそのまま。新しい入口と中身を足すだけ。 */
+
+/* ---------- P1-5 ビット階層：10分野への対応付け ---------- */
+var BIT_FIELDS = ["生物","歴史","地理","音楽","美術","数学","人体","一般科学","言語","文学"];
+var BIT_FIELD_OF = {
+  animals:"生物", birds:"生物", sea:"生物", insects:"生物", plants:"生物", fruitveg:"生物",
+  vehicles:"一般科学", instruments:"音楽", countries:"地理", town:"地理",
+  space:"一般科学", body:"人体", jobs:"歴史", history:"歴史", pref:"地理",
+  art:"美術", buildings:"歴史"
+};
+DOMAN_KNOWLEDGE.forEach(function(cat){ cat.field = BIT_FIELD_OF[cat.id] || "一般科学"; });
+function bitFieldsHTML(){
+  return '<div class="bit-fields">' + BIT_FIELDS.map(function(field){
+    var cats = DOMAN_KNOWLEDGE.filter(function(c){ return c.field === field; });
+    var n = cats.reduce(function(sum, c){ return sum + domanKnowledgeCards(c).length; }, 0);
+    var btns = cats.length ? cats.map(function(cat){
+      return '<button type="button" class="doman-cat" data-action="knowledge-cat" data-value="' + cat.id
+        + '" aria-pressed="' + (doman.knowledgeCat === cat.id ? "true" : "false") + '">'
+        + esc(cat.label) + '<small>' + domanKnowledgeCards(cat).length + '枚</small></button>';
+    }).join("") : '<p style="margin:0;">この分野のカードは、これから増やします。</p>';
+    return '<div class="bit-field"><h4>' + esc(field)
+      + ' <small>' + cats.length + 'カテゴリ・' + n + '枚</small></h4>'
+      + '<div class="doman-cat-grid" style="margin-top:0;">' + btns + '</div></div>';
+  }).join("") + '</div>';
+}
+function bitChecklistHTML(){
+  return '<details class="parent-tip"><summary>ビットの品質チェック（おうちの人へ）</summary>'
+    + '<p>1枚に1つの事実。①正確な名前（種類まで）②対象は1つだけ、背景に余計な物を入れない '
+    + '③一義的で迷わない ④大きくはっきり ⑤新しいものに入れ替える。'
+    + '事実文は短く1つだけ。詳しく広げるのは「事実を広げる」段階で、カテゴリごとに5文ずつ見せます。</p></details>';
+}
+
+/* ---------- P1-1 読解段階エンジン ---------- */
+var READING_STAGES = [
+  {kind:"words", label:"単語", style:"red"},
+  {kind:"combos", label:"2語", style:"red"},
+  {kind:"phrases", label:"句（3語）", style:"black"},
+  {kind:"sentences", label:"文", style:"black"},
+  {kind:"genbook", label:"本", style:"black"}
+];
+function readingStageStyle(kind){
+  if (doman.wordStyle === "red" || doman.wordStyle === "black") return doman.wordStyle;
+  var st = READING_STAGES.filter(function(x){ return x.kind === kind; })[0];
+  return st ? st.style : "red";
+}
+function readingLadderHTML(){
+  return '<div class="stage-ladder" aria-label="読みの段階">'
+    + READING_STAGES.map(function(st, i){
+        return (i ? '<span class="sl-arrow" aria-hidden="true">→</span>' : "")
+          + '<span class="sl-step' + (doman.wordKind === st.kind ? " on" : "") + '">'
+          + esc(st.label) + '</span>';
+      }).join("")
+    + '</div><p>引退した単語を材料に、2語・句・文・本へ重ねて進みます。'
+    + '在庫は全' + DOMAN_WORD_TOTAL + '語。カテゴリごとに5枚1セットで見せ、慣れたら新しい言葉に入れ替えます。</p>';
+}
+function readingWordPool(catId){
+  var cat = DOMAN_WORDS.filter(function(c){ return c.id === catId; })[0];
+  return cat ? cat.list.slice() : [];
+}
+function pickOne(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+/* 既習語（カードの言葉）だけから候補を生成する。親が選んで再生できる */
+function readingCandidates(kind, count){
+  var out = [], seen = {}, guard = 0;
+  var colors = readingWordPool("colors"), animals = readingWordPool("animals"),
+      food = readingWordPool("food"), nature = readingWordPool("nature"),
+      family = readingWordPool("family"), actions = readingWordPool("actions"),
+      home = readingWordPool("home"), feelings = readingWordPool("feelings");
+  function push(t){ if (t && !seen[t]){ seen[t] = 1; out.push(t); } }
+  while (out.length < count && guard++ < 200){
+    if (kind === "combos"){
+      var r = Math.random();
+      if (r < 0.4) push(pickOne(colors) + "い " + pickOne(food.concat(animals)));
+      else if (r < 0.7) push(pickOne(["おおきい","ちいさい","ながい","まるい","あまい","つめたい","あたたかい","はやい"])
+        + " " + pickOne(animals.concat(food, nature)));
+      else push(shuffled(DOMAN_COMBOS)[0]);
+    } else if (kind === "phrases"){
+      var who = pickOne(animals.concat(family));
+      var act = pickOne(["ねています","はしります","うたいます","わらいました","あるきます","とびました","あそびます","みています"]);
+      push(who + "が " + pickOne(["もりを","そらを","いえで","にわで","うみを"]) + " " + act);
+    } else if (kind === "sentences"){
+      var r2 = Math.random();
+      if (r2 < 0.5) push(pickOne(animals) + "が " + pickOne(actions) + "。");
+      else if (r2 < 0.8) push(pickOne(family) + "は " + pickOne(food) + "を たべます。");
+      else push(shuffled(DOMAN_SENTENCES)[0]);
+    }
+  }
+  return out.slice(0, count);
+}
+function readingCandidatesHTML(){
+  if (["combos","phrases","sentences"].indexOf(doman.wordKind) === -1) return "";
+  var cands = readingCandidates(doman.wordKind, 6);
+  return '<p style="margin-top:12px;"><b>生成した候補</b>（カードの言葉だけから作っています）</p>'
+    + '<div class="cand-row">' + cands.map(function(t){
+        return '<span class="chip" aria-hidden="true">' + esc(t) + '</span>';
+      }).join("") + '</div>'
+    + '<p>「新しい5枚」で別の候補に替わります。気に入った言い方は、おうちでも声に出してみてください。</p>';
+}
+
+/* ---------- P1-2 既習語絵本（自動生成・名前入り） ---------- */
+var genBookSeed = 0;
+function genBookPages(){
+  var name = activeProfile().name;
+  var animals = readingWordPool("animals"), nature = readingWordPool("nature"),
+      food = readingWordPool("food"), colors = readingWordPool("colors"),
+      feelings = readingWordPool("feelings");
+  var rnd = domanSeeded(20261227 + genBookSeed * 977
+    + Math.floor(Date.now() / 86400000));
+  function pick(arr){ return arr[Math.floor(rnd() * arr.length)]; }
+  var animal = pick(animals), place = pick(nature), snack = pick(food),
+      color = pick(colors), feeling = pick(feelings);
+  var artOf = {"いぬ":"🐶","ねこ":"🐱","うさぎ":"🐰","くま":"🐻","ぞう":"🐘","きりん":"🦒",
+    "ライオン":"🦁","とら":"🐯","さる":"🐵","うま":"🐴","うし":"🐮","ぶた":"🐷",
+    "ひつじ":"🐑","やぎ":"🐐","パンダ":"🐼","コアラ":"🐨","しか":"🦌","とり":"🐦",
+    "さかな":"🐟","かめ":"🐢","そら":"☀️","くも":"☁️","あめ":"🌧️","ゆき":"❄️",
+    "かぜ":"🍃","にじ":"🌈","たいよう":"☀️","つき":"🌙","ほし":"⭐","やま":"⛰️",
+    "かわ":"🏞️","うみ":"🌊","もり":"🌳","はな":"🌸","き":"🌲","はっぱ":"🍃"};
+  return [
+    {art:"🦊📖", text:name + "の えほん。"},
+    {art:artOf[animal] || "🦊", text:animal + "が きました。"},
+    {art:artOf[place] || "🌳", text:place + "を みました。"},
+    {art:"🍎", text:color + "い " + snack + "を たべました。"},
+    {art:"😊", text:name + "は " + feeling + " きもちです。"},
+    {art:"🌙⭐", text:"また あした あそぼうね。"}
+  ];
+}
+function genBookFrames(style){
+  var frames = [];
+  genBookPages().forEach(function(page, i){
+    /* 絵のページと文字のページを分ける（1ページ1文） */
+    frames.push({kind:"genbook-art", art:page.art, speak:"",
+      duration:1500, caption:"既習語えほん　絵のページ", answerText:""});
+    frames.push({kind:"genbook-text", text:page.text, style:style, speak:page.text,
+      duration:2600, waitSpeech:true,
+      caption:"既習語えほん　" + (i + 1) + "ページ", answerText:page.text});
+  });
+  return frames;
+}
+
+/* ---------- P1-3 図形配置ドッツ（数の個性・平方・三角だけ意図的に並べる） ---------- */
+function domanFigDotsHTML(n, shape){
+  var pts = [];
+  if (shape === "square"){
+    var side = Math.round(Math.sqrt(n));
+    for (var y = 0; y < side; y++) for (var x = 0; x < side; x++)
+      pts.push([18 + x * (64 / Math.max(1, side - 1 || 1)), 18 + y * (64 / Math.max(1, side - 1 || 1))]);
+    if (side === 1) pts = [[50, 50]];
+  } else if (shape === "triangle"){
+    var totalRows = Math.ceil((Math.sqrt(8 * n + 1) - 1) / 2);
+    var rowGap = Math.min(12, 66 / Math.max(1, totalRows - 1 || 1));
+    var colGap = Math.min(13, 72 / Math.max(1, totalRows - 1 || 1));
+    var row = 1, left = n;
+    while (left > 0){
+      var inRow = Math.min(row, left);
+      for (var i = 0; i < inRow; i++)
+        pts.push([50 + (i - (inRow - 1) / 2) * colGap, 16 + (row - 1) * rowGap]);
+      left -= inRow; row++;
+    }
+  } else {
+    var cols = shape === "grid2x6" ? 6 : 4, rows = Math.ceil(n / cols);
+    for (var r = 0; r < rows; r++) for (var c = 0; c < cols && pts.length < n; c++)
+      pts.push([16 + c * (68 / Math.max(1, cols - 1)), 22 + r * (56 / Math.max(1, rows - 1 || 1))]);
+  }
+  var diam = n <= 10 ? 11 : n <= 36 ? 8 : 6;
+  return '<div class="doman-dots" data-dot-count="' + n + '" role="img" aria-label="図形に並べた赤いドッツ">'
+    + pts.map(function(pt){
+        return '<i style="left:' + pt[0].toFixed(1) + '%;top:' + pt[1].toFixed(1)
+          + '%;width:' + diam + '%;height:' + diam + '%"></i>';
+      }).join("") + '</div>';
+}
+
+/* ---------- P2-2 親向けマイクロ学習（30秒） ---------- */
+var PARENT_TIPS = {
+  patterns:"テーマ名を声で言ってから始めます。説明はせず、例をたくさん見せて法則に気づく形です。答えを聞き出さなくて大丈夫です。",
+  words:"単語は絵なしで全体を見せます。2語・句・文・本は、見慣れた単語を材料に重ねて進みます。文字は段階で小さく黒くなります。",
+  numbers:"量が先、数字はあとから付ける名前です。ドッツ＋数字を並べて結びつけ、最後に数字だけ・数字の数式へ進みます。",
+  knowledge:"1枚に1つの事実、正確な名前で。事実は短く1つだけ広げます。カテゴリで束ねて見せるのがポイントです。",
+  guide:"短く楽しく、飽きる前に終えます。テストはしません。間違えたら叱らず、正しいカードを見せて読み上げるだけです。"
+};
+function parentTipHTML(mode){
+  var tip = PARENT_TIPS[mode];
+  if (!tip) return "";
+  return '<details class="parent-tip"><summary>おうちの人へ（30秒）</summary><p>' + esc(tip) + '</p></details>';
+}
+function microLearningHTML(){
+  var items = [
+    ["なぜテストしないの？","理解は発話より先に進みます。「これは何？」と迫らず、選ぶ機会だけ作り、違っても正しいカードを示して読み上げます。"],
+    ["引退の意味","約5日・約15回見せたら古いカードを卒業させ、新しいカードを入れます。同じカードの繰り返しが退屈の原因です。全部覚えるまで待たなくて大丈夫です。"],
+    ["間違えたときの声かけ","「こっちが ○○だよ」と正しい方を明るく見せて読み上げるだけ。点数も失敗表示もありません。"],
+    ["原法とアプリ拡張の区別","数列・比較・数の個性・分数・代数は原法のテーマ。倍数・偶数奇数・合成数・約数は、数列と数の個性から広げたアプリの拡張です。テーマの横に表示しています。"],
+    ["根拠について正直に","量の感覚や親子の対話が大事という研究はありますが、カードで知能が上がる・早く読めるようになる保証はありません。このアプリは、親子で短く楽しく言葉・数・世界の事実に触れる道具です。期限を煽る表示はしません。"],
+    ["声について","録音の声は補助です。一緒に見て、指さし・応答・会話に変えることが言語では決定的です。流しっぱなしにせず、隣で声をかけてください。"]
+  ];
+  return '<h3 style="margin-top:22px;">おうちの人向けマイクロ学習</h3>'
+    + '<div class="micro-list">' + items.map(function(it){
+        return '<details class="micro-item"><summary>' + esc(it[0]) + '</summary><p>' + esc(it[1]) + '</p></details>';
+      }).join("") + '</div>'
+    + '<p>参考：<a href="https://iahp.org/faqs/" target="_blank" rel="noopener">IAHP 公式FAQ</a>／'
+    + '<a href="https://brillbaby.com/teaching-baby/math/the-flash-method/doman-method/" target="_blank" rel="noopener">算数5段階の要約</a>／'
+    + '<a href="https://brillbaby.com/teaching-baby/reading/the-flash-method/the-flash-method-method/" target="_blank" rel="noopener">読解プログラムの要約</a>'
+    + '（原典そのものではなく、公式と要約に基づく整理です。数値は目安です）</p>';
+}
+
+/* ---------- P2-3 実物連携 ---------- */
+var REAL_WORLD = {
+  words:{ttl:"ほんものを見に行こう", body:"カードの言葉を、おうちの中で1つ見つけて触ってみよう。体の部分なら、自分の体を指さして名前を言ってみてね。",
+    speak:"ほんものを見に行こう。おうちの中で、カードの言葉を1つ見つけてね。"},
+  knowledge:{ttl:"ほんものを見に行こう", body:"窓の外や台所で、カードのなかまを探してみよう。見つけたら名前と事実を1つ、声に出してみてね。",
+    speak:"ほんものを見に行こう。窓の外や台所で、カードのなかまを探してね。"},
+  patterns:{ttl:"おもちゃで くらべよう", body:"積み木やおはじきを並べて、2つずつ・5つずつの仲間を作ってみよう。多い・少ないも実物で比べられます。",
+    speak:"おもちゃを並べて、2つずつの仲間を作ってみよう。"},
+  numbers:{ttl:"ほんものを かぞえよう", body:"おやつや靴下を並べて、量を見てから数字カードと並べてみよう。数字は量に付ける名前です。",
+    speak:"ほんものを並べて、量を見てから数字と並べてみよう。"},
+  pilot:{ttl:"そらを見に行こう", body:"窓から雲の形と風の向きを見てみよう。方位磁針の北はどっちかな。チェックリストごっこは、お出かけ前の確認にも使えます。",
+    speak:"そらを見に行こう。雲の形と、風の向きを見てね。"}
+};
+function realWorldDoneToday(key){
+  var m = loadJSON(profileKey("asobiCards.realWorld"), {});
+  return !!(m && m[key] === rewardDateKey());
+}
+function realWorldHTML(key){
+  var rw = REAL_WORLD[key];
+  if (!rw) return "";
+  var done = realWorldDoneToday(key);
+  return '<div class="real-world"><span class="rw-ttl">🌿 ' + esc(rw.ttl) + '</span>'
+    + '<p>' + esc(rw.body) + '</p>'
+    + '<div class="row"><button type="button" class="small-btn" data-realworld-speak="' + key + '">🔊 きく</button>'
+    + '<button type="button" class="small-btn" data-realworld-done="' + key + '" aria-pressed="'
+    + (done ? "true" : "false") + '">' + (done ? "✓ きょう やったよ" : "やったよ") + '</button></div></div>';
+}
+document.addEventListener("click", function(e){
+  var sp = e.target.closest ? e.target.closest("[data-realworld-speak]") : null;
+  if (sp){ var rw = REAL_WORLD[sp.dataset.realworldSpeak]; if (rw) speakText(rw.speak, "ja-JP", {rate:0.95}); return; }
+  var dn = e.target.closest ? e.target.closest("[data-realworld-done]") : null;
+  if (dn){
+    var m = loadJSON(profileKey("asobiCards.realWorld"), {});
+    if (!m || typeof m !== "object") m = {};
+    m[dn.dataset.realworldDone] = rewardDateKey();
+    saveJSON(profileKey("asobiCards.realWorld"), m);
+    dn.textContent = "✓ きょう やったよ";
+    dn.setAttribute("aria-pressed", "true");
+  }
+});
+
+/* ---------- P1-6 パイロットコーナー再定義（ミッション段階＋親の記録） ---------- */
+var PILOT_MISSIONS = [
+  {step:"みる", sub:"方位・天気", sets:["p-compass","p-sky"]},
+  {step:"しくみ", sub:"飛ぶ力", sets:["p-forces"]},
+  {step:"けいき", sub:"計器を読む", sets:["p-gauges"]},
+  {step:"こうしん", sub:"英語で交信", sets:["p-radio"]},
+  {step:"チェック", sub:"実践ごっこ", sets:["p-check","p-airport"]}
+];
+function pilotMemo(){
+  var m = loadJSON(profileKey("asobiCards.pilotMemo"), {});
+  return (m && typeof m === "object") ? m : {};
+}
+function renderPilotMission(){
+  var box = $("pilotMission");
+  if (!box) return;
+  var memo = pilotMemo();
+  var total = memo.count || 0;
+  var last = memo.lastReaction || "";
+  box.innerHTML = '<div class="pilot-mission">'
+    + '<h3>✈ きょうのフライト・ミッション</h3>'
+    + '<p>みる → しくみ → けいき → こうしん → チェックの順に、短く楽しく。'
+    + '能力の判定はしません。提示した回数と、反応のメモだけを残します。</p>'
+    + '<div class="mission-steps">' + PILOT_MISSIONS.map(function(ms, i){
+        return '<button type="button" class="mission-step" data-pilot-mission="' + ms.sets[0] + '">'
+          + '<span class="ms-num">' + (i + 1) + '</span><br>' + esc(ms.step)
+          + '<small>' + esc(ms.sub) + '</small></button>';
+      }).join("") + '</div>'
+    + '<p>' + esc(activeProfile().name) + 'の提示回数：' + total + '回'
+    + (last ? '／さいごの反応：' + esc(last) : "") + '</p>'
+    + '<div class="row" role="group" aria-label="反応メモ">'
+    + ["よく見た","まねした","またやりたい"].map(function(r){
+        return '<button type="button" class="chip" data-pilot-reaction="' + r + '" aria-pressed="'
+          + (last === r ? "true" : "false") + '">' + r + '</button>';
+      }).join("") + '</div>'
+    + realWorldHTML("pilot")
+    + '</div>';
+  box.querySelectorAll("[data-pilot-mission]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var m = pilotMemo();
+      m.count = (m.count || 0) + 1;
+      m.lastAt = rewardDateKey();
+      saveJSON(profileKey("asobiCards.pilotMemo"), m);
+      returnView = "home";
+      openSet(b.dataset.pilotMission);
+    });
+  });
+  box.querySelectorAll("[data-pilot-reaction]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var m = pilotMemo();
+      m.lastReaction = b.dataset.pilotReaction;
+      m.lastAt = rewardDateKey();
+      saveJSON(profileKey("asobiCards.pilotMemo"), m);
+      renderPilotMission();
+    });
+  });
+}
+function settingsExtraLinesHTML(){
+  var memo = pilotMemo();
+  var rw = loadJSON(profileKey("asobiCards.realWorld"), {});
+  var rwToday = Object.keys(rw || {}).filter(function(k){ return rw[k] === rewardDateKey(); }).length;
+  return '<br>' + rt("パイロット提示：" + (memo.count || 0) + "回"
+      + (memo.lastReaction ? "・反応「" + memo.lastReaction + "」" : ""),
+      "パイロット提示：" + (memo.count || 0) + "回"
+      + (memo.lastReaction ? "・反応「" + memo.lastReaction + "」" : ""),
+      "Pilot presentations: " + (memo.count || 0))
+    + '<br>' + rt("ほんもの連携：きょう" + rwToday + "件",
+      "実物連携：今日" + rwToday + "件", "Real-world links today: " + rwToday);
+}
 
 /* 初期表示 */
 updateAgeLabels();
