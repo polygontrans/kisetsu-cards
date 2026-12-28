@@ -1307,6 +1307,26 @@
     background:#e02323; color:#fff; font-size:20px; font-weight:800;
     box-shadow:0 4px 0 #991b1b;}
   .flow-next:active{transform:translateY(3px); box-shadow:0 1px 0 #991b1b;}
+  /* 下へスクロールしたときだけ右下に出る「いちばん上へ」。
+     問題・再生中（focus-play / flow-open）とご褒美画面では出さない */
+  .back-to-top{position:fixed; right:14px; z-index:54;
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    min-height:52px; padding:12px 20px; border-radius:999px; border:0;
+    background:rgba(31,107,74,.97); color:#fff; font-size:17px; font-weight:800;
+    box-shadow:0 10px 24px rgba(20,60,40,.35); cursor:pointer;
+    display:none;}
+  .back-to-top.show{display:block; animation:backToTopIn .25s ease;}
+  @keyframes backToTopIn{
+    from{opacity:0; transform:translateY(12px);}
+    to{opacity:1; transform:none;}
+  }
+  .back-to-top:active{transform:translateY(2px);}
+  body.focus-play .back-to-top,
+  body.flow-open .back-to-top,
+  body.reward-open .back-to-top{display:none !important;}
+  @media (prefers-reduced-motion: reduce){
+    .back-to-top.show{animation:none;}
+  }
   body.flow-open main{padding-bottom:136px;}
   .flow-toast{position:fixed; inset:0; z-index:58; display:grid; place-items:center;
     pointer-events:none; padding:20px;
@@ -2384,6 +2404,8 @@
   <div class="flow-toast hidden no-print" id="flowToast" aria-live="polite">
     <div class="flow-toast-in" id="flowToastIn"></div>
   </div>
+  <button type="button" id="backToTop" class="back-to-top no-print"
+    aria-label="いちばん上へ戻る">↑ いちばん上へ</button>
 
   <div class="reward-overlay hidden no-print" id="rewardOverlay" role="dialog" aria-modal="true" aria-label="やったね">
     <div class="reward-card" id="rewardCard"></div>
@@ -4059,7 +4081,7 @@ function rt(youngText, elemText, enText, trText){
   return t(youngText, elemText);
 }
 /* バージョン: 更新のたびに番号を上げる（設定⚙の端に小さく表示） */
-var APP_VERSION = "v2026.12.28-8";
+var APP_VERSION = "v2026.12.28-11";
 var REWARD_KEY = "asobiCards.rewards.v1";
 var rewards = loadJSON(profileKey(REWARD_KEY), {stickers:[]});
 if (!rewards || !Array.isArray(rewards.stickers)) rewards = {stickers:[]};
@@ -5566,11 +5588,14 @@ function showRewardOverlay(result, opts){
               " Let's take a little break. Look far away and rest your eyes.");
   }
   /* 星3個（ご褒美カード待ち）は「つぎ」を押さなくても自動で
-     ドラムロールのカード選びへ進む。休憩案内が出ていても止めない
-     （休憩の声が終わってから進む）。ハンコの流れで後回し指定のときだけ待つ */
+     ドラムロールのカード選びへ進む。ハンコの流れで後回し指定のときだけ待つ。
+     目休憩（15分以上続けたとき）が出たら、声と表示のあと自動で
+     トップメニューへ戻る。次へは自動で進まない
+     （ご褒美カード待ちなら、カード選び／ハンコを終えてから戻る） */
   var autoToChoice = !!result.pendingChoice && !rewardOpts.deferChoice;
-  var autoMs = autoToChoice ? 2800
-    : breakDue ? 0 : ((rewardOpts.onNext && rewardOpts.auto !== false)
+  var autoMs = breakDue ? 3500
+    : autoToChoice ? 2800
+    : ((rewardOpts.onNext && rewardOpts.auto !== false)
     ? (rewardOpts.autoMs || (grand ? 6500 : special ? 5000 : 2000)) : 0);
   var actions = "";
   if (rewardOpts.onNext){
@@ -5611,7 +5636,11 @@ function showRewardOverlay(result, opts){
     + (autoMs ? '<div class="reward-countdown" aria-hidden="true"><i style="animation-duration:'
         + autoMs + 'ms"></i></div>'
         + '<p class="reward-msg" style="font-size:14px;margin-top:8px;">'
-        + rt("じどうで つぎへ すすむよ", "自動で次へ進むよ", "Going to the next one…") + '</p>' : '');
+        + (breakDue
+          ? rt("じどうで メニューへ もどるよ", "自動でメニューへ戻るよ",
+               "Going back to the menu…", "Otomatik olarak menüye dönüyoruz…")
+          : rt("じどうで つぎへ すすむよ", "自動で次へ進むよ", "Going to the next one…"))
+        + '</p>' : '');
   overlay.classList.remove("hidden");
   document.body.classList.add("reward-open");
   card.querySelectorAll("[data-reward-action]").forEach(function(btn){
@@ -5625,18 +5654,21 @@ function showRewardOverlay(result, opts){
     if (myToken !== rewardAutoToken) return;
     var speech = rewardSpeak(special, result);
     var breakSpeech = null;
-    if (breakDue && speech && speech.then){
-      breakSpeech = speech.then(function(){
-        return speakText(lang === "en"
-          ? "Let's take a little break. Look far away and rest your eyes."
-          : lang === "tr"
-          ? "Biraz ara verelim. Uzağa bak ve gözlerini dinlendir."
-          : "ちょっと休憩しよう。遠くを見て、目を休めてね。",
-          speakLangCode(), {rate:0.95});
-      });
+    if (breakDue){
+      var breakText = lang === "en"
+        ? "Let's take a little break. Look far away and rest your eyes."
+        : lang === "tr"
+        ? "Biraz ara verelim. Uzağa bak ve gözlerini dinlendir."
+        : "ちょっと休憩しよう。遠くを見て、目を休めてね。";
+      breakSpeech = (speech && speech.then)
+        ? speech.then(function(){
+            return speakText(breakText, speakLangCode(), {rate:0.95});
+          })
+        : speakText(breakText, speakLangCode(), {rate:0.95});
     }
     if (!autoMs) return;
-    /* シール演出は短く（ふつう約2秒）。ただし読み上げが終わるまでは次へ進まない */
+    /* シール演出は短く（ふつう約2秒）。ただし読み上げが終わるまでは進まない。
+       目休憩のときは、休憩の声が終わってからトップメニューへ戻る */
     var waits = [waitMs(autoMs)];
     if (speech && speech.then) waits.push(Promise.race([speech, waitMs(autoMs + 9000)]));
     if (breakSpeech && breakSpeech.then)
@@ -5644,7 +5676,8 @@ function showRewardOverlay(result, opts){
     Promise.all(waits).then(function(){
       if (myToken === rewardAutoToken
           && !$("rewardOverlay").classList.contains("hidden"))
-        rewardAction(autoToChoice && !rewardOpts.onNext ? "close" : "next");
+        rewardAction(breakDue ? "break-home"
+          : autoToChoice && !rewardOpts.onNext ? "close" : "next");
     });
   }, 380);
 }
@@ -5659,7 +5692,33 @@ function closeRewardOverlay(){
   }
   document.body.classList.remove("reward-open");
 }
+/* 目休憩のあと: 次へ進まず、トップメニューへ戻る。
+   今日のメニューのハンコや、まだ選んでいないご褒美カードは
+   戻ったあとに済ませる（消えない） */
+function performBreakHome(){
+  closeRewardOverlay();
+  if (typeof flowState !== "undefined" && flowState.returnHome
+      && flowState.item && typeof returnHomeWithStamps === "function"){
+    returnHomeWithStamps([flowItemKey(flowState.item)]);
+    return;
+  }
+  var stampPath = typeof flowState !== "undefined" && flowState.todayChain
+    && flowState.chainDone.length;
+  if (typeof flowStopAll === "function") flowStopAll();
+  if (stampPath) return; /* ハンコ→カード選び→メニューは flowStopAll 側 */
+  if (typeof goHome === "function") goHome();
+  if (pendingChoices().length && !choiceState){
+    setTimeout(function(){
+      if (pendingChoices().length && !choiceState)
+        showCardChoice({auto:true,
+          continueLabel:rt("メニューへ もどる ▶", "メニューへ戻る ▶",
+            "Back to menu ▶", "Menüye dön ▶"),
+          onDone:function(){ renderRewardAll(); }});
+    }, 550);
+  }
+}
 function performRewardAction(action, opts){
+  if (action === "break-home"){ performBreakHome(); return; }
   closeRewardOverlay();
   if (action === "next" && opts.onNext){ opts.onNext(); return; }
   if (action === "again" && opts.onAgain){ opts.onAgain(); return; }
@@ -5679,13 +5738,17 @@ function rewardAction(action){
   /* 星3個のご褒美カードが残っていたら、次へ進む前に選ぶ演出を出す。
      今日のメニュー（ハンコを押す流れ）では、ハンコのあとに出す。 */
   var defer = opts.deferChoice
-    && (action === "next" || action === "stop" || action === "close");
+    && (action === "next" || action === "stop" || action === "close"
+        || action === "break-home");
   if (!defer && !choiceState && pendingChoices().length){
     closeRewardOverlay();
     var label = action === "again"
         ? (opts.againLabel || rt("もういちど", "もう一度", "Again", "Tekrar"))
       : action === "book"
         ? rt("シールちょう", "シール帳", "Sticker book", "Çıkartma defteri")
+      : action === "break-home"
+        ? rt("メニューへ もどる ▶", "メニューへ戻る ▶",
+             "Back to menu ▶", "Menüye dön ▶")
       : action === "next"
         ? (opts.nextLabel || rt("つぎ！ ▶", "つぎ！ ▶", "Next! ▶", "Devam! ▶"))
         : rt("おしまい ▶", "おしまい ▶", "Done ▶", "Bitti ▶");
@@ -13040,6 +13103,12 @@ function applyLangUI(){
   $("queueStop").textContent = en ? "■ Stop" : tr ? "■ Dur" : "■ おしまい";
   var fs = $("flowStop"); if (fs) fs.textContent = en ? "■ Stop" : tr ? "■ Dur" : "■ おしまい";
   var fn2 = $("flowNext"); if (fn2) fn2.textContent = en ? "Next ▶" : tr ? "Sonraki ▶" : "つぎへ ▶";
+  var btt = $("backToTop");
+  if (btt){
+    btt.textContent = en ? "↑ Top" : tr ? "↑ Yukarı" : "↑ いちばん上へ";
+    btt.setAttribute("aria-label",
+      en ? "Back to top" : tr ? "Yukarı dön" : "いちばん上へ戻る");
+  }
   $("setBack").textContent = en ? "‹ Back" : tr ? "‹ Geri" : t("‹ もどる","‹ 戻る");
   $("setPrint").textContent = en ? "Print" : tr ? "Yazdır" : t("いんさつ用表示","印刷用表示");
   $("flashHint").textContent = en ? "Tap the card for the next one"
@@ -17063,6 +17132,59 @@ setTimeout(function(){
     if (!ticking){ ticking = true; requestAnimationFrame(onScroll); }
   }, {passive:true});
   bar.addEventListener("focusin", function(){ bar.classList.remove("top-hidden"); });
+})();
+
+/* 「↑いちばん上へ」: メニューを下へスクロールしたら右下に出す。
+   問題中（ゲーム表示中・ドッツ・おとあて・自動の流れ・ご褒美/設定画面）は出さない */
+(function(){
+  var btn = document.getElementById("backToTop");
+  if (!btn) return;
+  function visible(id){
+    var el = document.getElementById(id);
+    return !!el && !el.classList.contains("hidden");
+  }
+  function menuLike(){
+    if (visible("view-home") || visible("view-library") || visible("view-story"))
+      return true;
+    /* セット画面は、問題（gameArea）が出ていないときだけ */
+    return visible("view-set") && !visible("gameArea");
+  }
+  function blocked(){
+    if (document.body.classList.contains("focus-play")
+        || document.body.classList.contains("flow-open")
+        || document.body.classList.contains("reward-open")) return true;
+    return visible("rewardOverlay") || visible("collectionOverlay")
+      || visible("settingsOverlay");
+  }
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var show = (window.scrollY || 0) > 500 && menuLike() && !blocked();
+    btn.classList.toggle("show", show);
+  }
+  function queue(){
+    if (!ticking){ ticking = true; requestAnimationFrame(update); }
+  }
+  window.addEventListener("scroll", queue, {passive:true});
+  window.addEventListener("resize", queue);
+  /* 画面が切り替わった直後（スクロールが起きない場合）も出し分けする */
+  if (window.MutationObserver){
+    var mo = new MutationObserver(queue);
+    [document.body, document.getElementById("view-home"),
+     document.getElementById("view-library"), document.getElementById("view-set"),
+     document.getElementById("view-story"), document.getElementById("gameArea"),
+     document.getElementById("rewardOverlay"),
+     document.getElementById("collectionOverlay"),
+     document.getElementById("settingsOverlay")].forEach(function(el){
+      if (el) mo.observe(el, {attributes:true, attributeFilter:["class"]});
+    });
+  }
+  btn.addEventListener("click", function(){
+    var reduce = window.matchMedia
+      && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({top:0, behavior:reduce ? "auto" : "smooth"});
+  });
+  update();
 })();
 </script>
 </body>
