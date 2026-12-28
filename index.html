@@ -1647,6 +1647,8 @@
     .settings-card .danger-btn.armed{background:#b42318; color:#fff;}
   }
   .settings-close{width:100%; margin-top:16px;}
+  .settings-version{margin:-4px 2px 0; text-align:right; color:var(--sub);
+    font-size:12px; font-weight:700; letter-spacing:.04em;}
   .profile-edit-list{display:grid; gap:12px; min-width:0;}
   .profile-edit{border:2px solid var(--line); border-radius:16px; padding:12px; background:var(--bg); min-width:0;}
   .profile-edit-head{display:flex; gap:9px; align-items:center; min-width:0;}
@@ -1705,17 +1707,30 @@
   .bit-field{border:2px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--bg);}
   .bit-field h4{margin:0 0 8px;font-size:16px;}
   .bit-field h4 small{color:var(--sub);font-weight:700;}
-  .pilot-mission{border:2.5px solid #bcd9ee;border-radius:22px;padding:14px;margin:0 0 14px;
-    background:linear-gradient(160deg,#eef7ff,#ffffff);color:#1d3a52;}
-  @media (prefers-color-scheme:dark){.pilot-mission{background:#26394a;color:#eaf3fb;border-color:#47657e;}}
-  .pilot-mission h3{margin:0 0 6px;font-size:20px;}
-  .pilot-mission p{margin:5px 0;font-weight:700;line-height:1.65;color:inherit;}
-  .mission-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:0;}
-  @media (max-width:640px){.mission-steps{grid-template-columns:repeat(2,1fr);}}
-  .mission-step{border:2.5px solid #bcd9ee;border-radius:20px;padding:16px 8px;text-align:center;
-    background:rgba(255,255,255,.85);color:#1d3a52;font-weight:800;line-height:1.4;
-    min-height:118px;font-size:21px;cursor:pointer;}
-  .mission-step:active{transform:translateY(2px);}
+  /* パイロットコーナー: 文字が読めない子でも絵で選べる、大きな絵ボタンだけのメニュー */
+  .pilot-corner .pilot-grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+  @media (min-width:640px){.pilot-corner .pilot-grid{grid-template-columns:repeat(3,1fr);gap:14px;}}
+  @media (min-width:1024px){.pilot-corner .pilot-grid{grid-template-columns:repeat(5,1fr);}}
+  .pilot-card{position:relative;border-radius:28px;padding:12px 12px 10px;text-align:center;
+    box-shadow:0 5px 0 rgba(34,70,58,.10);display:flex;flex-direction:column;}
+  .pilot-card .fav-btn{position:absolute;top:8px;right:8px;z-index:2;width:38px;height:38px;font-size:18px;}
+  .pilot-main{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:0;}
+  .pilot-main:active{transform:translateY(2px);}
+  .pilot-pic{display:block;width:100%;aspect-ratio:1/1;border-radius:20px;overflow:hidden;
+    background:#cdeef7;box-shadow:inset 0 0 0 2px rgba(34,70,58,.08);}
+  .pilot-pic svg{display:block;width:100%;height:100%;}
+  .pilot-pic .pilot-art{display:block;width:100%;height:100%;background-color:#faf3e3;background-repeat:no-repeat;}
+  .pilot-pic .pilot-emoji{display:grid;place-items:center;width:100%;height:100%;font-size:72px;color:#fff;}
+  .pilot-name{font-size:16px;font-weight:800;line-height:1.35;min-height:2.7em;display:grid;place-items:center;}
+  .pilot-done{font-size:13px;font-weight:800;color:var(--good);border:2px solid var(--good);
+    border-radius:999px;padding:2px 12px;background:rgba(255,255,255,.75);}
+  .pilot-print{align-self:flex-end;margin-top:8px;min-height:34px;padding:4px 12px;border-radius:999px;
+    border:2px solid var(--line);background:rgba(255,255,255,.8);color:var(--sub);
+    font-weight:800;font-size:12.5px;}
+  @media (prefers-color-scheme:dark){
+    .pilot-print{background:rgba(255,255,255,.12);color:#cfe3f2;border-color:#47657e;}
+    .pilot-done{background:rgba(255,255,255,.12);}
+  }
   .check-board{background:#fffdf4;border:3px solid #b9d3ae;border-radius:22px;
     padding:12px;margin:0 auto;max-width:520px;text-align:left;}
   .check-row{display:flex;align-items:center;gap:12px;width:100%;
@@ -1733,10 +1748,6 @@
   .check-icon svg,.check-icon img{max-width:52px;max-height:52px;}
   .check-word{font-size:19px;font-weight:800;line-height:1.3;}
   .check-mark{margin-left:auto;font-size:26px;font-weight:900;color:#e02323;}
-  @media (prefers-color-scheme:dark){.mission-step{background:rgba(255,255,255,.08);color:#eaf3fb;border-color:#47657e;}}
-  .mission-step small{display:block;font-weight:700;opacity:.85;margin-top:3px;}
-  .mission-step .ms-num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;
-    background:#2f7fc4;color:#fff;margin-bottom:6px;font-size:19px;}
   .genbook-cover{width:100%;text-align:left;border:2.5px solid #f0b7cd;border-radius:22px;padding:14px 16px;
     margin:4px 0 14px;background:linear-gradient(160deg,#fff5f8,#ffffff);color:#5b1830;
     box-shadow:0 6px 0 rgba(217,79,124,.25);}
@@ -2109,9 +2120,7 @@
 
     <section class="pilot-corner" id="pilotCorner" aria-label="パイロットコーナー">
       <h2 class="sec" id="pilotCornerHeading">✈ パイロットコーナー</h2>
-      <p class="pc-sub" id="pilotCornerSub"></p>
-      <div id="pilotMission"></div>
-      <div class="set-grid" id="pilotGrid"></div>
+      <div class="set-grid pilot-grid" id="pilotGrid"></div>
     </section>
 
     <p class="tomorrow" id="tomorrowLine"></p>
@@ -2360,6 +2369,7 @@
   <div class="reward-overlay hidden no-print" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="reward-card settings-card">
       <h2 id="settingsTitle">⚙ せってい</h2>
+      <p class="settings-version" id="settingsVersion"></p>
       <div class="set-row">
         <span class="set-label" id="settingsProfileLabel">あそぶ ひと</span>
         <div id="settingsProfiles"></div>
@@ -3964,6 +3974,8 @@ function rt(youngText, elemText, enText, trText){
   if (lang === "tr") return trText != null ? trText : trUI(enText);
   return t(youngText, elemText);
 }
+/* バージョン: 更新のたびに番号を上げる（設定⚙の端に小さく表示） */
+var APP_VERSION = "v2026.12.28-2";
 var REWARD_KEY = "asobiCards.rewards.v1";
 var rewards = loadJSON(profileKey(REWARD_KEY), {stickers:[]});
 if (!rewards || !Array.isArray(rewards.stickers)) rewards = {stickers:[]};
@@ -6782,11 +6794,25 @@ function measureUnitsSVG(card, isUnits){
       + '<circle cx="100" cy="150" r="11" fill="' + ink + '"/>'
       + '<g font-size="19" font-weight="800" fill="' + ink + '"><text x="30" y="176">0</text><text x="92" y="62">50</text><text x="148" y="176">100</text></g>';
   } else if (key === "thickness"){
-    inner = '<g stroke="#ffffff" stroke-width="3"><rect x="42" y="52" width="104" height="26" rx="5" fill="#e86a92"/>'
-      + '<rect x="42" y="80" width="104" height="26" rx="5" fill="#63c9f5"/>'
-      + '<rect x="42" y="108" width="104" height="26" rx="5" fill="#7ed491"/>'
-      + '<rect x="42" y="136" width="104" height="26" rx="5" fill="#ffd23f"/></g>'
-      + '<path d="M168 52 V162 M168 52 l-9 14 M168 52 l9 14 M168 162 l-9 -14 M168 162 l9 -14" stroke="' + red + '" stroke-width="6" fill="none" stroke-linecap="round"/>';
+    inner = '<ellipse cx="100" cy="176" rx="86" ry="7" fill="#f0e3c8"/>'
+      /* 厚い本：背が横に広い */
+      + '<rect x="30" y="38" width="68" height="130" rx="9" fill="#e86a92" stroke="' + ink + '" stroke-width="4.5"/>'
+      + '<rect x="30" y="58" width="68" height="11" fill="rgba(255,255,255,.55)"/>'
+      + '<rect x="30" y="138" width="68" height="11" fill="rgba(255,255,255,.55)"/>'
+      + '<circle cx="64" cy="103" r="21" fill="#fff6df"/>'
+      + '<path d="M64 88 l4.6 9.6 10.6 1.4 -7.7 7.3 2 10.5 -9.5 -5.1 -9.5 5.1 2 -10.5 -7.7 -7.3 10.6 -1.4 Z" fill="#ffb703"/>'
+      /* 薄い本：背が横に細い（高さは同じ） */
+      + '<rect x="134" y="38" width="30" height="130" rx="7" fill="#63c9f5" stroke="' + ink + '" stroke-width="4.5"/>'
+      + '<rect x="134" y="58" width="30" height="11" fill="rgba(255,255,255,.55)"/>'
+      + '<rect x="134" y="138" width="30" height="11" fill="rgba(255,255,255,.55)"/>'
+      + '<g fill="#ffffff"><circle cx="149" cy="94" r="6"/><circle cx="141" cy="101" r="6"/><circle cx="157" cy="101" r="6"/><circle cx="144" cy="110" r="6"/><circle cx="154" cy="110" r="6"/></g>'
+      + '<circle cx="149" cy="103" r="5" fill="#ffd23f"/>'
+      /* 棚 */
+      + '<rect x="14" y="168" width="172" height="9" rx="4" fill="#c98d5a"/>'
+      /* 背の横の厚さを指す両矢印ふたつ：厚い本は長く、薄い本は短く */
+      + '<g stroke="' + red + '" stroke-width="3" stroke-dasharray="4 4"><path d="M30 178 V190 M98 178 V190 M134 178 V190 M164 178 V190"/></g>'
+      + '<path d="M30 186 H98 M30 186 l13 -8 M30 186 l13 8 M98 186 l-13 -8 M98 186 l-13 8" stroke="' + red + '" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+      + '<path d="M134 186 H164 M134 186 l10 -7 M134 186 l10 7 M164 186 l-10 -7 M164 186 l-10 7" stroke="' + red + '" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
   } else if (key === "depth"){
     inner = '<rect x="34" y="42" width="132" height="132" rx="10" fill="#bfe9f7" stroke="#7aa7bd" stroke-width="6"/>'
       + '<path d="M34 74 Q58 62 82 74 T130 74 T166 74 V174 H34 Z" fill="#63c9f5"/>'
@@ -8447,6 +8473,71 @@ function startTodayFlow(startIdx){
     {todayChain:true});
 }
 var PASTEL_TONES = ["tone-white","tone-sky","tone-cream","tone-mint","tone-pink","tone-lav"];
+/* パイロットコーナーは絵の大きいボタンだけ。タップですぐ遊ぶ。
+   印刷とお気に入りは小さく残す。名前はその言語で小さく下に。 */
+var PILOT_PIC = {"p-compass":"cmp:map", "p-forces":"frc:lift", "p-gauges":"gau:attitude",
+  "p-sky":"sky:cumulus", "p-radio":"rad:safe", "p-airport":"apt:airport",
+  "r-forecast":"sky:forecast"};
+function pilotPicHTML(set){
+  if (set.id === "p-check"){
+    /* チェックリスト: クリップボードにチェックが入っていく絵 */
+    var rows = [70, 106, 142].map(function(y){
+      return '<path d="M70 ' + y + ' l8 9 l15 -17" fill="none" stroke="#3da35d"'
+        + ' stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'
+        + '<line x1="104" y1="' + y + '" x2="132" y2="' + y + '" stroke="#b9d3ae"'
+        + ' stroke-width="9" stroke-linecap="round"/>';
+    }).join("");
+    return diagramSVG('<rect x="50" y="26" width="100" height="154" rx="16" fill="#e8a13a"'
+      + ' stroke="#22463a" stroke-width="5"/>'
+      + '<rect x="61" y="42" width="78" height="126" rx="8" fill="#ffffff"/>'
+      + '<rect x="81" y="14" width="38" height="26" rx="10" fill="#8aa884"'
+      + ' stroke="#22463a" stroke-width="4"/>' + rows
+      + planeSVG(160, 166, 0.55), "#e6f4e2");
+  }
+  if (set.id === "r-wxsymbols"){
+    /* 天気の記号: 地図の上に ○ ◎ ● ＊ */
+    return diagramSVG('<rect x="18" y="24" width="164" height="152" rx="16" fill="#fff8e6"'
+      + ' stroke="#22463a" stroke-width="5"/>'
+      + '<path d="M18 104 Q70 84 104 106 T182 96" fill="none" stroke="#bfe0f5"'
+      + ' stroke-width="11" stroke-linecap="round"/>'
+      + '<circle cx="62" cy="70" r="19" fill="#ffffff" stroke="#e02323" stroke-width="7"/>'
+      + '<circle cx="134" cy="70" r="19" fill="#ffffff" stroke="#22463a" stroke-width="6"/>'
+      + '<circle cx="134" cy="70" r="8.5" fill="none" stroke="#22463a" stroke-width="5"/>'
+      + '<circle cx="62" cy="138" r="18" fill="#22463a"/>'
+      + '<g stroke="#1e6fd9" stroke-width="7" stroke-linecap="round">'
+      + '<line x1="134" y1="118" x2="134" y2="158"/><line x1="114" y1="138" x2="154" y2="138"/>'
+      + '<line x1="120" y1="124" x2="148" y2="152"/><line x1="148" y1="124" x2="120" y2="152"/></g>',
+      "#e3f3fd");
+  }
+  var g = PILOT_PIC[set.id];
+  if (g) return pilotSVG({glyph: g});
+  var art = setThumbHTML(set, "pilot-art");
+  if (art) return art;
+  return '<span class="pilot-emoji" style="background:' + set.color + '">'
+    + esc(set.icon) + '</span>';
+}
+function pilotCardHTML(set){
+  var fav = isFav(set.id), played = isPlayed(set.id);
+  var tone = PASTEL_TONES[Math.abs(SETS.indexOf(set)) % PASTEL_TONES.length];
+  var name = setTitle(set);
+  return '<div class="pilot-card ' + tone + '">'
+    + '<button type="button" class="icon-btn fav-btn' + (fav ? " on" : "")
+    +   '" data-fav="' + set.id + '" aria-label="' + esc(name)
+    +   rt("を おきにいりに する", "をお気に入りにする", " favorite", " favori")
+    +   '">' + (fav ? "★" : "☆") + '</button>'
+    + '<button type="button" class="pilot-main" data-open="' + set.id
+    +   '" aria-label="' + esc(name) + '">'
+    +   '<span class="pilot-pic">' + pilotPicHTML(set) + '</span>'
+    +   '<span class="pilot-name">' + esc(name) + '</span>'
+    +   (played ? '<span class="pilot-done">'
+        + rt("やったよ", "やったよ", "Done", "Yaptım") + ' ✓</span>' : '')
+    + '</button>'
+    + '<button type="button" class="pilot-print" data-print="' + set.id
+    +   '" aria-label="' + esc(name) + ' '
+    +   rt("いんさつ", "印刷", "Print", "Yazdır") + '">🖨 '
+    +   rt("いんさつ", "印刷", "Print", "Yazdır") + '</button>'
+    + '</div>';
+}
 function setCardHTML(set, matchNames){
   var fav = isFav(set.id), played = isPlayed(set.id);
   var tone = PASTEL_TONES[Math.abs(SETS.indexOf(set)) % PASTEL_TONES.length];
@@ -8601,12 +8692,9 @@ function renderHome(){
     "Yönler, göstergeler, hava ve telsiz<br>Gökyüzünde uçma alıştırması yap");
   $("pilotCornerHeading").textContent = rt("✈ パイロットコーナー", "✈ パイロットコーナー", "✈ Pilot Corner");
   var pilotSets = SETS.filter(function(x){ return x.subject === "pilot" && setAllowedInLang(x); });
-  var pilotCards = pilotSets.reduce(function(n,x){ return n + x.cards.length; }, 0);
-  $("pilotCornerSub").textContent = "";
   var pilotGridSets = pilotSets.concat(["r-weather", "r-wxsymbols", "r-forecast"].map(setById).filter(function(x){ return x && setAllowedInLang(x); }));
-  $("pilotGrid").innerHTML = pilotGridSets.map(function(x){ return setCardHTML(x); }).join("");
+  $("pilotGrid").innerHTML = pilotGridSets.map(function(x){ return pilotCardHTML(x); }).join("");
   wireSetGrid($("pilotGrid"));
-  if (typeof renderPilotMission === "function") renderPilotMission();
 
   $("monthHeading").innerHTML = t((month+1)+"がつのカード",(month+1)+"月のカード")
     + ' <small>'+t("今月のおすすめセット","今月のおすすめセット")+'</small>';
@@ -12803,6 +12891,7 @@ function openSettings(){
   renderSettingsProfiles();
   renderSettingsSegs();
   renderSettingsPrep();
+  $("settingsVersion").textContent = APP_VERSION;
   $("settingsOverlay").classList.remove("hidden");
   document.body.classList.add("reward-open");
 }
@@ -16347,47 +16436,10 @@ document.addEventListener("click", function(e){
   }
 });
 
-/* ---------- P1-6 パイロットコーナー再定義（ミッション段階＋親の記録） ---------- */
-var PILOT_MISSIONS = [
-  {step:"みる", sub:"方位・天気", en:"Look", enSub:"Directions · Weather",
-   tr:"Bak", trSub:"Yönler · Hava", sets:["p-compass","p-sky"]},
-  {step:"しくみ", sub:"飛ぶ力", en:"How It Flies", enSub:"Lift and thrust",
-   tr:"Nasıl Uçar", trSub:"Kaldırma ve itiş", sets:["p-forces"]},
-  {step:"けいき", sub:"計器を読む", en:"Gauges", enSub:"Read the dials",
-   tr:"Göstergeler", trSub:"Kadranları oku", sets:["p-gauges"]},
-  {step:"こうしん", sub:"英語で交信", en:"Radio", enSub:"Talk like a pilot",
-   tr:"Telsiz", trSub:"Pilot gibi konuş", sets:["p-radio"]},
-  {step:"チェック", sub:"実践ごっこ", en:"Check", enSub:"Checklist play",
-   tr:"Kontrol", trSub:"Kontrol listesi oyunu", sets:["p-check","p-airport"]}
-];
+/* ---------- パイロットコーナー（絵ボタンに統一。提示回数の記録は親向けに保持） ---------- */
 function pilotMemo(){
   var m = loadJSON(profileKey("asobiCards.pilotMemo"), {});
   return (m && typeof m === "object") ? m : {};
-}
-function renderPilotMission(){
-  var box = $("pilotMission");
-  if (!box) return;
-  /* 子どもは読まないので説明文なし。開いたらすぐ押せる大きなボタンだけ。
-     提示回数の記録は裏で保持し、親向け表示は設定画面にだけ残す。 */
-  box.innerHTML = '<div class="pilot-mission">'
-    + '<div class="mission-steps">' + PILOT_MISSIONS.map(function(ms, i){
-        var step = lang === "en" ? ms.en : lang === "tr" ? ms.tr : ms.step;
-        var sub = lang === "en" ? ms.enSub : lang === "tr" ? ms.trSub : ms.sub;
-        return '<button type="button" class="mission-step" data-pilot-mission="' + ms.sets[0] + '">'
-          + '<span class="ms-num">' + (i + 1) + '</span><br>' + esc(step)
-          + '<small>' + esc(sub) + '</small></button>';
-      }).join("") + '</div>'
-    + '</div>';
-  box.querySelectorAll("[data-pilot-mission]").forEach(function(b){
-    b.addEventListener("click", function(){
-      var m = pilotMemo();
-      m.count = (m.count || 0) + 1;
-      m.lastAt = rewardDateKey();
-      saveJSON(profileKey("asobiCards.pilotMemo"), m);
-      returnView = "home";
-      openSet(b.dataset.pilotMission);
-    });
-  });
 }
 function settingsExtraLinesHTML(){
   var memo = pilotMemo();
@@ -16403,6 +16455,7 @@ function settingsExtraLinesHTML(){
 }
 
 /* 初期表示 */
+$("settingsVersion").textContent = APP_VERSION;
 updateAgeLabels();
 renderSpeedSeg();
 renderHome();
