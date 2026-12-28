@@ -1237,8 +1237,8 @@
     background:transparent; cursor:pointer; -webkit-tap-highlight-color:transparent;
     font-family:inherit;}
   .choice-card.bob{animation:choiceBob 1.7s ease-in-out infinite;}
-  @keyframes choiceBob{0%,100%{transform:translateY(0) rotate(-1.4deg);}
-    50%{transform:translateY(-10px) rotate(1.4deg);}}
+  @keyframes choiceBob{0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}}
   .choice-inner{position:relative; display:block; width:100%; height:100%;
     transform-style:preserve-3d; transition:transform .9s cubic-bezier(.3,1.35,.4,1);}
   .choice-card.picked{animation:none; z-index:2;
@@ -1374,8 +1374,7 @@
   .reward-card.special .collection-card-big{width:178px;}
   .collection-card-big{width:210px; max-width:78vw; margin:0 auto; border-radius:22px;
     padding:10px 10px 12px; background:linear-gradient(160deg,#fff8e6,#ffe3ec);
-    border:3px solid #e8b64c; box-shadow:0 10px 24px rgba(180,120,20,.28);
-    transform:rotate(-2deg);}
+    border:3px solid #e8b64c; box-shadow:0 10px 24px rgba(180,120,20,.28);}
   .collection-card-big .visual{width:100%; aspect-ratio:1/1; border-radius:16px;}
   .collection-card-big .cc-name{display:block; margin-top:9px; font-size:21px; font-weight:800; line-height:1.35; color:#22463a;}
   .collection-card-big .cc-month{display:inline-block; margin-top:4px; padding:2px 14px; border-radius:999px;
@@ -1453,9 +1452,9 @@
   @keyframes kiraShine{0%{transform:translateX(-65%) rotate(0.001deg);}
     55%,100%{transform:translateX(65%) rotate(0.001deg);}}
   @keyframes kiraBorder{0%{background-position:0 0, 0% 50%;}100%{background-position:0 0, 260% 50%;}}
-  @keyframes kiraIn{0%{transform:rotate(-9deg) scale(.55); opacity:0;}
-    60%{transform:rotate(2.5deg) scale(1.07); opacity:1;}
-    100%{transform:rotate(-2deg) scale(1); opacity:1;}}
+  @keyframes kiraIn{0%{transform:scale(.55); opacity:0;}
+    60%{transform:scale(1.07); opacity:1;}
+    100%{transform:scale(1); opacity:1;}}
   @keyframes kiraTwinkle{0%,100%{transform:scale(.55) rotate(0deg); opacity:.35;}
     50%{transform:scale(1.3) rotate(35deg); opacity:1;}}
   .reward-overlay.grand{background:radial-gradient(circle at 50% 42%,
@@ -2029,6 +2028,140 @@
   max-width:640px;margin:14px auto 0;}
 .wx-name-btn{font-size:26px;font-weight:800;padding:18px 10px;min-height:76px;}
 @media (max-width:560px){ .wx-name-btn{font-size:22px;} .wx-today-sym{font-size:24px;} }
+
+  /* ===== タブレット横画面: 問題画面を高さ基準で1画面に収める =====
+     横画面は縦が短いので、カードの大きさは横幅ではなく画面の高さ(dvh)で決める。
+     式・どっち？・選択肢・下の「つぎへ」ボタンまで、スクロールなしで見える大きさ。
+     縦画面と、縦に十分高い画面(高さ950px超)では今まで通り。 */
+  @media (orientation:landscape) and (max-height:950px){
+    body{
+      /* たし算・ひき算の答えカード(式のカードはこの0.85倍) */
+      --prob-card:min(340px,46vw,max(100px,calc((100dvh - 240px)/1.85)));
+      /* 絵の選択肢・ステージの絵 */
+      --qv:max(120px,calc(100dvh - 390px));
+      /* ドッツ比べ・カシャンのカード */
+      --dcard:max(140px,calc(100dvh - 300px));
+    }
+    body.focus-play main{padding-top:8px;}
+    body.focus-play .back-btn{min-height:42px; padding:6px 16px; margin-bottom:2px;}
+    body.focus-play #view-set .set-top{margin-bottom:2px;}
+    /* 見出しまわりを少し詰めて、そのぶんカードに回す */
+    body.focus-play .quiz-q{font-size:min(44px,6.5dvh); margin:2px 0 4px;}
+    body.focus-play .mem-fixed .quiz-q{min-height:64px;}
+    .quiz-q .q-target{width:52px; height:52px;}
+    body.focus-play .quiz-sub{font-size:16px; margin-bottom:6px;}
+    body.focus-play .feedback{margin:6px 0 2px;}
+    body.focus-play .score{margin-top:4px; font-size:15px;}
+    .progress-dots{margin:6px 0;}
+    .auto-timer{margin-top:8px;}
+    body.focus-play .doman-game-q{font-size:min(46px,6.5dvh); min-height:1.3em; margin-bottom:8px;}
+    .doman-game-feedback{font-size:min(28px,4.2dvh); margin-top:8px; min-height:1.3em;}
+    .doman-game-actions{margin-top:8px;}
+    .doman-game-actions .doman-start{min-height:46px;}
+
+    /* --- たし算・ひき算(問題解決): 式の行＋どっち？＋答え2枚 --- */
+    .doman-problem-eq,body.focus-play .doman-problem-eq{
+      display:grid; grid-template-columns:auto auto auto auto;
+      justify-content:center; align-items:center; gap:4px 10px;
+      width:100%; max-width:none; margin:2px auto 0;}
+    #view-doman .doman-problem-eq .doman-card{
+      width:calc(var(--prob-card)*0.85); min-width:0;}
+    .doman-problem-eq .eq-op{font-size:min(40px,6dvh);}
+    .doman-problem-eq .eq-q{grid-column:1 / -1; font-size:min(34px,5.5dvh); line-height:1.25;}
+    .doman-choices,body.focus-play .doman-choices{
+      grid-template-columns:repeat(2,var(--prob-card));
+      justify-content:center; gap:12px; max-width:none; margin:8px auto 0;}
+    .doman-choice .doman-card{width:100%;}
+    body.focus-play #domanPanel[data-mode="problem"] .doman-panel > p{
+      font-size:18px !important; margin:2px 0;}
+
+    /* --- ドッツ比べ・カシャン・ぱっと見 --- */
+    .doman-game-grid2,body.focus-play .doman-game-grid2{
+      width:min(1020px,calc(2*var(--dcard) + 14px),100%);}
+    .doman-game-show,body.focus-play .doman-game-show{width:min(1020px,100%);}
+    .doman-game-show.count2{width:min(1020px,calc(2*var(--dcard) + 14px),100%);}
+    .doman-game-show.count3{width:min(1180px,calc(3*(100dvh - 330px) + 28px),100%);}
+    .doman-game-show.count3 .show-cell{flex-basis:calc(33.333% - 10px);}
+    .doman-game-show.count1 .show-cell{
+      flex-basis:min(420px,calc(100dvh - 270px),86%);}
+    /* カシャンの答え4枚は横一列に(2段だと縦に切れる) */
+    .doman-game-grid4,body.focus-play .doman-game-grid4{
+      grid-template-columns:repeat(4,1fr); width:min(1180px,100%);}
+
+    /* --- ドッツの単体カード・ペア・知識(再生画面) --- */
+    body.focus-play .doman-stage > .doman-card,
+    .doman-stage > .doman-card{width:min(660px,calc(100dvh - 285px),100%);}
+    .doman-pair,body.focus-play .doman-pair{
+      width:min(880px,calc(2*(100dvh - 285px) + 12px),100%);}
+    .doman-knowledge .visual,body.focus-play .doman-knowledge .visual{
+      max-width:min(540px,max(160px,calc(100dvh - 470px)));}
+
+    /* --- 絵の選択肢クイズ(どっちかな・記憶の答え・お久しぶり等) --- */
+    .choices .choice .visual{max-width:var(--qv); margin:0 auto;}
+    .choices[data-count="2"],body.focus-play .choices[data-count="2"]{
+      max-width:min(780px,calc(2*var(--qv) + 36px));}
+    .choices[data-count="3"],body.focus-play .choices[data-count="3"]{
+      max-width:min(1180px,calc(3*var(--qv) + 52px));}
+    .choices[data-count="4"],body.focus-play .choices[data-count="4"]{
+      grid-template-columns:repeat(4,1fr);
+      max-width:min(980px,calc(4*var(--qv) + 68px));}
+    /* 5枚以上も横一列に(2段だと縦に切れる) */
+    .choices[data-count="5"],body.focus-play .choices[data-count="5"]{
+      grid-template-columns:repeat(5,1fr); max-width:min(1180px,100%);}
+    .choices[data-count="6"],body.focus-play .choices[data-count="6"]{
+      grid-template-columns:repeat(6,1fr); max-width:min(1180px,100%);}
+    .choices[data-count="7"],body.focus-play .choices[data-count="7"]{
+      grid-template-columns:repeat(7,1fr); max-width:min(1180px,100%);}
+    .choices[data-count="8"],body.focus-play .choices[data-count="8"]{
+      grid-template-columns:repeat(8,1fr); max-width:min(1180px,100%);}
+    .choices[data-count="9"],body.focus-play .choices[data-count="9"]{
+      grid-template-columns:repeat(9,1fr); max-width:min(1180px,100%);}
+    .choices[data-count="10"],body.focus-play .choices[data-count="10"]{
+      grid-template-columns:repeat(10,1fr); max-width:min(1180px,100%);}
+    .choices[data-count="7"] .cap,.choices[data-count="8"] .cap{font-size:20px;}
+    .choices[data-count="9"] .cap,.choices[data-count="10"] .cap{font-size:17px;}
+
+    /* --- 記憶の見せ場(パッと見て・順番): 横一列＋絵は高さで上限 --- */
+    .mem-show,body.focus-play .mem-show{
+      grid-auto-flow:column; grid-auto-columns:minmax(0,1fr);
+      grid-template-columns:none !important; max-width:min(1180px,100%);}
+    .mem-show .mem-cell .visual{max-width:var(--qv); margin:0 auto;}
+
+    /* --- ステージ・天気・モーラ --- */
+    .stage .visual,body.focus-play .stage .visual,
+    #gameArea .stage .visual,body.focus-play #gameArea .stage .visual{
+      max-width:min(580px,var(--qv));}
+    #gameArea .hidden-card{width:min(420px,calc(100dvh - 320px),100%);}
+    .wx-stage .visual{max-width:min(420px,calc(100dvh - 400px));}
+    .wx-name-choices{grid-template-columns:repeat(4,1fr); max-width:880px; margin-top:10px;}
+    .wx-name-btn{min-height:64px; padding:12px 8px;}
+    #gameArea .mora-stage .visual,
+    body.focus-play #gameArea .mora-stage .visual{max-width:min(16dvh,150px);}
+    .mora-stage .stage-name{font-size:30px;}
+    .mora-drum{width:min(50vw,15dvh,140px);}
+
+    /* --- ペア・位置記憶・はやくち命名(格子もの) --- */
+    .pairs,body.focus-play .pairs{
+      max-width:min(1180px,calc(4*(100dvh - 363px) + 84px),100%);}
+    .pos-grid,body.focus-play .pos-grid{
+      grid-template-columns:repeat(6,1fr) !important; max-width:min(1120px,100%);}
+    .ran-cell .visual{max-width:max(52px,calc((100dvh - 500px)/4)); margin:0 auto;}
+    .ran-cell .cap{font-size:17px; padding:3px 1px 2px;}
+
+    /* --- フラッシュカード再生 --- */
+    #cardVisual,body.focus-play #cardVisual{
+      flex-basis:min(680px,calc(100dvh - 260px));
+      width:min(680px,calc(100dvh - 260px)); min-width:0;}
+  }
+  /* 格子の枚数が多いときだけ、さらに高さで絞る(:has対応ブラウザのみ) */
+  @media (orientation:landscape) and (max-height:950px){
+    .pos-grid:has(> :nth-child(7)){
+      max-width:min(1120px,calc(3*(100dvh - 285px) + 60px),100%);}
+    .ran-grid:not(:has(> :nth-child(10))) .ran-cell .visual{
+      max-width:max(64px,calc((100dvh - 430px)/3));}
+    .ran-grid:has(> :nth-child(17)) .ran-cell .visual{
+      max-width:max(52px,calc((100dvh - 520px)/5));}
+  }
 </style>
 </head>
 <body>
@@ -2584,6 +2717,24 @@ function S(id, subject, young, elem, age, icon, cards, type){
   S("m-dots","math","ドッツ 1〜10","ドッツ 1〜10","young","🔴",dots,"dots");
   var ten=[]; for (var i=0;i<=10;i++) ten.push(C(i+"と"+(10-i)+"で10", i+"＋"+(10-i)+"＝10", i+" and "+(10-i)+" make 10", i+"+"+(10-i), "あわせて10"));
   S("m-ten","math","10のごうせい","10の合成","both","10",ten);
+  /* 合成数は混ぜない：さんすうの森は数字だけ（ドッツ版は数の法則）。
+     4,6,8,9,10,12,14,15,16,18,20,21,22,24,25,26,27,28,30 を
+     順番にテンポよく読み上げて暗記する。 */
+  (function(){
+    var compNums = [4,6,8,9,10,12,14,15,16,18,20,21,22,24,25,26,27,28,30];
+    var compJa = ["よん","ろく","はち","きゅう","じゅう","じゅうに","じゅうよん",
+      "じゅうご","じゅうろく","じゅうはち","にじゅう","にじゅういち","にじゅうに",
+      "にじゅうよん","にじゅうご","にじゅうろく","にじゅうなな","にじゅうはち","さんじゅう"];
+    var compEn = ["four","six","eight","nine","ten","twelve","fourteen","fifteen",
+      "sixteen","eighteen","twenty","twenty-one","twenty-two","twenty-four",
+      "twenty-five","twenty-six","twenty-seven","twenty-eight","thirty"];
+    var compCards = compNums.map(function(n, i){
+      var card = C(compJa[i], compJa[i], compEn[i], String(n), "");
+      card.num = n; /* Türkçe読み上げ用 */
+      return card;
+    });
+    S("m-composite","math","ごうせいすう（すうじ）","合成数（数字）","both","4",compCards);
+  })();
   S("m-colors","math","いろ","色","both","🎨",CL(
 "あか・赤|red|#e05252\nあお・青|blue|#4a90c4\nきいろ・黄色|yellow|#f2c63c\nみどり・緑|green|#3da35d\nピンク|pink|#f28bb4\nオレンジ|orange|#f28c3c\nむらさき・紫|purple|#7c6bd9\nちゃいろ・茶色|brown|#9a6a44\nしろ・白|white|#ffffff\nくろ・黒|black|#333333\nはいいいろ・灰色|gray|#9aa7ad"),"color");
   S("m-shapes","math","かたち","形","both","△",CL(
@@ -3771,10 +3922,10 @@ function subjectAllowedInLang(key){
   return true;
 }
 function allowedSets(){ return SETS.filter(setAllowedInLang); }
-var SET_TITLE_EN = {"t-abc": "Turkish Alphabet 29", "t-hello": "Turkish Greetings", "t-family": "Turkish Family", "t-colors": "Turkish Colors", "t-animals": "Turkish Animals", "t-numbers": "Turkish Numbers 0-100", "e-abc": "ABC Letters", "k-hira": "Hiragana 46", "k-kata": "Katakana 46", "m-num100": "Numbers 0-100", "m-num0-50": "Numbers 0-50", "m-num51-100": "Numbers 51-100", "e-lr": "L and R Listening", "t-sounds": "Turkish Sound Listening", "k-listen": "Sound Listening", "m-num10": "Numbers 1-10", "m-num20": "Numbers 11-20", "m-dots": "Dots 1-10", "m-ten": "Make 10", "m-colors": "Colors", "m-shapes": "Shapes", "m-compare": "Big and Small", "m-clock": "Clock", "m-money": "Money", "m-measure": "Measuring", "m-kuku": "Times Tables", "m-geometry": "Geometry", "m-units": "Units", "m-fraction": "Fractions", "k-hira": "Hiragana 46", "k-kata": "Katakana 46", "k-opposite": "Opposites", "k-group": "Groups", "k-sound": "Sounds and Feelings", "k-bodywords": "Body Words", "k-feelingwords": "Feeling Words", "k-kotowaza": "Proverbs", "k-kanyoku": "Idioms", "k-kanji1": "Kanji Grade 1", "k-kanji2": "Kanji Grade 2", "k-kanji3": "Kanji Grade 3", "r-animals": "Animals", "r-birds": "Birds", "r-sea": "Sea Creatures", "r-insects": "Insects", "r-plants": "Plants and Flowers", "r-vegfruit": "Vegetables and Fruit", "r-body": "Inside the Body", "r-weather": "Weather", "r-wxsymbols": "Weather Symbols", "r-forecast": "Weather Forecast", "r-nature": "Seasons and Nature", "r-space": "Stars and Space", "r-why": "Why? Experiments", "s-family": "Family and People", "s-jobs": "Jobs", "s-vehicles": "Vehicles", "s-town": "In Town", "s-pref": "Prefectures 47", "s-world": "Countries and Flags", "s-history": "History People", "s-mapsymbols": "Map Symbols", "e-colors": "Colors", "e-numbers": "Numbers", "e-animals": "Animals", "e-food": "Food", "e-body": "Body", "e-family": "Family", "e-actions": "Actions", "e-weather": "Weather", "e-shapes": "Shapes", "e-school": "School", "e-home": "Home", "e-phrases": "Short Phrases", "o-season": "Seasons and Events", "o-greet": "Greetings", "o-habits": "Daily Habits", "o-safety": "Safety", "o-emotions": "Faces", "o-instruments": "Instruments", "o-rhythm": "Sounds and Rhythm", "o-handplay": "Hand Play", "o-recite": "Short Poems", "o-seasons4": "Four Seasons", "o-weekdays": "Days of the Week", "o-months": "Months of the Year", "o-wafu": "Old Japanese Month Names", "p-compass": "Directions and Maps", "p-forces": "How Planes Fly", "p-gauges": "Read the Gauges", "p-sky": "Sky and Weather", "p-radio": "Radio English", "p-check": "Checklist Play", "p-airport": "Airport and Runway"};
+var SET_TITLE_EN = {"t-abc": "Turkish Alphabet 29", "t-hello": "Turkish Greetings", "t-family": "Turkish Family", "t-colors": "Turkish Colors", "t-animals": "Turkish Animals", "t-numbers": "Turkish Numbers 0-100", "e-abc": "ABC Letters", "k-hira": "Hiragana 46", "k-kata": "Katakana 46", "m-num100": "Numbers 0-100", "m-num0-50": "Numbers 0-50", "m-num51-100": "Numbers 51-100", "e-lr": "L and R Listening", "t-sounds": "Turkish Sound Listening", "k-listen": "Sound Listening", "m-num10": "Numbers 1-10", "m-num20": "Numbers 11-20", "m-dots": "Dots 1-10", "m-ten": "Make 10", "m-composite": "Composite Numbers (Digits)", "m-colors": "Colors", "m-shapes": "Shapes", "m-compare": "Big and Small", "m-clock": "Clock", "m-money": "Money", "m-measure": "Measuring", "m-kuku": "Times Tables", "m-geometry": "Geometry", "m-units": "Units", "m-fraction": "Fractions", "k-hira": "Hiragana 46", "k-kata": "Katakana 46", "k-opposite": "Opposites", "k-group": "Groups", "k-sound": "Sounds and Feelings", "k-bodywords": "Body Words", "k-feelingwords": "Feeling Words", "k-kotowaza": "Proverbs", "k-kanyoku": "Idioms", "k-kanji1": "Kanji Grade 1", "k-kanji2": "Kanji Grade 2", "k-kanji3": "Kanji Grade 3", "r-animals": "Animals", "r-birds": "Birds", "r-sea": "Sea Creatures", "r-insects": "Insects", "r-plants": "Plants and Flowers", "r-vegfruit": "Vegetables and Fruit", "r-body": "Inside the Body", "r-weather": "Weather", "r-wxsymbols": "Weather Symbols", "r-forecast": "Weather Forecast", "r-nature": "Seasons and Nature", "r-space": "Stars and Space", "r-why": "Why? Experiments", "s-family": "Family and People", "s-jobs": "Jobs", "s-vehicles": "Vehicles", "s-town": "In Town", "s-pref": "Prefectures 47", "s-world": "Countries and Flags", "s-history": "History People", "s-mapsymbols": "Map Symbols", "e-colors": "Colors", "e-numbers": "Numbers", "e-animals": "Animals", "e-food": "Food", "e-body": "Body", "e-family": "Family", "e-actions": "Actions", "e-weather": "Weather", "e-shapes": "Shapes", "e-school": "School", "e-home": "Home", "e-phrases": "Short Phrases", "o-season": "Seasons and Events", "o-greet": "Greetings", "o-habits": "Daily Habits", "o-safety": "Safety", "o-emotions": "Faces", "o-instruments": "Instruments", "o-rhythm": "Sounds and Rhythm", "o-handplay": "Hand Play", "o-recite": "Short Poems", "o-seasons4": "Four Seasons", "o-weekdays": "Days of the Week", "o-months": "Months of the Year", "o-wafu": "Old Japanese Month Names", "p-compass": "Directions and Maps", "p-forces": "How Planes Fly", "p-gauges": "Read the Gauges", "p-sky": "Sky and Weather", "p-radio": "Radio English", "p-check": "Checklist Play", "p-airport": "Airport and Runway"};
 var SUBJECT_EN = {math:"Math", kokugo:"Japanese", rika:"Science", shakai:"Social Studies", english:"English", pilot:"Pilot Corner", turkish:"Turkish", other:"More"};
 var SET_TITLE_JA = {"e-abc": "ABC（えいごの もじ）", "e-lr": "LとR ききわけ", "e-colors": "いろ", "e-numbers": "かず", "e-animals": "どうぶつ", "e-food": "たべもの", "e-body": "からだ", "e-family": "かぞく", "e-actions": "うごき", "e-weather": "てんき", "e-shapes": "かたち", "e-school": "がっこう", "e-home": "いえ", "e-phrases": "みじかい ぶん"};
-var SET_TITLE_TR = {"m-num100":"Sayılar 0-100","m-num0-50":"Sayılar 0-50","m-num51-100":"Sayılar 51-100","m-num10":"Sayılar 1-10","m-num20":"Sayılar 11-20",
+var SET_TITLE_TR = {"m-num100":"Sayılar 0-100","m-num0-50":"Sayılar 0-50","m-num51-100":"Sayılar 51-100","m-num10":"Sayılar 1-10","m-num20":"Sayılar 11-20","m-composite":"Bileşik Sayılar (Rakamlar)",
   "m-colors":"Renkler","m-shapes":"Şekiller","m-clock":"Saat","m-money":"Para",
   "k-hira":"Hiragana","k-kata":"Katakana","e-abc":"ABC (İngilizce harfler)",
   "t-abc":"Türkçe Alfabe 29","t-hello":"Türkçe Selamlaşma","t-family":"Türkçe Aile",
@@ -4081,7 +4232,7 @@ function rt(youngText, elemText, enText, trText){
   return t(youngText, elemText);
 }
 /* バージョン: 更新のたびに番号を上げる（設定⚙の端に小さく表示） */
-var APP_VERSION = "v2026.12.28-11";
+var APP_VERSION = "v2026.12.28-15";
 var REWARD_KEY = "asobiCards.rewards.v1";
 var rewards = loadJSON(profileKey(REWARD_KEY), {stickers:[]});
 if (!rewards || !Array.isArray(rewards.stickers)) rewards = {stickers:[]};
@@ -7176,6 +7327,31 @@ function wxSymbolSVG(key){
   return diagramSVG('<rect width="200" height="200" fill="#ffffff"/>' + inner, "#ffffff");
 }
 
+/* 最高気温・最低気温（対の形）: 温度計＋液面の高さに目印線と「さいこう！／
+   さいてい！」のラベル。最高は赤く高く、最低は青く低く */
+function tempMarkerSVG(high){
+  var color = high ? "#e02323" : "#1e6fd9";
+  var level = high ? 108 : 28;
+  var markY = 152 - level; /* 温度計を2下げた分、液面は 150-level+2 */
+  var lines = lang === "en" ? [high ? "Highest!" : "Lowest!"]
+    : lang === "tr" ? ["En", high ? "yüksek!" : "düşük!"]
+    : high ? ["さい", "こう！"] : ["さい", "てい！"];
+  var fs = lang === "ja" ? 24 : lang === "tr" ? 19 : 17;
+  var pillH = lines.length * 30 + 14;
+  var pillY = Math.max(8, Math.min(200 - pillH - 8, markY - pillH / 2));
+  var text = lines.map(function(s, i){
+    return '<text x="151" y="' + (pillY + pillH / 2 + (i - (lines.length - 1) / 2) * 30 + fs * .36)
+      + '" text-anchor="middle" font-size="' + fs + '" font-weight="800" fill="' + color + '">' + s + '</text>';
+  }).join("");
+  return '<rect width="200" height="200" fill="' + (high ? "#ffedd0" : "#dff0fb") + '"/>'
+    + '<rect y="186" width="200" height="14" fill="' + (high ? "#ffd9a0" : "#ffffff") + '"/>'
+    + '<g transform="translate(-34 2)">' + thermometerSVG(level, color) + '</g>'
+    + '<line x1="28" y1="' + markY + '" x2="108" y2="' + markY + '" stroke="' + color
+    + '" stroke-width="5" stroke-dasharray="9 7" stroke-linecap="round"/>'
+    + '<circle cx="66" cy="' + markY + '" r="7.5" fill="#ffffff" stroke="' + color + '" stroke-width="4"/>'
+    + '<rect x="108" y="' + pillY + '" width="86" height="' + pillH + '" rx="16" fill="#ffffff" stroke="'
+    + color + '" stroke-width="4"/>' + text;
+}
 function weatherSVG(card){
   var ink = "#22463a", red = "#e02323", blue = "#1e6fd9";
   var sky = '<rect width="200" height="200" fill="#cdeef7"/><rect y="164" width="200" height="36" fill="#a8d89a"/>';
@@ -7276,14 +7452,8 @@ function weatherSVG(card){
       + '<path d="M30 122 A58 58 0 0 1 146 122 Q132 108 118 122 Q104 108 88 122 Q74 108 58 122 Q44 108 30 122 Z" fill="#e86a92" stroke="#c94f7c" stroke-width="4"/>'
       + '<path d="M88 66 V154 a12 12 0 0 0 24 0" fill="none" stroke="' + ink + '" stroke-width="7" stroke-linecap="round"/>'
       + '<text x="146" y="76" text-anchor="middle" font-size="37" font-weight="800" fill="' + blue + '">60%</text>';
-  else if (key === "highest temperature")
-    inner = sky + sunSVG(54, 56, 27) + thermometerSVG(104, red)
-      + '<path d="M152 150 V66 M152 66 l-13 17 M152 66 l13 17" stroke="' + red + '" stroke-width="8" fill="none" stroke-linecap="round"/>';
-  else if (key === "lowest temperature")
-    inner = '<rect width="200" height="200" fill="#dff0fb"/><rect y="164" width="200" height="36" fill="#ffffff"/>'
-      + thermometerSVG(30, blue)
-      + '<path d="M152 62 V146 M152 146 l-13 -17 M152 146 l13 -17" stroke="' + blue + '" stroke-width="8" fill="none" stroke-linecap="round"/>'
-      + '<g fill="#ffffff"><circle cx="48" cy="52" r="7"/><circle cx="66" cy="92" r="6"/><circle cx="42" cy="126" r="6"/></g>';
+  else if (key === "highest temperature") inner = tempMarkerSVG(true);
+  else if (key === "lowest temperature") inner = tempMarkerSVG(false);
   else if (key === "temperature")
     inner = sky + sunSVG(50, 52, 24) + thermometerSVG(72, red);
   else if (key === "humidity")
@@ -8632,10 +8802,11 @@ function speakCard(set, card, which){
       if (isFirst) cancelSpeech();
       return playAudioFile(MEDIA[card.mediaId][l], token);
     }
-    if (l === "en") return speakText(card.sayEn || cardEnText(set, card), "en-US", {interrupt:isFirst});
+    var tempoRate = set && set.id === "m-composite" ? 1.12 : undefined;
+    if (l === "en") return speakText(card.sayEn || cardEnText(set, card), "en-US", {interrupt:isFirst, rate:tempoRate});
     if (l === "tr"){
       var trText = card.sayTr || cardTrText(set, card);
-      if (trText) return speakText(trText, "tr-TR", {interrupt:isFirst});
+      if (trText) return speakText(trText, "tr-TR", {interrupt:isFirst, rate:tempoRate});
       /* トルコ語モードでは英語・日本語の声を混ぜない（訳がないカードは無音） */
       if (isFirst) cancelSpeech();
       var silent = Promise.resolve(false);
@@ -8644,7 +8815,7 @@ function speakCard(set, card, which){
     }
     if (set && set.subject === "math" && card.num === 0)
       return speakText("れい、ゼロ", "ja-JP", {interrupt:isFirst});
-    return speakText(card.sayJa || cardJaText(set, card), "ja-JP", {interrupt:isFirst});
+    return speakText(card.sayJa || cardJaText(set, card), "ja-JP", {interrupt:isFirst, rate:tempoRate});
   }
   /* 1つ目はタップの流れの中でそのまま出す（iPhoneで止められないように） */
   var first = speakOne(langs[0], true);
@@ -10387,14 +10558,21 @@ function autoTimerHTML(ms){
   return '<div class="auto-timer" aria-hidden="true"><i style="animation-duration:'
     + Math.max(300, ms || 0) + 'ms"></i></div>';
 }
-/* 「おめめでカシャン！」は声だけ（文字は出さない）。ゲージは声の間＋その後
-   約1秒まで伸ばし、その間カードを表示したままにする。声の長さは
-   日本語約1.5秒・英語/トルコ語約2.9秒なので、ゲージ分も言語で変える */
-function snapGaugeMs(){ return lang === "ja" ? 2600 : 4100; }
-function snapThen(speech, fn){
+/* 「おめめでカシャン！」は声だけ（文字は出さない・画面は再描画しないので
+   見出し・ゲージ・カード位置はそのまま）。最初のゲージは声の間＋声のあと
+   カードを見せたままにする間（約1.2秒、階段の遅延が長いときはそちら）まで
+   伸ばし、その間が終わってから質問へ移る。声の長さは日本語約1.5秒・
+   英語/トルコ語約2.9秒なので、ゲージ分も言語で変える */
+var SNAP_HOLD_MS = 1200;
+function snapGaugeMs(extraHoldMs){
+  var hold = Math.max(SNAP_HOLD_MS, extraHoldMs || 0);
+  return (lang === "ja" ? 1500 : 2900) + hold;
+}
+function snapThen(speech, fn, extraHoldMs){
   scheduleAfterSpeechEnd(speech, 0, function(){
     var token = gameToken;
-    setTimeout(function(){ if (token === gameToken) fn(); }, 1000);
+    setTimeout(function(){ if (token === gameToken) fn(); },
+      Math.max(SNAP_HOLD_MS, extraHoldMs || 0));
   });
 }
 /* お久しぶりクイズ用：セットごとの間隔（1→3→7→14→30日） */
@@ -10617,6 +10795,7 @@ var NAME_QUESTION = {
   "m-num51-100":["このかずは？", "この数は？", "What number is this?", "Bu sayı kaç?"],
   "m-dots":["このかずは？", "この数は？", "What number is this?", "Bu sayı kaç?"],
   "m-ten":["このかずは？", "この数は？", "What number is this?", "Bu sayı kaç?"],
+  "m-composite":["このかずは？", "この数は？", "What number is this?", "Bu sayı kaç?"],
   "e-numbers":["このかずは？", "この数は？", "What number is this?", "Bu sayı kaç?"],
   "t-numbers":["このかずは？", "この数は？", "What number is this?", "Bu sayı kaç?"],
   "m-colors":["このいろは？", "この色は？", "What color is this?", "Bu hangi renk?"],
@@ -10784,7 +10963,7 @@ function glimpseRound(){
         return '<button type="button" class="mem-cell" data-mem="' + targets.indexOf(card) + '">'
           + visualHTML(set, card, 90)
           + '<span class="cap">' + wordCaptionHTML(set, card) + '</span></button>';
-      }).join("") + '</div>' + autoTimerHTML(params.ms + snapGaugeMs());
+      }).join("") + '</div>' + autoTimerHTML(params.ms + snapGaugeMs(params.delay));
     $ ("gameBody").querySelectorAll("[data-mem]").forEach(function(b){
       b.addEventListener("click", function(){
         speakGameCard(set, targets[Number(b.dataset.mem)]);
@@ -10794,14 +10973,11 @@ function glimpseRound(){
     var token = gameToken;
     setTimeout(function(){
       if (token !== gameToken) return;
-      /* 「おめめでカシャン！」は声だけ。見出し・ゲージ・カード位置はそのままで、
-         声のあと約1秒おいてから質問へ（階段の遅延が長いときはそちらを優先） */
+      /* 「おめめでカシャン！」は声だけ。文字は出さず再描画もしないので
+         見出し・ゲージ・カード位置はそのまま。声のあと約1.2秒（階段の
+         遅延が長いときはそちら）カードを見せたままにしてから質問へ */
       var snapSpeech = gameSpeak("おめめで カシャン！", "Snap! Take a picture with your eyes!");
-      scheduleAfterSpeechEnd(snapSpeech, 0, function(){
-        setTimeout(function(){
-          if (token === gameToken) glimpseChoose(reshow);
-        }, Math.max(1000, params.delay || 0));
-      });
+      snapThen(snapSpeech, function(){ glimpseChoose(reshow); }, params.delay);
     }, params.ms);
   }
   function glimpseChoose(isRetry){
@@ -12206,7 +12382,7 @@ function gameMemory(){
         scheduleAfterSpeechEnd(speech, age().memoryMs, showNext);
       } else {
         /* 全部見せたら全カードを並べて「おめめでカシャン！」は声だけ。
-           見出しはそのまま、ゲージは声＋約1秒ぶん */
+           見出しはそのまま、ゲージは声＋約1.2秒ぶん */
         var snapCols = targets.length <= 3 ? targets.length : 3;
         $("gameBody").innerHTML = '<div class="mem-show" style="grid-template-columns:repeat('
           + snapCols + ',1fr);">' + targets.map(function(card){
@@ -12329,7 +12505,7 @@ function orderRound(){
         scheduleAfterSpeechEnd(speech, 750, showNext);
       } else {
         /* 順番に全部見せたら並べて「おめめでカシャン！」は声だけ。
-           見出しはそのまま、ゲージは声＋約1秒ぶん */
+           見出しはそのまま、ゲージは声＋約1.2秒ぶん */
         $("gameBody").innerHTML = '<div class="mem-show" style="grid-template-columns:repeat('
           + sequence.length + ',1fr);">' + sequence.map(function(card, idx){
             return '<div class="mem-cell">' + visualHTML(set, card, 90)
@@ -12607,7 +12783,7 @@ function positionRound(){
     });
   }
   /* 5秒しっかり見せて「おめめでカシャン！」は声だけ。見出し・ゲージ・
-     カード位置はそのままで、声のあと約1秒おいて隠して質問へ */
+     カード位置はそのままで、声のあと約1.2秒おいて隠して質問へ */
   setTimeout(function(){
     if (myToken !== posRoundToken || posToken !== gameToken
         || !gameVisible()) return;
@@ -12692,7 +12868,7 @@ function openSet(id, gameKey, skipMark, opts){
   stopPlay(); clearTimeout(gameTimer); stopSpeech();
   if (typeof stopDoman === "function") stopDoman();
   currentSet = set;
-  var sequentialSet = ["k-hira","k-kata","e-abc","t-abc","m-num100","m-num0-50","m-num51-100","t-numbers","o-months","o-wafu","o-seasons4"]
+  var sequentialSet = ["k-hira","k-kata","e-abc","t-abc","m-num100","m-num0-50","m-num51-100","m-composite","t-numbers","o-months","o-wafu","o-seasons4"]
     .indexOf(set.id) !== -1;
   deck = set.id === "r-wxsymbols" ? wxSessionCards(set)
     : (typeof shuffleOn !== "undefined" && shuffleOn && !sequentialSet)
@@ -12829,7 +13005,7 @@ function showCard(announce){
   } else {
     $("cardVisual").innerHTML = visualHTML(currentSet, card, 130);
   }
-  var isDots = currentSet.type === "dots";
+  var isDots = currentSet.type === "dots" || currentSet.id === "m-composite";
   var w = wordParts(currentSet, card);
   $("cardName").textContent = textOn && !isDots ? w.main : "";
   $("cardName").classList.toggle("hidden", !textOn || isDots);
@@ -12868,9 +13044,12 @@ function step(dir){
   showCard(true);
 }
 function waitInterval(shownAt, token){
+  /* 合成数（数字）は暗記用にテンポよく：間隔は最大0.7秒（声が終わるまでは待つ） */
+  var interval = currentSet && currentSet.id === "m-composite"
+    ? Math.min(speed, 700) : speed;
   return new Promise(function(resolve){
     (function check(){
-      var remain = speed - (Date.now() - shownAt);
+      var remain = interval - (Date.now() - shownAt);
       if (token !== playToken || remain <= 0) resolve();
       else setTimeout(check, Math.min(20, remain));
     })();
@@ -12978,7 +13157,7 @@ $("shuffleBtn").addEventListener("click", function(){
   stopPlay();
   /* 月の名前・四季は順番に覚えるセットなのでシャッフルしない（元の順に戻す） */
   deck = (currentSet && (currentSet.id === "o-months" || currentSet.id === "o-wafu"
-      || currentSet.id === "o-seasons4"))
+      || currentSet.id === "o-seasons4" || currentSet.id === "m-composite"))
     ? currentSet.cards.slice() : shuffled(deck);
   pos = 0;
   resetFlashRun();
@@ -14299,7 +14478,8 @@ function domanShowFrame(announce){
   if (doman.showAnswer && frame.answerText)
     caption += '<span class="parent-answer">親用：' + esc(frame.answerText) + '</span>';
   $("domanCaption").innerHTML = caption;
-  $("domanCount").textContent = (doman.pos + 1) + " / " + doman.frames.length;
+  $("domanCount").textContent = frame.hideCount ? ""
+    : (doman.pos + 1) + " / " + doman.frames.length;
   noteDomanSeen();
   /* 見せると同時に読み上げる（同じタイミングで音声を開始） */
   if (announce && frame.speak) return domanSpeak(frame.speak, frame);
@@ -14737,7 +14917,7 @@ var PATTERN_THEMES = [
   {id:"fraction", ja:"ぶんすう", en:"Fractions", tr:"Kesirler", origin:"doman"},
   {id:"algebra", ja:"yは いくつ", en:"What Is y?", tr:"y Kaç?", origin:"doman"},
   {id:"divisor", ja:"やくすう", en:"Divisors", tr:"Bölenler", origin:"app"},
-  {id:"composite", ja:"ごうせいすう", en:"Composite Numbers", tr:"Bileşik Sayılar", origin:"app"},
+  {id:"composite", ja:"ごうせいすう（ドッツ）", en:"Composite Numbers (Dots)", tr:"Bileşik Sayılar (Noktalar)", origin:"app"},
   {id:"eq3", ja:"3つの たしざん", en:"Adding Three Numbers", tr:"Üç Sayıyı Toplama", origin:"app"}
 ];
 function patternThemeName(theme){
@@ -14881,7 +15061,15 @@ function domanPatternFrames(themeId){
     });
     [1,2,3,4,6,12].forEach(function(n){ numFrame(n, false); });
   } else if (theme.id === "composite"){
-    [4,6,8,9,10,12,14,15,16,18,20].forEach(function(n, idx){ numFrame(n, idx % 2 === 0); });
+    /* 合成数は混ぜない：ここはドッツだけ。数字版はさんすうの森。
+       4,6,8,9,10,12,14,15,16,18,20,21,22,24,25,26,27,28,30 を
+       テンポよく連続で読み上げて暗記する（親用答え・枚数表示の数字も出さない）。 */
+    [4,6,8,9,10,12,14,15,16,18,20,21,22,24,25,26,27,28,30].forEach(function(n){
+      frames.push({kind:"dots", n:n, seed:9000 + n * 53 + frames.length,
+        speak:domanNumReading(n), duration:700, waitSpeech:true, rate:1.12,
+        caption:name, answerText:"", hideCount:true});
+    });
+    frames[0].hideCount = true;
   } else if (theme.id === "eq3"){
     [[2,3,4],[5,5,5],[10,20,30],[7,8,5],[25,25,50],[3,3,3]].forEach(function(t, idx){
       equation([t[0], "+", t[1], "+", t[2]], t[0] + t[1] + t[2], idx % 2 === 0);
@@ -14890,7 +15078,8 @@ function domanPatternFrames(themeId){
   var praise = domanLang === "en" ? "Great job!"
     : domanLang === "tr" ? "Aferin!" : "やったね！";
   frames.push({kind:"sentence", text:praise, style:"red", speak:praise,
-    duration:2200, waitSpeech:true, caption:name, answerText:""});
+    duration:2200, waitSpeech:true, caption:name, answerText:"",
+    hideCount:theme.id === "composite"});
   return frames;
 }
 function domanLoadPatterns(autoplay){
@@ -15306,9 +15495,9 @@ function domanKashanQuestionText(){
     ? "Now, which ones did you see? There are " + domanNumReadingEn(g.targets.length) + "."
     : "じゃあ、どれが あったかな？ " + domanNumReading(g.targets.length) + "まい あるよ";
 }
-function domanSnapGaugeMs(){ return domanLang === "ja" ? 2600 : 4100; }
+function domanSnapGaugeMs(){ return (domanLang === "ja" ? 1500 : 2900) + 1200; }
 /* 5秒見せたら「おめめでカシャン！」は声だけ。文字は出さず再描画もしないので
-   カード位置・ゲージはそのまま。声のあと約1秒おいてから質問する */
+   カード位置・ゲージはそのまま。声のあと約1.2秒おいてから質問する */
 function domanKashanSnap(announce){
   var g = doman.kashan;
   if (!g) return;
@@ -15322,7 +15511,7 @@ function domanKashanSnap(announce){
     setTimeout(function(){
       if (doman.mode === "kashan" && doman.kashan === g && g.phase === "snap")
         domanKashanChoose(true);
-    }, 1000);
+    }, 1200);
   });
 }
 function domanKashanChoose(announce){
@@ -15519,7 +15708,7 @@ function domanPattoShow(ms){
   }, ms);
 }
 /* 5秒見せたら「おめめでカシャン！」は声だけ。再描画しないので
-   カード位置・ゲージはそのまま。声のあと約1秒おいて質問へ */
+   カード位置・ゲージはそのまま。声のあと約1.2秒おいて質問へ */
 function domanPattoSnap(announce){
   var g = doman.patto;
   if (!g) return;
@@ -15533,7 +15722,7 @@ function domanPattoSnap(announce){
     setTimeout(function(){
       if (doman.mode === "patto" && doman.patto === g && g.phase === "snap")
         domanPattoChoose(true);
-    }, 1000);
+    }, 1200);
   });
 }
 function domanPattoChoose(announce){
@@ -16052,9 +16241,9 @@ function domanPanelHTML(){
     }).join("");
     return '<div class="doman-panel"><h3>'
       + domanT("数の法則", "Number Patterns", "Sayı Kuralları") + '</h3>'
-      + '<p>' + domanT("テーマごとに、ドッツと数字の両方で見せます。最初にテーマを声で言ってから始めます。",
-          "Each theme is shown with both dots and numbers. The theme is announced first.",
-          "Her tema hem noktalarla hem sayılarla gösterilir. Önce tema söylenir.")
+      + '<p>' + domanT("テーマごとに、ドッツと数字の両方で見せます。最初にテーマを声で言ってから始めます。合成数だけは混ぜず、ここではドッツだけをテンポよく読み上げます（数字版は「さんすうの森」の「ごうせいすう（すうじ）」です）。",
+          "Each theme is shown with both dots and numbers. The theme is announced first. Composite numbers are never mixed: here they are dots only, read in a steady tempo (the digits version is in Math).",
+          "Her tema hem noktalarla hem sayılarla gösterilir. Önce tema söylenir. Bileşik sayılar karıştırılmaz: burada yalnızca noktalar tempoyla okunur (rakamlı sürüm Matematik bölümündedir).")
       + '</p><p>「原法」はドーマンのテーマとして確認できるもの、「アプリ拡張」は数列・数の個性から広げた'
       + 'このアプリのテーマです（倍数・偶数奇数・合成数など）。説明はせず、例をたくさん見せて法則に気づく形です。</p>'
       + '<div class="row">' + themeChips + '</div>'
