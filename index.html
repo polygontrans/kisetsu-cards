@@ -2414,6 +2414,121 @@
     .quick-nav-btn .qn-glyph{width:30px; height:30px; font-size:13px;}
   }
 
+  /* ===== カード集中表示（タブレット横: 絵を真ん中に大きく、文字はすぐ下） =====
+     横画面でも絵と文字を左右に離さず、縦に並べて中央に置く */
+  @media (min-width:600px) and (orientation:landscape){
+    #flashArea .card{flex-direction:column; align-items:center; justify-content:center;
+      gap:4px; max-width:min(96vw,880px); margin:0 auto; padding:14px 18px 10px;}
+    #cardVisual, body.focus-play #cardVisual{flex:none; min-width:0; margin:0 auto;
+      width:min(92vw, calc(100dvh - 262px), 640px);}
+    .card-word{flex:none; width:100%; text-align:center;}
+    #flashArea .card .name{margin-top:4px; font-size:clamp(42px,7.5dvh,68px); line-height:1.2;}
+    #flashArea .card .en{font-size:clamp(18px,3dvh,26px); margin-bottom:2px;}
+    #flashArea .controls{max-width:min(96vw,880px);}
+  }
+  /* 再生中はメニューを全部隠す（タップで出す）。そのぶんカードを最大に */
+  body.chrome-hidden main{padding:6px 8px calc(6px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));}
+  body.chrome-hidden .top-bar,
+  body.chrome-hidden #view-set .set-top,
+  body.chrome-hidden #flashArea .controls,
+  body.chrome-hidden #flashHint,
+  body.chrome-hidden #view-set .set-below,
+  body.chrome-hidden #flashExtras,
+  body.chrome-hidden #view-doman > .back-btn,
+  body.chrome-hidden #view-doman .doman-head,
+  body.chrome-hidden #domanNav,
+  body.chrome-hidden #domanPanel:not([data-mode="problem"]),
+  body.chrome-hidden #domanPanel[data-mode="problem"] .panel-extra,
+  body.chrome-hidden #view-sound .lib-head,
+  body.chrome-hidden #view-sound .story-tabs,
+  body.chrome-hidden #view-story .lib-head,
+  body.chrome-hidden #view-story .story-tabs,
+  body.chrome-hidden #domanCaption,
+  body.chrome-hidden #domanControls,
+  body.chrome-hidden #domanSpeakWrap,
+  body.chrome-hidden .flow-bar,
+  body.chrome-hidden .ja-hint-btn,
+  body.chrome-hidden .ja-hint-panel,
+  body.chrome-hidden .back-to-top{display:none !important;}
+  body.chrome-hidden #flashArea{display:flex; flex-direction:column; justify-content:center;
+    min-height:calc(100dvh - 14px);}
+  body.chrome-hidden #domanStageWrap{display:flex; flex-direction:column; justify-content:center;
+    min-height:calc(100dvh - 14px); max-width:none;}
+  body.chrome-hidden #view-doman.problem-ready #domanStageWrap{min-height:0;}
+  body.chrome-hidden #domanPanel[data-mode="problem"] .doman-panel{
+    background:transparent; border:0; box-shadow:none; padding:4px 0; margin:0;}
+  /* メニューが消えたぶん、問題の絵も大きく */
+  @media (orientation:landscape) and (max-height:950px){
+    body.chrome-hidden{--qv:max(140px,calc(100dvh - 330px));
+      --dcard:max(160px,calc(100dvh - 215px));
+      --prob-card:min(380px,46vw,max(120px,calc((100dvh - 175px)/1.85)));}
+  }
+  @media (min-width:600px) and (orientation:landscape){
+    body.chrome-hidden #cardVisual{width:min(96vw, calc(100dvh - 158px), 820px);}
+    body.chrome-hidden .doman-card,
+    body.chrome-hidden #domanStage > .doman-card,
+    body.chrome-hidden .doman-stage > .doman-card{width:min(96vw, calc(100dvh - 30px), 860px);}
+    body.chrome-hidden .doman-pair{width:min(98vw, calc(2*(100dvh - 30px) + 12px), 1500px);}
+    body.chrome-hidden .stage .visual,
+    body.chrome-hidden #gameArea .stage .visual{max-width:min(96vw, calc(100dvh - 180px), 820px);}
+  }
+  @media (orientation:portrait){
+    body.chrome-hidden #cardVisual{width:min(96vw, calc(100dvh - 190px)); margin:0 auto;}
+    body.chrome-hidden #flashArea .card{max-width:min(98vw,760px); padding:12px 12px 8px;}
+    body.chrome-hidden .doman-card{width:min(96vw, calc(100dvh - 40px), 720px);}
+  }
+  .chrome-hint{position:fixed; left:50%; transform:translateX(-50%); z-index:60;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:rgba(20,60,45,.92); color:#fff; font-weight:800; font-size:17px;
+    padding:12px 24px; border-radius:999px; box-shadow:0 10px 26px rgba(20,60,40,.35);
+    opacity:0; pointer-events:none; transition:opacity .35s ease; white-space:nowrap;}
+  .chrome-hint.show{opacity:1;}
+  @media (prefers-reduced-motion:reduce){ .chrome-hint{transition:none;} }
+
+  /* 長い文字（Compositeなど）がカードからはみ出して隠れないよう、
+     文字の大きさは画面幅ではなくカードの幅に合わせる */
+  .doman-card{container-type:inline-size;}
+  .doman-word{font-size:min(104px,24cqw); overflow-wrap:anywhere; max-width:100%;}
+  .doman-word.len5{font-size:min(84px,18cqw);}
+  .doman-word.len7{font-size:min(72px,13cqw);}
+  .doman-word.small-black{font-size:min(58px,14cqw);}
+  .doman-word.small-black.len5{font-size:min(48px,11cqw);}
+  .doman-word.small-black.len7{font-size:min(44px,9cqw);}
+  .doman-sentence{font-size:min(58px,10cqw); overflow-wrap:anywhere; max-width:100%;}
+  .doman-sentence.small-black{font-size:min(42px,8cqw);}
+  .doman-symbol{font-size:min(300px,56cqw);}
+  .doman-number{font-size:min(230px,44cqw);}
+  .doman-number.small-black{font-size:min(110px,22cqw);}
+  .doman-book-text{font-size:min(48px,9cqw); overflow-wrap:anywhere;}
+  .doman-book-text.small-black{font-size:min(38px,7.5cqw);}
+  .choice,.mem-cell,.ran-cell{container-type:inline-size;}
+  .choice .cap{font-size:min(22px,13cqw); overflow-wrap:anywhere;}
+  body.focus-play .choice .cap{font-size:min(26px,13cqw);}
+  .mem-show .cap{font-size:min(24px,13cqw); overflow-wrap:anywhere;}
+  .ran-cell .cap{overflow-wrap:anywhere;}
+  @media (min-width:600px) and (orientation:landscape){
+    body.chrome-hidden #domanStage > .doman-card.wide,
+    body.chrome-hidden .doman-stage > .doman-card.wide{
+      width:min(97vw, calc((100dvh - 26px) * 1.3333), 1150px);}
+  }
+
+  /* 同じ絵ペア: 枚数を減らしたぶんカードを大きく（3〜6さい4組・小学生6組） */
+  .pairs{max-width:min(96vw,900px);}
+  .pair-tile .back{font-size:clamp(40px,9dvh,72px);}
+  @media (min-width:600px) and (orientation:landscape){
+    .pairs[data-pairs="4"]{grid-template-columns:repeat(4,1fr);
+      max-width:min(97vw, calc(2*(100dvh - 330px) + 36px), 1020px);}
+    .pairs[data-pairs="6"]{grid-template-columns:repeat(6,1fr);
+      max-width:min(97vw, calc(3*(100dvh - 330px) + 60px), 1260px);}
+    body.chrome-hidden .pairs[data-pairs="4"]{
+      max-width:min(97vw, calc(2*(100dvh - 250px) + 36px), 1100px);}
+    body.chrome-hidden .pairs[data-pairs="6"]{
+      max-width:min(97vw, calc(3*(100dvh - 250px) + 60px), 1350px);}
+  }
+  @media (orientation:portrait){
+    .pairs[data-pairs="6"]{grid-template-columns:repeat(4,1fr);}
+  }
+
 </style>
 </head>
 <body>
@@ -3598,7 +3713,7 @@ SETS.forEach(function(set){
 /* ================= アプリ本体 ================= */
 var AGE_MODES = {
   young:      {quizChoices:4, memoryCount:3, memoryDistractors:3, pairCount:4, defaultSpeed:1000, memoryMs:1800, orderCount:3, posCount:6},
-  elementary: {quizChoices:6, memoryCount:6, memoryDistractors:2, pairCount:8, defaultSpeed:500,  memoryMs:1200, orderCount:3, posCount:12}
+  elementary: {quizChoices:6, memoryCount:6, memoryDistractors:2, pairCount:6, defaultSpeed:500,  memoryMs:1200, orderCount:3, posCount:12}
 };
 var ageMode = "young";
 var ageSpeeds = {young:1000, elementary:500};
@@ -4612,7 +4727,7 @@ function rt(youngText, elemText, enText, trText){
   return t(youngText, elemText);
 }
 /* バージョン: 更新のたびに番号を上げる（設定⚙の端に小さく表示） */
-var APP_VERSION = "v2026.12.28-29";
+var APP_VERSION = "v2026.12.28-31";
 var REWARD_KEY = "asobiCards.rewards.v1";
 var rewards = loadJSON(profileKey(REWARD_KEY), {stickers:[]});
 if (!rewards || !Array.isArray(rewards.stickers)) rewards = {stickers:[]};
@@ -12288,6 +12403,37 @@ var JA_MEANING_OVERRIDES = {
   "fly":"ハエ・飛ぶ","fry":"揚げる","leaf":"葉っぱ","reef":"サンゴ礁",
   "collect":"集める","correct":"正しい","low":"低い","row":"漕ぐ・列"
 };
+/* 問題文・指示文の日本語訳。日本語ヘルプでは、まずこれを最初に出す */
+var JA_QUESTION_HINT = {
+  "choose all the pictures you saw":"見た絵を全部えらんでね。",
+  "gördüğün resimlerin hepsini seç":"見た絵を全部えらんでね。",
+  "what did you see?":"何があったかな？見た絵をえらんでね。",
+  "ne gördün?":"何があったかな？見た絵をえらんでね。",
+  "look quickly! what did you see?":"パッと見て、何があったかな？",
+  "look very carefully!":"よーく見てねー。",
+  "çok dikkatli bak!":"よーく見てねー。",
+  "look carefully and remember!":"よく見ておぼえてね。",
+  "dikkatli bak ve hatırla!":"よく見ておぼえてね。",
+  "remember the order!":"じゅんばんをおぼえてね。",
+  "sırayı hatırla!":"じゅんばんをおぼえてね。",
+  "tap them in the order you saw them":"見たじゅんばんにタップしてね。",
+  "remember where each picture is!":"絵の場所をおぼえてね。",
+  "find two matching pictures!":"同じ絵を2枚みつけよう。",
+  "name race":"名前を左から順に言ってみよう。カードを押すと名前を読んでくれるよ。",
+  "clap the sounds":"音の数をたたいてみよう。ことばを聞いて、音の数だけ太鼓をたたいてね。",
+  "check it!":"チェックしてね！聞こえた言葉の絵をチェックしてね。",
+  "kontrol et!":"チェックしてね！聞こえた言葉の絵をチェックしてね。",
+  "listen! which one?":"聞いて、聞こえた言葉に合う絵を選ぶ聞き分け問題だよ。",
+  "dinle! hangisi?":"聞いて、聞こえた言葉に合う絵を選ぶ聞き分け問題だよ。",
+  "quick look!":"パッと見て、何があったかな？",
+  "hızlı bak!":"パッと見て、何があったかな？",
+  "which one? + name it":"聞いた言葉の絵を選んで、名前も言ってみてね。",
+  "hangisi? + adını söyle":"聞いた言葉の絵を選んで、名前も言ってみてね。",
+  "great remembering!":"よくおぼえたね！",
+  "çok iyi hatırladın!":"よくおぼえたね！",
+  "what is this?":"これは何かな？言えたらタップしてね。",
+  "bu ne?":"これは何かな？言えたらタップしてね。"
+};
 var JA_PHRASE_HINT = {
   "listen! which one?":"聞いて、聞こえた言葉に合う絵を選ぶ聞き分け問題だよ。似た音の違いを聞き分けてね。",
   "dinle! hangisi?":"聞いて、聞こえた言葉に合う絵を選ぶ聞き分け問題だよ。似た音の違いを聞き分けてね。",
@@ -12365,11 +12511,11 @@ function jaExplainCard(set, card){
   if (!set || !card) return jaHintFromDOM();
   var word = jaForeignWord(set, card);
   var ja = jaCardMeaning(set, card);
-  var text = "これは「" + word + "」。";
+  var text = "";
   if (set.id === "e-abc" || set.id === "t-abc")
-    text += "読み方は「" + ja + "」だよ。";
+    text += "「" + word + "」の読み方は「" + ja + "」だよ。";
   else
-    text += "日本語では「" + ja + "」という意味だよ。";
+    text += "「" + word + "」は、日本語で「" + ja + "」という意味だよ。";
   text += "「" + jaSetTitle(set) + "」のカードだよ。";
   return text;
 }
@@ -12391,26 +12537,88 @@ function jaChoicesExplanation(root){
   }).filter(Boolean);
   return parts.length ? "選択肢は、" + parts.join("、") + "、だよ。" : "";
 }
+function jaQuestionJapanese(q){
+  var raw = String(q || "").trim();
+  if (!raw) return "";
+  var key = raw.toLowerCase().replace(/\s+/g, " ");
+  if (JA_QUESTION_HINT[key]) return JA_QUESTION_HINT[key];
+  if (JA_QUESTION_HINT[jaNormWord(raw)]) return JA_QUESTION_HINT[jaNormWord(raw)];
+  /* 名前あて問題（このどうぶつは？等）はセットごとの日本語文がある */
+  if (typeof NAME_QUESTION !== "undefined"){
+    for (var id in NAME_QUESTION){
+      var nq = NAME_QUESTION[id];
+      if (key === String(nq[2]).toLowerCase()
+          || key === String(nq[3]).toLowerCase())
+        return nq[1] + "言えたらタップしてね。";
+    }
+  }
+  var m = null;
+  if ((m = raw.match(/^which one is (?:the )?(.+?)\??$/i))
+      || (m = raw.match(/^hangisi (.+?)\??$/i))){
+    var ja1 = jaMeaningOfWord(m[1]);
+    return "「" + m[1] + "」はどれかな？"
+      + (ja1 ? "「" + m[1] + "」は、日本語で「" + ja1 + "」という意味だよ。" : "")
+      + "その絵を選んでね。";
+  }
+  if ((m = raw.match(/^which one says (.+)$/i))){
+    var ja2 = jaMeaningOfWord(m[1].replace(/[.!?]+$/, ""));
+    return "「" + m[1] + "」と言っているのはどれかな？"
+      + (ja2 ? "日本語では「" + ja2 + "」という意味だよ。" : "")
+      + "その絵を選んでね。";
+  }
+  if ((m = raw.match(/^where was (?:the )?(.+?)\??$/i))
+      || (m = raw.match(/^(.+?) nerede vardı\??$/i))){
+    var ja3 = jaMeaningOfWord(m[1]);
+    return "「" + m[1] + "」はどこにあった？"
+      + (ja3 ? "「" + m[1] + "」は、日本語で「" + ja3 + "」という意味だよ。" : "")
+      + "その場所をタップしてね。";
+  }
+  if (/^\d+\s*\/\s*\d+$/.test(raw)) return "よーく見てねー。";
+  var ja = jaMeaningOfWord(raw);
+  if (ja) return "「" + raw + "」は、日本語で「" + ja
+    + "」という意味だよ。その絵を選んでね。";
+  var phrase = jaPhraseHint(raw);
+  if (phrase) return phrase;
+  return "問題は「" + raw + "」だよ。";
+}
+function jaSubJapanese(sub){
+  var raw = String(sub || "").trim();
+  if (!raw) return "";
+  var m = null;
+  if ((m = raw.match(/^(\d+) pictures to find$/i))
+      || (m = raw.match(/^(\d+) resim bul$/i)))
+    return m[1] + "枚あるよ。";
+  if ((m = raw.match(/^choose (\d+) pictures$/i))
+      || (m = raw.match(/^(\d+) resim seç$/i)))
+    return m[1] + "枚えらんでね。";
+  if ((m = raw.match(/^(\d+) pictures$/i))) return m[1] + "枚あるよ。";
+  if (/^tap the picture/i.test(raw)) return "絵をタップしてね。";
+  if (/^choose the name/i.test(raw) || /^adını seç/i.test(raw))
+    return "名前を選んでね。";
+  if (/^choose the symbol/i.test(raw) || /^işareti seç/i.test(raw))
+    return "記号を選んでね。";
+  if (/^tap when you said it/i.test(raw)) return "言えたらタップしてね。";
+  if (/^start with the first one/i.test(raw)) return "1番目から選ぼう。";
+  if (/^tap the place where it was/i.test(raw)) return "場所をタップしてね。";
+  if (/^look at them all together/i.test(raw)) return "いっぺんに見ておぼえてね。";
+  if ((m = raw.match(/^(\d+) pairs\. tap a card to flip it/i)))
+    return m[1] + "組あるよ。カードをタップしてめくってね。";
+  return "";
+}
 function jaHintGameExplanation(){
   var area = $("gameArea");
-  var q = $("gameQ") ? $("gameQ").textContent.trim() : "";
+  var q = $("gameQ") ? $("gameQ").textContent.trim().replace(/\s+/g, " ") : "";
+  var sub = $("gameSub") ? $("gameSub").textContent.trim() : "";
   var parts = [];
-  if (currentSet) parts.push("「" + jaSetTitle(currentSet) + "」のゲームだよ。");
-  var phrase = jaPhraseHint(q);
-  if (phrase) parts.push(phrase);
-  else if (q){
-    var wm = q.match(/^which one is (.+?)\??$/i)
-      || q.match(/^where is (.+?)\??$/i);
-    var ja = wm ? jaMeaningOfWord(wm[1]) : jaMeaningOfWord(q);
-    if (wm && ja) parts.push("「" + wm[1] + "」は、日本語で「" + ja
-      + "」という意味だよ。その絵を選んでね。");
-    else if (ja) parts.push("「" + q + "」は、日本語で「" + ja
-      + "」という意味だよ。その絵を選んでね。");
-    else parts.push("問題は「" + q + "」だよ。");
-  }
+  /* まず問題文の日本語訳。選択肢の訳はそのあと */
+  var qJa = jaQuestionJapanese(q);
+  if (qJa) parts.push(qJa);
+  var subJa = jaSubJapanese(sub);
+  if (subJa && (!qJa || qJa.indexOf(subJa.replace(/。$/, "")) === -1))
+    parts.push(subJa);
   var choices = jaChoicesExplanation(area);
   if (choices) parts.push(choices);
-  if (parts.length <= 1) parts.push(jaHintFromDOM());
+  if (!parts.length) parts.push(jaHintFromDOM());
   return parts.join("");
 }
 function jaEquationJapanese(text){
@@ -12440,24 +12648,28 @@ function jaHintDomanExplanation(){
     knowledge:"生き物や物の知識カードだよ。",
     guide:"進め方と今日の記録を見る画面だよ。"
   }[doman.mode];
-  var parts = ["「" + modeJa + "」の画面だよ。" + (purpose || "")];
+  var tail = "「" + modeJa + "」の画面だよ。" + (purpose || "");
+  var parts = [];
   if (doman.mode === "compare" && doman.compare){
-    parts.push("ドッツが" + doman.compare.nums[0] + "個のカードと"
+    parts.push("どっちが"
+      + (doman.compare.ask === "small" ? "小さい" : "大きい")
+      + "かな？ドッツが" + doman.compare.nums[0] + "個のカードと"
       + doman.compare.nums[1] + "個のカードを比べて、"
       + (doman.compare.ask === "small" ? "小さいほう" : "大きいほう")
       + "を選ぶ問題だよ。");
     return parts.join("");
   }
   if (doman.mode === "kashan" && doman.kashan){
-    parts.push("ドッツのカードをよく見て覚えて、見えたカードを全部選ぶ記憶の問題だよ。");
+    parts.push("何があったかな？ドッツのカードをよく見て覚えて、見えたカードを全部選ぶ記憶の問題だよ。");
     return parts.join("");
   }
   if (doman.mode === "patto" && doman.patto){
-    parts.push("ドッツを一瞬見て、いくつあったか選ぶ問題だよ。");
+    parts.push("いくつあったかな？ドッツを一瞬見て、いくつあったか選ぶ問題だよ。");
     return parts.join("");
   }
   if (doman.mode === "problem" && doman.problem){
-    parts.push("式は「" + jaEquationJapanese(domanEquationText(doman.problem.eq))
+    parts.push("答えはどっちかな？式は「"
+      + jaEquationJapanese(domanEquationText(doman.problem.eq))
       + "」。答えのドッツを選ぶ問題だよ。");
     return parts.join("");
   }
@@ -12485,6 +12697,7 @@ function jaHintDomanExplanation(){
       if (theme) parts.push("テーマは「" + theme.ja + "」だよ。");
     }
   }
+  if (!parts.length) parts.push(tail);
   return parts.join("");
 }
 function jaHintFromDOM(){
@@ -12492,13 +12705,7 @@ function jaHintFromDOM(){
   var heading = document.querySelector(
     "main h1, main h2, .quiz-q, .doman-game-q, .reward-title");
   var hText = heading ? heading.textContent.trim().replace(/\s+/g, " ") : "";
-  var phrase = jaPhraseHint(hText);
-  if (phrase) parts.push(phrase);
-  else if (hText){
-    var ja = jaMeaningOfWord(hText);
-    parts.push(ja ? "「" + hText + "」は日本語で「" + ja + "」という意味だよ。"
-                  : "いまの画面は「" + hText + "」だよ。");
-  }
+  if (hText) parts.push(jaQuestionJapanese(hText));
   var choices = jaChoicesExplanation(document.querySelector("main"));
   if (choices) parts.push(choices);
   if (!parts.length)
@@ -12585,6 +12792,15 @@ function jaHintSentenceFiles(sent){
     }
     return ja("だよ。") ? files : null;
   }
+  if ((m = sent.match(/^「(.+?)」はどれかな？$/)))
+    return (foreign(m[1]) && ja("はどれかな？")) ? files : null;
+  if ((m = sent.match(/^「(.+?)」はどこにあった？$/)))
+    return (foreign(m[1]) && ja("はどこにあった？")) ? files : null;
+  if ((m = sent.match(/^「(.+?)」の読み方は「(.+?)」だよ。$/)))
+    return (foreign(m[1]) && ja("の読み方は") && meaning(m[2])
+      && ja("だよ。")) ? files : null;
+  if ((m = sent.match(/^(\d+)枚(あるよ|えらんでね)。$/)))
+    return (num(m[1]) && ja("枚" + m[2] + "。")) ? files : null;
   if ((m = sent.match(/^問題は「(.+?)」だよ。$/)))
     return (ja("問題は") && foreign(m[1]) && ja("だよ。")) ? files : null;
   if ((m = sent.match(/^いまの画面は「(.+?)」だよ。$/)))
@@ -13238,7 +13454,7 @@ function gamePair(){
     lt(pairCount + t("組あるよ。カードをタップしてめくってね","組あるよ。カードをタップしてめくってね"),
        pairCount + " pairs. Tap a card to flip it",
        pairCount + " çift var. Çevirmek için karta dokun"));
-  $("gameBody").innerHTML = '<div class="pairs">'
+  $("gameBody").innerHTML = '<div class="pairs" data-pairs="' + pairCount + '">'
     + tiles.map(function(card, i){
         return '<button type="button" class="pair-tile" data-tile="'+i+'" aria-label="'+t("カードをめくる","カードをめくる")+'">'
           + visualHTML(set, card, 56) + '<span class="back">？</span></button>';
@@ -18256,6 +18472,99 @@ setTimeout(function(){
   tryPlayMusic();
   setTimeout(tryPlayMusic, 400);
   setTimeout(tryPlayMusic, 1200);
+})();
+</script>
+
+<script>
+/* カード再生中はメニューを全部隠してカードに集中。画面をタップすると
+   止める等のメニューが出て、しばらく触らなければまた隠れる。
+   答える問題（選択肢タップ）の邪魔はしない: 隠すのは自動再生中だけ。 */
+(function(){
+  var hint = document.createElement("div");
+  hint.className = "chrome-hint no-print";
+  hint.setAttribute("aria-hidden", "true");
+  document.body.appendChild(hint);
+  var wasPlaying = false, revealed = false, hideTimer = null, hintTimer = null;
+  function vis(id){
+    var el = document.getElementById(id);
+    return !!el && !el.classList.contains("hidden");
+  }
+  function isPlaying(){
+    try {
+      /* ご褒美・設定などの画面が出ている間はメニューを出す */
+      if (vis("rewardOverlay") || vis("collectionOverlay")
+          || vis("settingsOverlay") || vis("startScreen")) return false;
+      if (typeof playing !== "undefined" && playing) return true;
+      if (typeof doman !== "undefined" && doman && doman.playing) return true;
+      if (typeof pilotLoop !== "undefined" && pilotLoop) return true;
+      /* 自動の流れ（カード→問題→次のセット）のあいだ全部 */
+      if (typeof flowState !== "undefined" && flowState.active
+          && flowState.item) return true;
+      /* 手で選んだ問題・遊び（セット画面のゲーム） */
+      if (vis("view-set") && vis("gameArea")
+          && document.getElementById("gameArea").children.length) return true;
+      /* ドッツの問題・比べ・カシャン・ぱっと見・お久しぶり */
+      if (vis("view-doman") && typeof doman !== "undefined" && doman){
+        if (doman.mode === "problem" && doman.problem
+            && (doman.problem.ready || doman.problem.answered)) return true;
+        if (typeof domanIsGameMode === "function" && domanIsGameMode()
+            && (doman.compare || doman.kashan || doman.patto
+                || doman.review)) return true;
+      }
+      /* おとあて */
+      if (vis("view-sound") && typeof soundState !== "undefined"
+          && soundState) return true;
+    } catch(e){}
+    return false;
+  }
+  function hintText(){
+    try {
+      if (typeof lang !== "undefined" && lang === "en") return "Tap the screen for the menu";
+      if (typeof lang !== "undefined" && lang === "tr") return "Menü için ekrana dokun";
+    } catch(e){}
+    return "タップすると メニューが でるよ";
+  }
+  function apply(){
+    document.body.classList.toggle("chrome-hidden", wasPlaying && !revealed);
+  }
+  function scheduleHide(){
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function(){
+      if (isPlaying()){ revealed = false; apply(); }
+    }, 4500);
+  }
+  function showHint(){
+    hint.textContent = hintText();
+    hint.classList.add("show");
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(function(){ hint.classList.remove("show"); }, 2400);
+  }
+  setInterval(function(){
+    var now = isPlaying();
+    if (now === wasPlaying) return;
+    wasPlaying = now;
+    revealed = false;
+    clearTimeout(hideTimer);
+    apply();
+    if (now) showHint();
+    else hint.classList.remove("show");
+  }, 250);
+  document.addEventListener("click", function(e){
+    if (!isPlaying()) return;
+    var t = e.target;
+    if (t && t.closest && t.closest(
+      "button, a, input, select, textarea, [role='dialog'], .reward-overlay"))
+      { if (revealed) scheduleHide(); return; }
+    if (!revealed){
+      revealed = true; apply(); scheduleHide();
+      hint.classList.remove("show");
+    } else {
+      revealed = false; apply(); clearTimeout(hideTimer);
+    }
+  }, true);
+  document.addEventListener("pointerdown", function(){
+    if (revealed && isPlaying()) scheduleHide();
+  }, true);
 })();
 </script>
 </body>
