@@ -2465,7 +2465,6 @@
   }
   @media (min-width:600px) and (orientation:landscape){
     body.chrome-hidden #cardVisual{width:min(96vw, calc(100dvh - 158px), 820px);}
-    body.chrome-hidden .doman-card,
     body.chrome-hidden #domanStage > .doman-card,
     body.chrome-hidden .doman-stage > .doman-card{width:min(96vw, calc(100dvh - 30px), 860px);}
     body.chrome-hidden .doman-pair{width:min(98vw, calc(2*(100dvh - 30px) + 12px), 1500px);}
@@ -2475,7 +2474,8 @@
   @media (orientation:portrait){
     body.chrome-hidden #cardVisual{width:min(96vw, calc(100dvh - 190px)); margin:0 auto;}
     body.chrome-hidden #flashArea .card{max-width:min(98vw,760px); padding:12px 12px 8px;}
-    body.chrome-hidden .doman-card{width:min(96vw, calc(100dvh - 40px), 720px);}
+    body.chrome-hidden #domanStage > .doman-card,
+    body.chrome-hidden .doman-stage > .doman-card{width:min(96vw, calc(100dvh - 40px), 720px);}
   }
   .chrome-hint{position:fixed; left:50%; transform:translateX(-50%); z-index:60;
     bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
@@ -2642,6 +2642,31 @@
   .pilot-pic .pilot-emoji{font-size:42cqw; line-height:1;}
   .check-row{min-width:0;}
   .doman-caption,.doman-game-feedback,.doman-game-q{overflow-wrap:anywhere;}
+
+  /* ===== 2026-12-29 カード重なり・絵の入り込み総点検 =====
+     メニュー非表示時の「1枚を大きく」指定が、答え・比べ・カシャン等の
+     複数カードにも当たって巨大化・重なりになっていたため、
+     複数カードの文脈では必ず親の列幅いっぱいに収める。 */
+  .doman-choices,body.focus-play .doman-choices,body.chrome-hidden .doman-choices,
+  .doman-game-grid2,.doman-game-grid4{
+    grid-template-columns:repeat(2,minmax(0,1fr)); box-sizing:border-box;}
+  @media (orientation:landscape) and (max-height:950px){
+    .doman-game-grid4,body.focus-play .doman-game-grid4,body.chrome-hidden .doman-game-grid4{
+      grid-template-columns:repeat(4,minmax(0,1fr));}
+    .doman-choices,body.focus-play .doman-choices,body.chrome-hidden .doman-choices{
+      grid-template-columns:repeat(2,minmax(0,var(--prob-card)));}
+  }
+  .doman-choice .doman-card,.doman-game-choice .doman-card,
+  .doman-game-show .show-cell .doman-card,.doman-pair .doman-card,
+  .doman-problem-eq .doman-card,
+  body.chrome-hidden .doman-choice .doman-card,
+  body.chrome-hidden .doman-game-choice .doman-card,
+  body.chrome-hidden .doman-game-show .show-cell .doman-card,
+  body.chrome-hidden .doman-pair .doman-card,
+  body.chrome-hidden .doman-problem-eq .doman-card{
+    width:100%; max-width:100%; min-width:0; margin:0; box-sizing:border-box;}
+  .doman-choice,.doman-game-choice,.doman-game-show .show-cell{
+    min-width:0; max-width:100%; box-sizing:border-box;}
 </style>
 </head>
 <body>
@@ -4841,7 +4866,7 @@ function rt(youngText, elemText, enText, trText){
   return t(youngText, elemText);
 }
 /* バージョン: 更新のたびに番号を上げる（設定⚙の端に小さく表示） */
-var APP_VERSION = "v2026.12.28-33";
+var APP_VERSION = "v2026.12.29-34";
 var REWARD_KEY = "asobiCards.rewards.v1";
 var rewards = loadJSON(profileKey(REWARD_KEY), {stickers:[]});
 if (!rewards || !Array.isArray(rewards.stickers)) rewards = {stickers:[]};
@@ -8125,14 +8150,53 @@ function weatherSVG(card){
   return diagramSVG(inner + wxBadge(key), "#cdeef7");
 }
 
+/* 絵シートは生成画像のため、コマ境界が等分位置から数px〜25pxずれている
+   シートがある（特に11・12の行、14の行列）。等分で切ると隣の絵が
+   上下左右に入り込むため、全18シートの実測境界で切り取る。
+   形式: [画像幅, 画像高さ, 縦境界x..., 横境界y...]（外周は除く） */
+var ART_BOUNDS = [
+  [1152,1152,[189,380,581,763,960],[197,382,581,773,960]],
+  [1536,1152,[192,389,577,766,957,1152,1341],[195,375,583,774,958]],
+  [1536,1152,[194,382,575,769,960,1152,1342],[190,385,580,775,960]],
+  [1536,1152,[193,386,577,767,961,1150,1342],[197,391,577,770,961]],
+  [1536,1152,[196,383,577,766,959,1153,1343],[198,396,576,772,965]],
+  [1536,1152,[189,382,578,770,955,1151,1340],[193,389,582,773,957]],
+  [1536,1152,[196,388,576,770,958,1150,1341],[197,389,579,770,962]],
+  [1536,1152,[194,384,576,767,959,1150,1338],[194,385,582,771,965]],
+  [1536,1152,[193,385,575,768,957,1150,1341],[194,388,578,769,967]],
+  [960,768,[193,385,575,766],[196,388,580]],
+  [1536,1152,[196,388,576,768,959,1151,1342],[195,387,576,775,965]],
+  [1536,1152,[200,383,576,768,955,1147,1339],[209,396,594,779,967]],
+  [1536,1152,[194,385,577,768,959,1150,1343],[206,405,602,789,971]],
+  [1536,768,[384,768,1152],[384]],
+  [1600,1200,[392,787,1182],[424,823]],
+  [1536,1152,[384,768,1152],[384,768]],
+  [2304,1536,[384,768,1152,1536,1920],[384,768,1152]],
+  [1920,1536,[384,768,1152,1536],[384,768,1152]]
+];
 function spriteStyle(art){
-  /* コマの内側1.2%だけ切り取る（隣のコマや区切り線が端に写り込まないように） */
-  var cols = art[3], rows = art[4], f = 0.012, k = 1 - 2 * f;
-  var x = (art[1] + f) / (cols - k) * 100;
-  var y = (art[2] + f) / (rows - k) * 100;
-  return "background-image:url('" + ART_SHEETS[art[0]] + "');background-size:"
-    + (cols / k * 100).toFixed(3) + "% " + (rows / k * 100).toFixed(3)
-    + "%;background-position:" + x.toFixed(3) + "% " + y.toFixed(3) + "%;";
+  var cols = art[3], rows = art[4], b = ART_BOUNDS[art[0]];
+  var xs, ys, W, H;
+  if (b && b[2].length === cols - 1 && b[3].length === rows - 1){
+    W = b[0]; H = b[1];
+    xs = [0].concat(b[2], [W]); ys = [0].concat(b[3], [H]);
+  } else {
+    /* 未登録シートは等分（念のため） */
+    W = cols; H = rows; xs = []; ys = [];
+    for (var i = 0; i <= cols; i++) xs.push(i);
+    for (var j = 0; j <= rows; j++) ys.push(j);
+  }
+  var x0 = xs[art[1]], x1 = xs[art[1] + 1];
+  var y0 = ys[art[2]], y1 = ys[art[2] + 1];
+  /* 実測境界の内側2.2%だけ切り取り、区切り線・隣のコマを確実に外す */
+  var ix = (x1 - x0) * 0.022, iy = (y1 - y0) * 0.022;
+  var left = (x0 + ix) / W, top = (y0 + iy) / H;
+  var cw = (x1 - x0 - 2 * ix) / W, ch = (y1 - y0 - 2 * iy) / H;
+  var px = left / (1 - cw) * 100, py = top / (1 - ch) * 100;
+  return "background-image:url('" + ART_SHEETS[art[0]]
+    + "');background-repeat:no-repeat;background-size:"
+    + (100 / cw).toFixed(3) + "% " + (100 / ch).toFixed(3)
+    + "%;background-position:" + px.toFixed(3) + "% " + py.toFixed(3) + "%;";
 }
 var DIR_BADGES = {"rad:up":"⬆","rad:down":"⬇","rad:left":"⬅","rad:right":"➡",
   "frc:lift":"⬆","frc:gravity":"⬇","frc:thrust":"➡","frc:drag":"⬅",
