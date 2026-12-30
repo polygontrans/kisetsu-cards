@@ -2936,6 +2936,22 @@
     .doman-entrance .de-ttl{font-size:21px;}
     .pilot-entrance .pe-photo{height:clamp(150px, calc(46 * var(--lhu)), 230px);}
   }
+
+  /* ===== きょうのメニュー6つを1画面に収める（2026-12-30） =====
+     絵（正方形アイコン）の大きさでカードが縦に伸び、携帯では
+     2段目が画面の外へ出てしまっていた。カードの高さを画面の
+     高さから決めて、3×2が必ず全部見えるようにする。 */
+  .today-pop{height:min(300px, calc(33 * var(--lhu))); min-height:0;}
+  @media (orientation:landscape) and (max-height:520px),
+         (orientation:portrait) and (max-width:520px){
+    /* 上バー＋星ゲージ＋見出しのぶんを引いた残りを2段で分ける */
+    .today-pop{height:calc((100 * var(--lhu) - 186px) / 2); min-height:84px;
+      border-radius:20px;}
+    .today-pop .tm-art{padding:6px 8px 4px;}
+    .today-pop .tm-glyph{font-size:clamp(40px, calc(13 * var(--lhu)), 68px);}
+    .today-pop .tm-glyph.long{font-size:clamp(30px, calc(9 * var(--lhu)), 48px);}
+    .today-pop .tm-name{padding:3px 8px 5px; font-size:14.5px;}
+  }
 </style>
 </head>
 <body>
@@ -5146,7 +5162,7 @@ function rt(youngText, elemText, enText, trText){
   return t(youngText, elemText);
 }
 /* バージョン: 更新のたびに番号を上げる（設定⚙の端に小さく表示） */
-var APP_VERSION = "v2026.12.29-36";
+var APP_VERSION = "v2026.12.30-37";
 var REWARD_KEY = "asobiCards.rewards.v1";
 var rewards = loadJSON(profileKey(REWARD_KEY), {stickers:[]});
 if (!rewards || !Array.isArray(rewards.stickers)) rewards = {stickers:[]};
